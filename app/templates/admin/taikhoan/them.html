@@ -1,0 +1,49 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3>Tạo tài khoản nhân viên</h3>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Mã tài khoản</label>
+            <input type="text" class="form-control" name="maTK">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mã nhân viên</label>
+            <input type="text" class="form-control" name="maNV">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tên đăng nhập</label>
+            <input type="text" class="form-control" name="tenDangNhap">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mật khẩu </label>
+            <input type="password" class="form-control" name="matKhau" minlength="6">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Vai trò</label>
+
+            <select class="form-select" name="vaiTro" required>
+                <option value="" selected disabled>-- Chọn vai trò --</option>
+                <option value="QUẢN LÝ">Quản lý</option>
+                <option value="NHÂN VIÊN TIẾP NHẬN">Nhân viên tiếp nhận</option>
+                <option value="NHÂN VIÊN KỸ THUẬT">Nhân viên kỹ thuật</option>
+                <option value="THU NGÂN">Thu ngân</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Tạo tài khoản
+        </button>
+
+        <a href="{{ url_for('admin.danhsach_taikhoan') }}" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </form>
+</div>
+{% endblock %}

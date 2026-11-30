@@ -1,0 +1,283 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Dashboard Quản lý{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quanly.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="manager-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="manager-sidebar">
+
+        <!-- LOGO -->
+        <div class="manager-logo">
+            <div class="manager-logo-icon">
+                <i class="bi bi-car-front-fill"></i>
+            </div>
+
+            <div>
+                <h4>Garage Management</h4>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="manager-menu-title">
+            MENU QUẢN LÝ
+        </div>
+
+        <nav class="manager-nav">
+
+            <a href="{{ url_for('quanly.index') }}"
+               class="manager-nav-link active">
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
+               class="manager-nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Quản lý nhân viên</span>
+            </a>
+
+            <a href="#"
+               class="manager-nav-link">
+                <i class="bi bi-car-front-fill"></i>
+                <span>Tiếp nhận xe</span>
+            </a>
+
+            <a href="#"
+               class="manager-nav-link">
+                <i class="bi bi-tools"></i>
+                <span>Quản lý sửa chữa</span>
+            </a>
+
+            <a href="#"
+               class="manager-nav-link">
+                <i class="bi bi-receipt"></i>
+                <span>Hóa đơn</span>
+            </a>
+
+            <a href="#"
+               class="manager-nav-link">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span>Thống kê</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="manager-sidebar-bottom">
+
+            <a href="{{ url_for('auth.logout') }}"
+               class="manager-nav-link logout-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Đăng xuất</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="manager-main">
+
+        <div class="manager-dashboard">
+
+            <!-- TOPBAR -->
+            <header class="manager-header">
+                <div>
+                    <h2>Dashboard Quản lý</h2>
+                    <p>QUẢN LÝ HOẠT ĐỘNG TRUNG TÂM SỬA XE</p>
+                </div>
+
+                <div class="manager-profile">
+                    <div class="manager-avatar">QL</div>
+
+                    <div>
+                        <strong>Quản lý</strong>
+                        <small>Manager</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- WELCOME -->
+            <section class="manager-welcome">
+
+                <div>
+                    <span>MANAGER WORKSPACE</span>
+
+                    <h3>CHÀO MỪNG ĐẾN TRANG QUẢN LÝ</h3>
+
+                    <p>
+                        Theo dõi nhân viên và hoạt động vận hành
+                        của trung tâm sửa chữa xe.
+                    </p>
+                </div>
+
+                <div class="manager-welcome-icon">
+                    <i class="bi bi-gear-wide-connected"></i>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="manager-stats">
+
+                <div class="manager-stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Tổng nhân viên</p>
+                        <h3>{{ tongNhanVien }}</h3>
+                        <small>Nhân viên trong hệ thống</small>
+                    </div>
+
+                </div>
+
+                <div class="manager-stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Đang làm việc</p>
+                        <h3>{{ nhanVienDangLam }}</h3>
+                        <small>Nhân viên đang hoạt động</small>
+                    </div>
+
+                </div>
+
+                <div class="manager-stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="bi bi-car-front-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Tiếp nhận xe</p>
+                        <h3>Quản lý</h3>
+                        <small>Theo dõi xe tại gara</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MANAGEMENT -->
+            <section class="manager-section">
+
+                <div class="manager-section-heading">
+                    <h4>Chức năng quản lý</h4>
+                    <p>Các nghiệp vụ dành cho quản lý trung tâm</p>
+                </div>
+
+                <div class="manager-function-grid">
+
+                    <!-- EMPLOYEE -->
+                    <div class="manager-function-card">
+
+                        <div class="function-icon purple">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h5>Quản lý nhân viên</h5>
+
+                        <p>
+                            Xem danh sách, thêm mới, cập nhật
+                            và quản lý trạng thái nhân viên.
+                        </p>
+
+                        <a href="{{ url_for('quanly.index') }}"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Quay lại
+                        </a>
+
+                        <a href="{{ url_for('quanly.them_nhanvien') }}"
+                           class="manager-button secondary">
+                            <i class="bi bi-plus-lg"></i>
+                            Thêm nhân viên
+                        </a>
+
+                    </div>
+
+                    <!-- VEHICLE -->
+                    <div class="manager-function-card">
+
+                        <div class="function-icon blue">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+
+                        <h5>Tiếp nhận xe</h5>
+
+                        <p>
+                            Theo dõi thông tin xe khách hàng
+                            và tình trạng tiếp nhận tại gara.
+                        </p>
+
+                        <div class="function-coming-soon">
+                            Chức năng đang phát triển
+                        </div>
+
+                    </div>
+
+                    <!-- REPAIR -->
+                    <div class="manager-function-card">
+
+                        <div class="function-icon orange">
+                            <i class="bi bi-tools"></i>
+                        </div>
+
+                        <h5>Quản lý sửa chữa</h5>
+
+                        <p>
+                            Theo dõi tiến độ sửa chữa,
+                            lỗi kỹ thuật và trạng thái xe.
+                        </p>
+
+                        <div class="function-coming-soon">
+                            Chức năng đang phát triển
+                        </div>
+
+                    </div>
+
+                    <!-- INVOICE -->
+                    <div class="manager-function-card">
+
+                        <div class="function-icon pink">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <h5>Hóa đơn và doanh thu</h5>
+
+                        <p>
+                            Theo dõi hóa đơn thanh toán
+                            và tình hình doanh thu của gara.
+                        </p>
+
+                        <div class="function-coming-soon">
+                            Chức năng đang phát triển
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

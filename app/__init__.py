@@ -1,0 +1,50 @@
+from flask import Flask
+from pathlib import Path
+
+from app.extensions import login_manager
+from app.models.user import User
+from app.services import taikhoan_service as tk
+
+
+def create_app():
+    app = Flask(__name__, instance_relative_config=True)
+
+    # === Cấu hình SECRET_KEY ===
+    app.config["SECRET_KEY"] = "autocare-secret-key-change-this"
+
+    # === Đường dẫn JSON nhân viên ===
+    app.config["EMPLOYEE_DATA_PATH"] = str(
+        Path(app.instance_path) / "nhanvien.json"
+    )
+
+    # === Khởi tạo Flask-Login ===
+    login_manager.init_app(app)
+
+    # === Tải người dùng từ JSON ===
+    @login_manager.user_loader
+    def load_user(user_id):
+        danhSachTK = tk.getTaiKhoan()
+
+        taiKhoan = next(
+            (
+                item for item in danhSachTK
+                if str(item.get("maNV","")) == str(user_id)
+            ),
+            None
+        )
+
+        if taiKhoan:
+            return User(taiKhoan)
+
+        return None
+
+    # === Đăng ký Blueprint ===
+    from app.routes.auth import bp as auth_bp
+    from app.routes.admin import bp as admin_bp
+    from app.routes.quanly import bp as quanly_bp
+
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp, url_prefix="/admin")
+    app.register_blueprint(quanly_bp, url_prefix="/quanly")
+
+    return app

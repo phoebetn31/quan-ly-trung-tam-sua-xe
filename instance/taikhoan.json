@@ -1,0 +1,30 @@
+[
+    {
+        "maTK": "TK001",
+        "maNV": "NV001",
+        "tenDangNhap": "admin",
+        "matKhau": "123456",
+        "hoTen": "Quản trị viên",
+        "vaiTro": "ADMIN",
+        "trangThai": "Đang hoạt động"
+    },
+
+    {
+        "maTK": "TK002",
+        "maNV": "NV002",
+        "tenDangNhap": "maitt2",
+        "matKhau": "123456",
+        "hoTen": "Trần Thị Mai",
+        "vaiTro": "QUẢN LÝ",
+        "trangThai": "Đang hoạt động"
+    },
+    {
+        "maTK": "TK003",
+        "maNV": "NV003",
+        "hoTen": "Nguyễn Văn C",
+        "username": "nhanvien02",
+        "password": "123456",
+        "vaiTro": "Nhân viên tiếp nhận",
+        "trangThai": "Đang hoạt động"
+    }
+]

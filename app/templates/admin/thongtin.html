@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Thông tin hệ thống{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h3 class="text-info mb-4">Thông tin hệ thống</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <p>
+                <strong>Tên trung tâm:</strong>
+                {{ cau_hinh.get('tenTrungTam', '-') }}
+            </p>
+
+            <p>
+                <strong>Địa chỉ:</strong>
+                {{ cau_hinh.get('diaChi', '-') }}
+            </p>
+
+            <p>
+                <strong>Số điện thoại:</strong>
+                {{ cau_hinh.get('soDienThoai', '-') }}
+            </p>
+
+            <p>
+                <strong>VAT:</strong>
+                {{ cau_hinh.get('vat', 0) }}%
+            </p>
+
+            <p>
+                <strong>Giới hạn xe mỗi ngày:</strong>
+                {{ cau_hinh.get('gioiHanXeNgay', 30) }}
+            </p>
+
+            <a href="{{ url_for('admin.cauhinh') }}"
+               class="btn btn-info text-white">
+                Chỉnh sửa cấu hình
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
