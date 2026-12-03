@@ -1,0 +1,82 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Danh sách phiếu tiếp nhận{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Danh sách phiếu tiếp nhận</h2>
+
+        <a href="{{ url_for('quanly.lapphieu') }}"
+           class="btn btn-primary">
+            + Tạo phiếu
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Khách hàng</th>
+                    <th>Số điện thoại</th>
+                    <th>Biển số xe</th>
+                    <th>Loại xe</th>
+                    <th>Ngày tiếp nhận</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for phieu in phieu_list %}
+                <tr>
+                    <td>{{ phieu.maPhieu }}</td>
+                    <td>{{ phieu.hoTenKhachHang }}</td>
+                    <td>{{ phieu.sdt }}</td>
+                    <td>{{ phieu.bienSoXe }}</td>
+                    <td>{{ phieu.loaiXe }}</td>
+                    <td>
+                        {{ phieu.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') }}
+                    </td>
+                    <td>{{ phieu.trangThai }}</td>
+
+                    <td>
+                        <a href="{{ url_for('quanly.chitietphieu',id=phieu.id) }}"
+                           class="btn btn-sm btn-info">
+                            Chi tiết
+                        </a>
+
+                        <a href="{{ url_for('quanly.chinhsuaphieu',id=phieu.id) }}"
+                           class="btn btn-sm btn-warning">
+                            Sửa
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('quanly.xoaphieu',id=phieu.id) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('Xóa phiếu này?')">
+
+                            <button class="btn btn-sm btn-danger">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center">
+                        Chưa có phiếu tiếp nhận
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+{% endblock %}

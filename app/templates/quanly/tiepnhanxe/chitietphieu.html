@@ -1,0 +1,147 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Chi tiết phiếu tiếp nhận{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <!-- Tiêu đề -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Chi tiết phiếu tiếp nhận</h2>
+            <p class="text-muted mb-0">
+                Thông tin chi tiết phương tiện tiếp nhận
+            </p>
+        </div>
+
+        <a href="{{ url_for('quanly..danhsachphieu') }}"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+        </a>
+    </div>
+
+    <!-- Thông tin phiếu -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Thông tin phiếu</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted">Mã phiếu</label>
+                    <p class="fw-semibold">{{ phieu.maPhieu }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Ngày tiếp nhận</label>
+                    <p class="fw-semibold">
+                        {{ phieu.ngayTiepNhan.strftime('%d/%m/%Y %H:%M')
+                           if phieu.ngayTiepNhan else '' }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Nhân viên tiếp nhận</label>
+                    <p class="fw-semibold">{{ phieu.maNV }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Trạng thái</label>
+                    <p>
+                        <span class="badge bg-warning text-dark">
+                            {{ phieu.trangThai }}
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin khách hàng -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Thông tin khách hàng</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted">Họ tên khách hàng</label>
+                    <p class="fw-semibold">
+                        {{ phieu.hoTenKhachHang }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Số điện thoại</label>
+                    <p class="fw-semibold">{{ phieu.sdt }}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin xe -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Thông tin phương tiện</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted">Biển số xe</label>
+                    <p class="fw-semibold">{{ phieu.bienSoXe }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Loại xe</label>
+                    <p class="fw-semibold">{{ phieu.loaiXe }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted">Hãng xe</label>
+                    <p class="fw-semibold">{{ phieu.hangXe }}</p>
+                </div>
+
+                <div class="col-12">
+                    <label class="text-muted">Mô tả tình trạng xe</label>
+                    <p class="fw-semibold">
+                        {{ phieu.moTa or 'Chưa có mô tả' }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Thao tác -->
+    <div class="d-flex flex-wrap gap-2">
+
+        <a href="{{ url_for('quanly.chinhsuaphieu',id=phieu.id) }}"
+           class="btn btn-warning">
+            <i class="bi bi-pencil-square"></i>
+            Cập nhật phiếu
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('quanly.xoaphieu',id=phieu.id) }}"
+              onsubmit="return confirm('Có chắc muốn xóa phiếu tiếp nhận này không?')">
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i>
+                Xóa phiếu
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

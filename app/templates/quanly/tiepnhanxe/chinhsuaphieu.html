@@ -1,0 +1,106 @@
+
+{% extends 'layouts/base.html' %}
+
+{% block title %}Chỉnh sửa phiếu tiếp nhận{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2>Chỉnh sửa phiếu {{ phieu.maPhieu }}</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Họ tên khách hàng</label>
+            <input
+                type="text"
+                name="hoTenKhachHang"
+                class="form-control"
+                value="{{ phieu.hoTenKhachHang }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Số điện thoại</label>
+            <input
+                type="tel"
+                name="sdt"
+                class="form-control"
+                value="{{ phieu.sdt }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Biển số xe</label>
+            <input
+                type="text"
+                name="bienSoXe"
+                class="form-control"
+                value="{{ phieu.bienSoXe }}"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Loại xe</label>
+            <select name="loaiXe" class="form-select" required>
+                <option value="Ô tô"
+                    {% if phieu.loaiXe == 'Ô tô' %}selected{% endif %}>
+                    Ô tô
+                </option>
+
+                <option value="Xe máy"
+                    {% if phieu.loaiXe == 'Xe máy' %}selected{% endif %}>
+                    Xe máy
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hãng xe</label>
+            <input
+                type="text"
+                name="hangXe"
+                class="form-control"
+                value="{{ phieu.hangXe or '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mô tả tình trạng</label>
+            <textarea
+                name="moTa"
+                class="form-control"
+                rows="4"
+                required>{{ phieu.moTa or '' }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Trạng thái</label>
+            <select name="trangThai" class="form-select" required>
+                {% for status in [
+                    'Chờ sửa chữa',
+                    'Đang sửa chữa',
+                    'Đã sửa xong',
+                    'Đã thanh toán',
+                    'Đã hủy'
+                ] %}
+                <option value="{{ status }}"
+                    {% if phieu.trangThai == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Lưu thay đổi
+        </button>
+
+        <a href="{{ url_for('quanly.chitietphieu', id=phieu.id) }}"
+           class="btn btn-secondary">
+            Hủy
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

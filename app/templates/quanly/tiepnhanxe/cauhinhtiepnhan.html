@@ -1,0 +1,37 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Cấu hình tiếp nhận xe{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2>Cấu hình tiếp nhận xe</h2>
+
+    <form method="POST" class="mt-4">
+
+        <div class="mb-3">
+            <label class="form-label">
+                Số xe tối đa tiếp nhận mỗi ngày
+            </label>
+
+            <input type="number"
+                   name="gioiHanXeMoiNgay"
+                   class="form-control"
+                   min="1"
+                   value="{{ config.gioiHanXeMoiNgay }}"
+                   required>
+        </div>
+
+        <button class="btn btn-primary">
+            Lưu cấu hình
+        </button>
+
+        <a href="{{ url_for('quanly.tiepnhanxe') }}"
+           class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

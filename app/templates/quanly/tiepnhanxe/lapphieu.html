@@ -1,0 +1,236 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Lập phiếu tiếp nhận{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/lapphieu.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lapphieu.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="repair-page">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="repair-breadcrumb">
+        Trang chủ / Phiếu tiếp nhận / Lập phiếu tiếp nhận
+    </div>
+
+    <div class="repair-title">
+        <h2>Lập phiếu tiếp nhận</h2>
+    </div>
+
+    <!-- THÔNG BÁO GIỚI HẠN -->
+    <div class="limit-notice">
+        <span class="notice-icon">!</span>
+        <span>
+            Đã tiếp nhận
+            <strong>{{ dashboard.soXeHomNay }}</strong>/<strong>{{ dashboard.gioiHan }}</strong>
+            xe hôm nay. Còn có thể tiếp nhận
+            <strong>{{ [dashboard.gioiHan - dashboard.soXeHomNay, 0] | max }}</strong>
+            xe.
+        </span>
+    </div>
+
+    <form method="POST"
+          id="intakeForm"
+          class="intake-form">
+
+        <!-- THÔNG TIN KHÁCH HÀNG + PHƯƠNG TIỆN -->
+        <div class="information-grid">
+
+            <!-- KHÁCH HÀNG -->
+            <section class="repair-card">
+                <h3>Thông tin khách hàng</h3>
+
+                <div class="lookup-row">
+                    <input type="text"
+                           id="searchCustomer"
+                           placeholder="⌕ Tìm khách hàng theo SĐT...">
+
+                    <button type="button"
+                            id="btnSearchCustomer"
+                            class="lookup-button">
+                        Tra cứu
+                    </button>
+                </div>
+
+                <div class="field">
+                    <label>Họ và tên <span>*</span></label>
+                    <input type="text"
+                           name="hoTenKhachHang"
+                           id="hoTenKhachHang"
+                           placeholder="Nhập họ và tên"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Số điện thoại <span>*</span></label>
+                    <input type="tel"
+                           name="sdtKhachHang"
+                           id="sdtKhachHang"
+                           placeholder="Nhập số điện thoại"
+                           required>
+                </div>
+
+            </section>
+
+            <!-- PHƯƠNG TIỆN -->
+            <section class="repair-card">
+                <h3>Thông tin phương tiện</h3>
+
+                <div class="lookup-row">
+                    <input type="text"
+                           id="searchVehicle"
+                           placeholder="⌕ Tìm phương tiện theo biển số...">
+
+                    <button type="button"
+                            id="btnSearchVehicle"
+                            class="lookup-button">
+                        Tra cứu
+                    </button>
+                </div>
+
+                <div class="vehicle-grid">
+                    <div class="field">
+                        <label>Biển số xe <span>*</span></label>
+                        <input type="text"
+                               name="bienSoXe"
+                               id="bienSoXe"
+                               placeholder="Nhập biển số"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label>Loại xe <span>*</span></label>
+                        <select name="loaiXe"
+                                id="loaiXe"
+                                required>
+                            <option value="">Chọn loại xe</option>
+                            <option value="Ô tô">Ô tô</option>
+                            <option value="Xe máy">Xe máy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Hãng xe</label>
+                    <input type="text"
+                           name="hangXe"
+                           id="hangXe"
+                           placeholder="Nhập hãng xe">
+                </div>
+
+                <div class="vehicle-grid">
+                    <div class="field">
+                        <label>Thời điểm tiếp nhận</label>
+                        <input type="text"
+                               id="ngayTiepNhan"
+                               readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>Nhân viên tiếp nhận</label>
+                        <input type="text"
+                               value="{{ current_user.hoTen if current_user.hoTen is defined else current_user.maNV }}"
+                               readonly>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- TÌNH TRẠNG XE -->
+        <section class="repair-card issue-card">
+
+            <h3>Tình trạng xe và yêu cầu sửa chữa</h3>
+
+            <div class="issue-header">
+                <h4>Danh sách lỗi tiếp nhận</h4>
+
+                <button type="button"
+                        id="addIssue"
+                        class="add-issue-button">
+                    + Thêm lỗi
+                </button>
+            </div>
+
+            <div class="issue-table-wrapper">
+                <table class="issue-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Nhóm lỗi <span>*</span></th>
+                            <th>Tên lỗi <span>*</span></th>
+                            <th>Mô tả cụ thể</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="issueList">
+                        <!-- JavaScript thêm dòng -->
+                    </tbody>
+                </table>
+            </div>
+
+            <input type="hidden"
+                   name="chiTietLoiJson"
+                   id="chiTietLoiJson">
+
+            <div class="field customer-request">
+                <label>Yêu cầu sửa chữa của khách hàng</label>
+                <textarea name="yeuCauSuaChua"
+                          rows="2"
+                          placeholder="Nhập yêu cầu sửa chữa..."></textarea>
+            </div>
+
+        </section>
+
+        <!-- THÔNG BÁO -->
+        <div id="formNotice"
+             class="form-notice"
+             role="alert">
+            Khu vực hiển thị thông báo
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="server-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- NÚT THAO TÁC -->
+        <div class="form-actions">
+
+            <a href="{{ url_for('quanly.danhsachphieu') }}"
+               class="action-button back-button">
+                ‹ Quay lại
+            </a>
+
+            <div class="right-actions">
+                <button type="reset"
+                        id="resetForm"
+                        class="action-button cancel-button">
+                    Hủy thao tác
+                </button>
+
+                <button type="submit"
+                        class="action-button confirm-button">
+                    ✓ Xác nhận lập phiếu
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

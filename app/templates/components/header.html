@@ -1,19 +1,27 @@
+
 <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">Garage Management</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mynavbar">
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="mynavbar">
             <ul class="navbar-nav me-auto">
-                {%for c in cates%}
+                {% for c in cates %}
                 <li class="nav-item">
-                    <a class="nav-link" href="/?cate_id={{c.id}}">{{c.name}}</a>
+                    <a class="nav-link" href="/?cate_id={{ c.id }}">
+                        {{ c.name }}
+                    </a>
                 </li>
-                {%endfor%}
+                {% endfor %}
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/login">&#128110;Đăng nhập</a>
+                    <a class="nav-link" href="/login">Đăng nhập</a>
                 </li>
             </ul>
         </div>

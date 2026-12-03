@@ -41,31 +41,31 @@
 
             <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
                class="manager-nav-link">
-                <i class="bi bi-people-fill"></i>
+                <span>&#128101</span>
                 <span>Quản lý nhân viên</span>
             </a>
 
-            <a href="#"
+            <a href="{{ url_for('quanly.tiepnhanxe') }}"
                class="manager-nav-link">
-                <i class="bi bi-car-front-fill"></i>
+                <span>&#128663</span>
                 <span>Tiếp nhận xe</span>
             </a>
 
             <a href="#"
                class="manager-nav-link">
-                <i class="bi bi-tools"></i>
+                <span>&#128187</span>
                 <span>Quản lý sửa chữa</span>
             </a>
 
             <a href="#"
                class="manager-nav-link">
-                <i class="bi bi-receipt"></i>
+                <span>&#128203</span>
                 <span>Hóa đơn</span>
             </a>
 
             <a href="#"
                class="manager-nav-link">
-                <i class="bi bi-bar-chart-fill"></i>
+                <span>&#128202</span>
                 <span>Thống kê</span>
             </a>
 
@@ -132,7 +132,7 @@
                 <div class="manager-stat-card">
 
                     <div class="stat-icon purple">
-                        <i class="bi bi-people-fill"></i>
+                        <span>&#128100</span>
                     </div>
 
                     <div>
@@ -146,7 +146,7 @@
                 <div class="manager-stat-card">
 
                     <div class="stat-icon green">
-                        <i class="bi bi-person-check-fill"></i>
+                        <span>&#128119</span>
                     </div>
 
                     <div>
@@ -160,7 +160,7 @@
                 <div class="manager-stat-card">
 
                     <div class="stat-icon blue">
-                        <i class="bi bi-car-front-fill"></i>
+                        <span>&#128110</span>
                     </div>
 
                     <div>
@@ -187,7 +187,7 @@
                     <div class="manager-function-card">
 
                         <div class="function-icon purple">
-                            <i class="bi bi-people"></i>
+                            <span>&#128101</span>
                         </div>
 
                         <h5>Quản lý nhân viên</h5>
@@ -196,11 +196,6 @@
                             Xem danh sách, thêm mới, cập nhật
                             và quản lý trạng thái nhân viên.
                         </p>
-
-                        <a href="{{ url_for('quanly.index') }}"
-                           class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left"></i> Quay lại
-                        </a>
 
                         <a href="{{ url_for('quanly.them_nhanvien') }}"
                            class="manager-button secondary">
@@ -214,7 +209,7 @@
                     <div class="manager-function-card">
 
                         <div class="function-icon blue">
-                            <i class="bi bi-car-front"></i>
+                            <span>&#128663</span>
                         </div>
 
                         <h5>Tiếp nhận xe</h5>
@@ -224,9 +219,10 @@
                             và tình trạng tiếp nhận tại gara.
                         </p>
 
-                        <div class="function-coming-soon">
-                            Chức năng đang phát triển
-                        </div>
+                        <a href="{{ url_for('quanly.tiepnhanxe') }}" class="manager-button secondary">
+                            <i class="bi bi-plus-lg"></i>
+                            Truy cập tiếp nhận xe
+                        </a>
 
                     </div>
 
@@ -234,7 +230,7 @@
                     <div class="manager-function-card">
 
                         <div class="function-icon orange">
-                            <i class="bi bi-tools"></i>
+                            <span>&#128187</span>
                         </div>
 
                         <h5>Quản lý sửa chữa</h5>
@@ -254,7 +250,7 @@
                     <div class="manager-function-card">
 
                         <div class="function-icon pink">
-                            <i class="bi bi-receipt"></i>
+                            <span>&#128202</span>
                         </div>
 
                         <h5>Hóa đơn và doanh thu</h5>

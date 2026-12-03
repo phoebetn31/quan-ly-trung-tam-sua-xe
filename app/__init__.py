@@ -1,8 +1,7 @@
 from flask import Flask
 from pathlib import Path
 
-from app.extensions import login_manager, db
-from config import Config
+from app.extensions import login_manager
 from app.models.user import User
 from app.services import taikhoan_service as tk
 
@@ -10,22 +9,16 @@ from app.services import taikhoan_service as tk
 def create_app():
     app = Flask(__name__, instance_relative_config=True)
 
-    # === Nạp cấu hình ứng dụng ===
-    app.config.from_object(Config)
+    # === Cấu hình SECRET_KEY ===
+    app.config["SECRET_KEY"] = "autocare-secret-key-change-this"
 
     # === Đường dẫn JSON nhân viên ===
     app.config["EMPLOYEE_DATA_PATH"] = str(
         Path(app.instance_path) / "nhanvien.json"
     )
 
-    # === Khởi tạo các extensions ===
-    db.init_app(app)
-
-    # Dang ky toan bo Models ORM
-    from app import models
-
+    # === Khởi tạo Flask-Login ===
     login_manager.init_app(app)
-
 
     # === Tải người dùng từ JSON ===
     @login_manager.user_loader
