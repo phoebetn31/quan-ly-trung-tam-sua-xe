@@ -8,7 +8,21 @@
 {% endblock %}
 
 {% block scripts %}
+
+<script id="danhSachLoiData" type="application/json">
+[
+    {% for loi in danhSachLoi %}
+    {
+        "maLoi": {{ loi.maLoi | tojson }},
+        "nhomLoi": {{ loi.nhomLoi | tojson }},
+        "tenLoi": {{ loi.tenLoi | tojson }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+]
+</script>
+
 <script src="{{ url_for('static', filename='js/lapphieu.js') }}"></script>
+
 {% endblock %}
 
 {% block content %}
@@ -37,11 +51,25 @@
     </div>
 
     <form method="POST"
+          action="{{ url_for('tiepnhanxe.lapphieu') }}"
           id="intakeForm"
-          class="intake-form">
+          class="intake-form"
+          data-customer-url="{{ url_for('tiepnhanxe.tra_cuu_khach_hang') }}"
+          data-vehicle-url="{{ url_for('tiepnhanxe.tra_cuu_phuong_tien') }}">
 
         <!-- THÔNG TIN KHÁCH HÀNG + PHƯƠNG TIỆN -->
         <div class="information-grid">
+
+            <div class="field">
+                <label>Địa chỉ</label>
+
+                <input type="text"
+                       name="diaChiKhachHang"
+                       id="diaChiKhachHang"
+                       maxlength="255"
+                       placeholder="Nhập địa chỉ"
+                       value="{{ formData.get('diaChiKhachHang', '') }}">
+            </div>
 
             <!-- KHÁCH HÀNG -->
             <section class="repair-card">
@@ -111,8 +139,17 @@
                                 id="loaiXe"
                                 required>
                             <option value="">Chọn loại xe</option>
-                            <option value="Ô tô">Ô tô</option>
-                            <option value="Xe máy">Xe máy</option>
+                            <option value="O_TO"
+                                    {% if formData.get(
+                            'loaiXe') == 'O_TO' %}selected{% endif %}>
+                            Ô tô
+                            </option>
+
+                            <option value="XE_MAY"
+                                    {% if formData.get(
+                            'loaiXe') == 'XE_MAY' %}selected{% endif %}>
+                            Xe máy
+                            </option>
                         </select>
                     </div>
                 </div>
@@ -136,7 +173,7 @@
                     <div class="field">
                         <label>Nhân viên tiếp nhận</label>
                         <input type="text"
-                               value="{{ current_user.hoTen if current_user.hoTen is defined else current_user.maNV }}"
+                               value="{{ current_user.nhanVien.hoTen }}"
                                readonly>
                     </div>
                 </div>
@@ -147,7 +184,15 @@
         <!-- TÌNH TRẠNG XE -->
         <section class="repair-card issue-card">
 
-            <h3>Tình trạng xe và yêu cầu sửa chữa</h3>
+            <div class="field">
+                <label>Tình trạng ban đầu <span>*</span></label>
+
+                <textarea name="tinhTrangBanDau"
+                          id="tinhTrangBanDau"
+                          rows="3"
+                          placeholder="Mô tả tình trạng xe khi tiếp nhận..."
+                          required>{{ formData.get('tinhTrangBanDau', '') }}</textarea>
+            </div>
 
             <div class="issue-header">
                 <h4>Danh sách lỗi tiếp nhận</h4>
@@ -162,17 +207,17 @@
             <div class="issue-table-wrapper">
                 <table class="issue-table">
                     <thead>
-                        <tr>
-                            <th>STT</th>
-                            <th>Nhóm lỗi <span>*</span></th>
-                            <th>Tên lỗi <span>*</span></th>
-                            <th>Mô tả cụ thể</th>
-                            <th>Thao tác</th>
-                        </tr>
+                    <tr>
+                        <th>STT</th>
+                        <th>Nhóm lỗi <span>*</span></th>
+                        <th>Tên lỗi <span>*</span></th>
+                        <th>Mô tả cụ thể</th>
+                        <th>Thao tác</th>
+                    </tr>
                     </thead>
 
                     <tbody id="issueList">
-                        <!-- JavaScript thêm dòng -->
+                    <!-- JavaScript thêm dòng -->
                     </tbody>
                 </table>
             </div>
@@ -198,19 +243,19 @@
         </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="server-message {{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="server-message {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
         {% endwith %}
 
         <!-- NÚT THAO TÁC -->
         <div class="form-actions">
 
-            <a href="{{ url_for('quanly.danhsachphieu') }}"
+            <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}"
                class="action-button back-button">
                 ‹ Quay lại
             </a>

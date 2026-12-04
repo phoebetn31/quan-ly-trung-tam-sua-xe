@@ -1,20 +1,120 @@
+
 {% extends 'layouts/base.html' %}
 
-{% block title %}Danh sách phiếu tiếp nhận{% endblock %}
+{% block title %}
+Danh sách phiếu tiếp nhận
+{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
 
-    <div class="d-flex justify-content-between mb-4">
-        <h2>Danh sách phiếu tiếp nhận</h2>
+<div class="container mt-4 mb-4">
 
-        <a href="{{ url_for('quanly.lapphieu') }}"
-           class="btn btn-primary">
-            + Tạo phiếu
-        </a>
+    <h2 class="mb-4">
+        Danh sách phiếu tiếp nhận
+    </h2>
+
+    <!-- THÔNG BÁO -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- THỐNG KÊ TIẾP NHẬN -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Xe đã tiếp nhận hôm nay
+                    </h6>
+
+                    <h3 class="text-primary">
+                        {{ dashboard.soXeHomNay }}/{{ dashboard.gioiHan }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Lượt tiếp nhận còn lại
+                    </h6>
+
+                    <h3 class="text-success">
+                        {{ dashboard.soXeConLai }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Tổng số phiếu tiếp nhận
+                    </h6>
+
+                    <h3>
+                        {{ dashboard.tongPhieu }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
     </div>
 
+    <!-- TÌM KIẾM VÀ LẬP PHIẾU -->
+    <div class="d-flex justify-content-between
+                flex-wrap gap-2 mb-3">
+
+        <form method="GET"
+              action="{{ url_for('tiepnhanxe.danhsachphieu') }}"
+              class="d-flex gap-2">
+
+            <input type="text"
+                   name="keyword"
+                   class="form-control"
+                   value="{{ keyword }}"
+                   placeholder="Mã phiếu, biển số, khách hàng">
+
+            <button type="submit"
+                    class="btn btn-outline-primary">
+                Tìm kiếm
+            </button>
+
+            <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}"
+               class="btn btn-outline-secondary">
+                Làm mới
+            </a>
+
+        </form>
+
+        {% if dashboard.soXeConLai > 0 %}
+
+            <a href="{{ url_for('tiepnhanxe.lapphieu') }}"
+               class="btn btn-primary">
+                + Tạo phiếu
+            </a>
+
+        {% else %}
+
+            <button class="btn btn-secondary" disabled>
+                Đã đạt giới hạn
+            </button>
+
+        {% endif %}
+
+    </div>
+
+    <!-- DANH SÁCH PHIẾU -->
     <div class="table-responsive">
+
         <table class="table table-bordered table-hover">
 
             <thead class="table-light">
@@ -31,52 +131,82 @@
             </thead>
 
             <tbody>
-                {% for phieu in phieu_list %}
+
+                {% for phieu in phieuList %}
+
                 <tr>
-                    <td>{{ phieu.maPhieu }}</td>
-                    <td>{{ phieu.hoTenKhachHang }}</td>
-                    <td>{{ phieu.sdt }}</td>
-                    <td>{{ phieu.bienSoXe }}</td>
-                    <td>{{ phieu.loaiXe }}</td>
+                    <td>
+                        {{ phieu.maPhieuTN }}
+                    </td>
+
+                    <td>
+                        {{ phieu.xe.khachHang.hoTen }}
+                    </td>
+
+                    <td>
+                        {{ phieu.xe.khachHang.soDienThoai }}
+                    </td>
+
+                    <td>
+                        {{ phieu.xe.bienSoXe }}
+                    </td>
+
+                    <td>
+                        {% if phieu.xe.loaiXe == 'O_TO' %}
+                            Ô tô
+                        {% elif phieu.xe.loaiXe == 'XE_MAY' %}
+                            Xe máy
+                        {% else %}
+                            {{ phieu.xe.loaiXe }}
+                        {% endif %}
+                    </td>
+
                     <td>
                         {{ phieu.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') }}
                     </td>
-                    <td>{{ phieu.trangThai }}</td>
 
                     <td>
-                        <a href="{{ url_for('quanly.chitietphieu',id=phieu.id) }}"
+                        {% if phieu.trangThaiPhieu == 'CHO_SUA' %}
+
+                            <span class="badge bg-warning text-dark">
+                                Chờ sửa
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ phieu.trangThaiPhieu }}
+                            </span>
+
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('tiepnhanxe.chitietphieu',
+                                            id=phieu.maPhieuTN) }}"
                            class="btn btn-sm btn-info">
                             Chi tiết
                         </a>
-
-                        <a href="{{ url_for('quanly.chinhsuaphieu',id=phieu.id) }}"
-                           class="btn btn-sm btn-warning">
-                            Sửa
-                        </a>
-
-                        <form method="POST"
-                              action="{{ url_for('quanly.xoaphieu',id=phieu.id) }}"
-                              class="d-inline"
-                              onsubmit="return confirm('Xóa phiếu này?')">
-
-                            <button class="btn btn-sm btn-danger">
-                                Xóa
-                            </button>
-                        </form>
                     </td>
+
                 </tr>
 
                 {% else %}
+
                 <tr>
                     <td colspan="8" class="text-center">
-                        Chưa có phiếu tiếp nhận
+                        Không có phiếu tiếp nhận phù hợp.
                     </td>
                 </tr>
+
                 {% endfor %}
+
             </tbody>
 
         </table>
+
     </div>
 
 </div>
+
 {% endblock %}

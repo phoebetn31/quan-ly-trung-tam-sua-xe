@@ -1,64 +1,108 @@
-from flask import Blueprint, render_template, request, redirect, url_for
-from flask_login import login_user, login_required, logout_user
+
+from flask import (
+    Blueprint, render_template,
+    request, redirect, url_for, abort
+)
+
+from flask_login import (
+    login_user, login_required,
+    logout_user, current_user
+)
 
 from app.services import taikhoan_service as tk
-from app.models.user import User
+
 
 bp = Blueprint("auth", __name__)
 
 
-@bp.route('/')
-def index():
-    return redirect(url_for('auth.login'))
+# dieu huong theo vai tro
+def dieuHuong():
+    vaiTro = current_user.vaiTro.tenVaiTro
 
-
-@bp.route('/login', methods=['GET', 'POST'])
-def login():
-    err_msg = None
-
-    if request.method == 'POST':
-        username = request.form.get('username', '').strip()
-        password = request.form.get('password', '')
-
-        danhSachTK = tk.getTaiKhoan()
-
-        taiKhoan = next(
-            (
-                item for item in danhSachTK
-                if (item.get('tenDangNhap') or item.get('username')) == username
-                and (item.get('matKhau') or item.get('password')) == password
-            ),
-            None
+    if vaiTro == "Nhân viên tiếp nhận":
+        return redirect(
+            url_for("tiepnhanxe.danhsachphieu")
         )
 
-        if taiKhoan:
-            print("Vai trò:", taiKhoan.get("vaiTro"))
-            print("Trạng thái:", taiKhoan.get("trangThai"))
-            if taiKhoan.get('trangThai') != "Đang hoạt động":
-                err_msg = "Tài khoản đã bị khóa!"
+    elif vaiTro == "Quản trị viên":
+        return redirect(
+            url_for("admin.index")
+        )
 
-            else:
-                user = User(taiKhoan)
-                login_user(user)
+    elif vaiTro == "Quản lý":
+        return redirect(
+            url_for("quanly.index")
+        )
 
-                vaiTro = user.vaiTro
+    elif vaiTro in (
+        "Nhân viên kỹ thuật",
+        "Nhân viên thu ngân"
+    ):
+        return redirect(
+            url_for("auth.chuaHoanThanh")
+        )
 
-                if vaiTro == 'ADMIN':
-                    return redirect(url_for('admin.index'))
+    abort(403)
 
-                elif vaiTro == 'QUẢN LÝ':
-                    return redirect(url_for('quanly.index'))
 
-                else:
-                    return redirect(url_for('nhanvien.index'))
+# trang chu
+@bp.route("/")
+def index():
+    if current_user.is_authenticated:
+        return dieuHuong()
 
-        else:
-            err_msg = "Tài khoản hoặc mật khẩu không chính xác!"
+    return redirect(url_for("auth.login"))
 
-    return render_template('auth/login.html', err_msg=err_msg)
 
-@bp.route('/logout')
+# dang nhap
+@bp.route("/login", methods=["GET", "POST"])
+def login():
+    if current_user.is_authenticated:
+        return dieuHuong()
+
+    err_msg = None
+
+    if request.method == "POST":
+        username = request.form.get(
+            "username", ""
+        ).strip()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        taiKhoan, err_msg = tk.dangNhap(
+            username,
+            password
+        )
+
+        if taiKhoan is not None:
+            if login_user(taiKhoan):
+                return dieuHuong()
+
+            err_msg = "Tài khoản không thể đăng nhập!"
+
+    return render_template(
+        "auth/login.html",
+        err_msg=err_msg
+    )
+
+
+# trang tam cho cac phan he chua hoan thanh
+@bp.route("/chua-hoan-thanh")
+@login_required
+def chuaHoanThanh():
+    return """
+        <h2>Phân hệ đang được phát triển</h2>
+        <p>Bạn đã đăng nhập thành công.</p>
+        <a href="/logout">Đăng xuất</a>
+    """
+
+
+# dang xuat
+@bp.route("/logout")
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('auth.login'))
+
+    return redirect(url_for("auth.login"))

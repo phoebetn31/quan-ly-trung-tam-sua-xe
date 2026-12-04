@@ -1,3 +1,4 @@
+
 {% extends 'layouts/base.html' %}
 
 {% block title %}Chi tiết phiếu tiếp nhận{% endblock %}
@@ -8,21 +9,33 @@
     <!-- Tiêu đề -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Chi tiết phiếu tiếp nhận</h2>
+            <h2 class="fw-bold mb-1">
+                Chi tiết phiếu tiếp nhận
+            </h2>
+
             <p class="text-muted mb-0">
                 Thông tin chi tiết phương tiện tiếp nhận
             </p>
         </div>
 
-        <a href="{{ url_for('quanly..danhsachphieu') }}"
+        <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}"
            class="btn btn-secondary">
-            <i class="bi bi-arrow-left"></i>
             Quay lại
         </a>
     </div>
 
+    <!-- Thông báo -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
     <!-- Thông tin phiếu -->
     <div class="card shadow-sm mb-4">
+
         <div class="card-header bg-primary text-white">
             <h5 class="mb-0">Thông tin phiếu</h5>
         </div>
@@ -32,11 +45,15 @@
 
                 <div class="col-md-6">
                     <label class="text-muted">Mã phiếu</label>
-                    <p class="fw-semibold">{{ phieu.maPhieu }}</p>
+
+                    <p class="fw-semibold">
+                        {{ phieu.maPhieuTN }}
+                    </p>
                 </div>
 
                 <div class="col-md-6">
                     <label class="text-muted">Ngày tiếp nhận</label>
+
                     <p class="fw-semibold">
                         {{ phieu.ngayTiepNhan.strftime('%d/%m/%Y %H:%M')
                            if phieu.ngayTiepNhan else '' }}
@@ -44,16 +61,50 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label class="text-muted">Nhân viên tiếp nhận</label>
-                    <p class="fw-semibold">{{ phieu.maNV }}</p>
+                    <label class="text-muted">
+                        Nhân viên tiếp nhận
+                    </label>
+
+                    <p class="fw-semibold">
+                        {{ phieu.nhanVien.hoTen }}
+                    </p>
                 </div>
 
                 <div class="col-md-6">
                     <label class="text-muted">Trạng thái</label>
+
                     <p>
-                        <span class="badge bg-warning text-dark">
-                            {{ phieu.trangThai }}
-                        </span>
+                        {% if phieu.trangThaiPhieu == 'CHO_SUA' %}
+
+                            <span class="badge bg-warning text-dark">
+                                Chờ sửa
+                            </span>
+
+                        {% elif phieu.trangThaiPhieu == 'DANG_SUA' %}
+
+                            <span class="badge bg-info text-dark">
+                                Đang sửa
+                            </span>
+
+                        {% elif phieu.trangThaiPhieu == 'DA_SUA' %}
+
+                            <span class="badge bg-success">
+                                Đã sửa
+                            </span>
+
+                        {% elif phieu.trangThaiPhieu == 'DA_THANH_TOAN' %}
+
+                            <span class="badge bg-success">
+                                Đã thanh toán
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ phieu.trangThaiPhieu }}
+                            </span>
+
+                        {% endif %}
                     </p>
                 </div>
 
@@ -63,6 +114,7 @@
 
     <!-- Thông tin khách hàng -->
     <div class="card shadow-sm mb-4">
+
         <div class="card-header">
             <h5 class="mb-0">Thông tin khách hàng</h5>
         </div>
@@ -71,23 +123,39 @@
             <div class="row g-3">
 
                 <div class="col-md-6">
-                    <label class="text-muted">Họ tên khách hàng</label>
+                    <label class="text-muted">
+                        Họ tên khách hàng
+                    </label>
+
                     <p class="fw-semibold">
-                        {{ phieu.hoTenKhachHang }}
+                        {{ phieu.xe.khachHang.hoTen }}
                     </p>
                 </div>
 
                 <div class="col-md-6">
                     <label class="text-muted">Số điện thoại</label>
-                    <p class="fw-semibold">{{ phieu.sdt }}</p>
+
+                    <p class="fw-semibold">
+                        {{ phieu.xe.khachHang.soDienThoai }}
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <label class="text-muted">Địa chỉ</label>
+
+                    <p class="fw-semibold">
+                        {{ phieu.xe.khachHang.diaChi
+                           or 'Chưa cung cấp' }}
+                    </p>
                 </div>
 
             </div>
         </div>
     </div>
 
-    <!-- Thông tin xe -->
+    <!-- Thông tin phương tiện -->
     <div class="card shadow-sm mb-4">
+
         <div class="card-header">
             <h5 class="mb-0">Thông tin phương tiện</h5>
         </div>
@@ -97,23 +165,31 @@
 
                 <div class="col-md-6">
                     <label class="text-muted">Biển số xe</label>
-                    <p class="fw-semibold">{{ phieu.bienSoXe }}</p>
+
+                    <p class="fw-semibold">
+                        {{ phieu.xe.bienSoXe }}
+                    </p>
                 </div>
 
                 <div class="col-md-6">
                     <label class="text-muted">Loại xe</label>
-                    <p class="fw-semibold">{{ phieu.loaiXe }}</p>
+
+                    <p class="fw-semibold">
+                        {% if phieu.xe.loaiXe == 'O_TO' %}
+                            Ô tô
+                        {% elif phieu.xe.loaiXe == 'XE_MAY' %}
+                            Xe máy
+                        {% else %}
+                            {{ phieu.xe.loaiXe }}
+                        {% endif %}
+                    </p>
                 </div>
 
                 <div class="col-md-6">
                     <label class="text-muted">Hãng xe</label>
-                    <p class="fw-semibold">{{ phieu.hangXe }}</p>
-                </div>
 
-                <div class="col-12">
-                    <label class="text-muted">Mô tả tình trạng xe</label>
                     <p class="fw-semibold">
-                        {{ phieu.moTa or 'Chưa có mô tả' }}
+                        {{ phieu.xe.hangXe or 'Chưa cung cấp' }}
                     </p>
                 </div>
 
@@ -121,26 +197,97 @@
         </div>
     </div>
 
-    <!-- Thao tác -->
-    <div class="d-flex flex-wrap gap-2">
+    <!-- Tình trạng xe -->
+    <div class="card shadow-sm mb-4">
 
-        <a href="{{ url_for('quanly.chinhsuaphieu',id=phieu.id) }}"
-           class="btn btn-warning">
-            <i class="bi bi-pencil-square"></i>
-            Cập nhật phiếu
-        </a>
+        <div class="card-header">
+            <h5 class="mb-0">
+                Tình trạng xe và yêu cầu sửa chữa
+            </h5>
+        </div>
 
-        <form method="POST"
-              action="{{ url_for('quanly.xoaphieu',id=phieu.id) }}"
-              onsubmit="return confirm('Có chắc muốn xóa phiếu tiếp nhận này không?')">
+        <div class="card-body">
 
-            <button type="submit" class="btn btn-danger">
-                <i class="bi bi-trash"></i>
-                Xóa phiếu
-            </button>
+            <label class="text-muted">
+                Tình trạng ban đầu
+            </label>
 
-        </form>
+            <p class="fw-semibold">
+                {{ phieu.tinhTrangBanDau }}
+            </p>
 
+            <hr>
+
+            <label class="text-muted">
+                Yêu cầu sửa chữa
+            </label>
+
+            <p>
+                {{ phieu.yeuCauSuaChua or 'Không có yêu cầu riêng' }}
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Danh sách lỗi tiếp nhận -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Danh sách lỗi tiếp nhận</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Nhóm lỗi</th>
+                            <th>Tên lỗi</th>
+                            <th>Mô tả cụ thể</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for chiTiet in phieu.chiTietLoiList %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                {{ chiTiet.loiHong.nhomLoi }}
+                            </td>
+
+                            <td>
+                                {{ chiTiet.loiHong.tenLoi }}
+                            </td>
+
+                            <td>
+                                {{ chiTiet.moTaCuThe or 'Không có' }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                Không có dữ liệu lỗi tiếp nhận.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
     </div>
 
 </div>
