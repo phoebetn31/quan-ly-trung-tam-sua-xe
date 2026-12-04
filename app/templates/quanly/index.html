@@ -1,88 +1,9 @@
-{% extends 'layouts/base.html' %}
+{% extends 'layouts/quanly_layout.html' %}
 
 {% block title %}Dashboard Quản lý{% endblock %}
 
-{% block styles %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/quanly.css') }}">
-{% endblock %}
+{% block manager_content %}
 
-{% block content %}
-
-<div class="manager-layout">
-
-    <!-- SIDEBAR -->
-    <aside class="manager-sidebar">
-
-        <!-- LOGO -->
-        <div class="manager-logo">
-            <div class="manager-logo-icon">
-                <i class="bi bi-car-front-fill"></i>
-            </div>
-
-            <div>
-                <h4>Garage Management</h4>
-                <small>Management System</small>
-            </div>
-        </div>
-
-        <!-- MENU -->
-        <div class="manager-menu-title">
-            MENU QUẢN LÝ
-        </div>
-
-        <nav class="manager-nav">
-
-            <a href="{{ url_for('quanly.index') }}"
-               class="manager-nav-link active">
-                <i class="bi bi-grid-fill"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
-               class="manager-nav-link">
-                <span>&#128101</span>
-                <span>Quản lý nhân viên</span>
-            </a>
-
-            <a href="{{ url_for('quanly.tiepnhanxe') }}"
-               class="manager-nav-link">
-                <span>&#128663</span>
-                <span>Tiếp nhận xe</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128187</span>
-                <span>Quản lý sửa chữa</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128203</span>
-                <span>Hóa đơn</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128202</span>
-                <span>Thống kê</span>
-            </a>
-
-        </nav>
-
-        <!-- LOGOUT -->
-        <div class="manager-sidebar-bottom">
-
-            <a href="{{ url_for('auth.logout') }}"
-               class="manager-nav-link logout-link">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Đăng xuất</span>
-            </a>
-
-        </div>
-
-    </aside>
 
     <!-- MAIN CONTENT -->
     <main class="manager-main">
@@ -219,7 +140,7 @@
                             và tình trạng tiếp nhận tại gara.
                         </p>
 
-                        <a href="{{ url_for('quanly.tiepnhanxe') }}" class="manager-button secondary">
+                        <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}" class="manager-button secondary">
                             <i class="bi bi-plus-lg"></i>
                             Truy cập tiếp nhận xe
                         </a>
@@ -240,9 +161,10 @@
                             lỗi kỹ thuật và trạng thái xe.
                         </p>
 
-                        <div class="function-coming-soon">
-                            Chức năng đang phát triển
-                        </div>
+                        <a href="{{ url_for('suachua.danhsach') }}" class="manager-button secondary">
+                            <i class="bi bi-plus-lg"></i>
+                            Truy cập sửa chữa
+                        </a>
 
                     </div>
 

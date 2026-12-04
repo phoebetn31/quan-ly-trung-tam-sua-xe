@@ -1,14 +1,13 @@
-{% extends 'layouts/base.html' %}
+{% extends 'layouts/quanly_layout.html' %}
 
 {% block title %}Lập phiếu tiếp nhận{% endblock %}
 
-{% block styles %}
+{% block manager_styles %}
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/lapphieu.css') }}">
 {% endblock %}
 
 {% block scripts %}
-
 <script id="danhSachLoiData" type="application/json">
 [
     {% for loi in danhSachLoi %}
@@ -22,33 +21,42 @@
 </script>
 
 <script src="{{ url_for('static', filename='js/lapphieu.js') }}"></script>
-
 {% endblock %}
 
-{% block content %}
+{% block manager_content %}
 
 <div class="repair-page">
 
-    <!-- TIÊU ĐỀ -->
+    <!-- Tieu de -->
     <div class="repair-breadcrumb">
-        Trang chủ / Phiếu tiếp nhận / Lập phiếu tiếp nhận
+        Trang chủ / Tiếp nhận xe / Lập phiếu tiếp nhận
     </div>
 
     <div class="repair-title">
         <h2>Lập phiếu tiếp nhận</h2>
+        <p>Tiếp nhận thông tin khách hàng và phương tiện</p>
     </div>
 
-    <!-- THÔNG BÁO GIỚI HẠN -->
+    <!-- Gioi han tiep nhan -->
     <div class="limit-notice">
         <span class="notice-icon">!</span>
+
         <span>
             Đã tiếp nhận
-            <strong>{{ dashboard.soXeHomNay }}</strong>/<strong>{{ dashboard.gioiHan }}</strong>
+            <strong>{{ dashboard.soXeHomNay }}/{{ dashboard.gioiHan }}</strong>
             xe hôm nay. Còn có thể tiếp nhận
-            <strong>{{ [dashboard.gioiHan - dashboard.soXeHomNay, 0] | max }}</strong>
-            xe.
+            <strong>{{ dashboard.soXeConLai }}</strong> xe.
         </span>
     </div>
+
+    <!-- Thong bao tu server -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="server-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
 
     <form method="POST"
           action="{{ url_for('tiepnhanxe.lapphieu') }}"
@@ -57,114 +65,137 @@
           data-customer-url="{{ url_for('tiepnhanxe.tra_cuu_khach_hang') }}"
           data-vehicle-url="{{ url_for('tiepnhanxe.tra_cuu_phuong_tien') }}">
 
-        <!-- THÔNG TIN KHÁCH HÀNG + PHƯƠNG TIỆN -->
         <div class="information-grid">
 
-            <div class="field">
-                <label>Địa chỉ</label>
-
-                <input type="text"
-                       name="diaChiKhachHang"
-                       id="diaChiKhachHang"
-                       maxlength="255"
-                       placeholder="Nhập địa chỉ"
-                       value="{{ formData.get('diaChiKhachHang', '') }}">
-            </div>
-
-            <!-- KHÁCH HÀNG -->
+            <!-- Thong tin khach hang -->
             <section class="repair-card">
-                <h3>Thông tin khách hàng</h3>
+
+                <h3>
+                    <i class="fas fa-user"></i>
+                    Thông tin khách hàng
+                </h3>
 
                 <div class="lookup-row">
+
                     <input type="text"
                            id="searchCustomer"
-                           placeholder="⌕ Tìm khách hàng theo SĐT...">
+                           placeholder="Tìm khách hàng theo SĐT...">
 
                     <button type="button"
                             id="btnSearchCustomer"
                             class="lookup-button">
                         Tra cứu
                     </button>
+
                 </div>
 
                 <div class="field">
                     <label>Họ và tên <span>*</span></label>
+
                     <input type="text"
                            name="hoTenKhachHang"
                            id="hoTenKhachHang"
-                           placeholder="Nhập họ và tên"
+                           maxlength="100"
+                           placeholder="Nhập họ tên khách hàng"
+                           value="{{ formData.get('hoTenKhachHang', '') }}"
                            required>
                 </div>
 
                 <div class="field">
                     <label>Số điện thoại <span>*</span></label>
+
                     <input type="tel"
                            name="sdtKhachHang"
                            id="sdtKhachHang"
+                           maxlength="15"
+                           pattern="[0-9]{10,15}"
                            placeholder="Nhập số điện thoại"
+                           value="{{ formData.get('sdtKhachHang', '') }}"
                            required>
                 </div>
 
             </section>
 
-            <!-- PHƯƠNG TIỆN -->
+            <!-- Thong tin phuong tien -->
             <section class="repair-card">
-                <h3>Thông tin phương tiện</h3>
+
+                <h3>
+                    <i class="fas fa-car"></i>
+                    Thông tin phương tiện
+                </h3>
 
                 <div class="lookup-row">
+
                     <input type="text"
                            id="searchVehicle"
-                           placeholder="⌕ Tìm phương tiện theo biển số...">
+                           placeholder="Tìm phương tiện theo biển số...">
 
                     <button type="button"
                             id="btnSearchVehicle"
                             class="lookup-button">
                         Tra cứu
                     </button>
+
                 </div>
 
                 <div class="vehicle-grid">
+
                     <div class="field">
                         <label>Biển số xe <span>*</span></label>
+
                         <input type="text"
                                name="bienSoXe"
                                id="bienSoXe"
-                               placeholder="Nhập biển số"
+                               maxlength="20"
+                               placeholder="VD: 59A1-12345"
+                               value="{{ formData.get('bienSoXe', '') }}"
                                required>
                     </div>
 
                     <div class="field">
                         <label>Loại xe <span>*</span></label>
+
                         <select name="loaiXe"
                                 id="loaiXe"
                                 required>
+
                             <option value="">Chọn loại xe</option>
-                            <option value="O_TO"
-                                    {% if formData.get(
-                            'loaiXe') == 'O_TO' %}selected{% endif %}>
-                            Ô tô
-                            </option>
 
                             <option value="XE_MAY"
-                                    {% if formData.get(
-                            'loaiXe') == 'XE_MAY' %}selected{% endif %}>
-                            Xe máy
+                                {% if formData.get('loaiXe') == 'XE_MAY' %}
+                                    selected
+                                {% endif %}>
+                                Xe máy
                             </option>
+
+                            <option value="O_TO"
+                                {% if formData.get('loaiXe') == 'O_TO' %}
+                                    selected
+                                {% endif %}>
+                                Ô tô
+                            </option>
+
                         </select>
                     </div>
+
                 </div>
 
                 <div class="field">
                     <label>Hãng xe</label>
+
                     <input type="text"
                            name="hangXe"
                            id="hangXe"
-                           placeholder="Nhập hãng xe">
+                           maxlength="100"
+                           placeholder="Nhập hãng xe"
+                           value="{{ formData.get('hangXe', '') }}">
                 </div>
 
                 <div class="vehicle-grid">
+
                     <div class="field">
                         <label>Thời điểm tiếp nhận</label>
+
                         <input type="text"
                                id="ngayTiepNhan"
                                readonly>
@@ -172,17 +203,25 @@
 
                     <div class="field">
                         <label>Nhân viên tiếp nhận</label>
+
                         <input type="text"
                                value="{{ current_user.nhanVien.hoTen }}"
                                readonly>
                     </div>
+
                 </div>
+
             </section>
 
         </div>
 
-        <!-- TÌNH TRẠNG XE -->
+        <!-- Tinh trang xe -->
         <section class="repair-card issue-card">
+
+            <h3>
+                <i class="fas fa-screwdriver-wrench"></i>
+                Tình trạng xe
+            </h3>
 
             <div class="field">
                 <label>Tình trạng ban đầu <span>*</span></label>
@@ -195,6 +234,7 @@
             </div>
 
             <div class="issue-header">
+
                 <h4>Danh sách lỗi tiếp nhận</h4>
 
                 <button type="button"
@@ -202,80 +242,69 @@
                         class="add-issue-button">
                     + Thêm lỗi
                 </button>
+
             </div>
 
             <div class="issue-table-wrapper">
+
                 <table class="issue-table">
+
                     <thead>
                     <tr>
                         <th>STT</th>
-                        <th>Nhóm lỗi <span>*</span></th>
-                        <th>Tên lỗi <span>*</span></th>
+                        <th>Nhóm lỗi *</th>
+                        <th>Tên lỗi *</th>
                         <th>Mô tả cụ thể</th>
                         <th>Thao tác</th>
                     </tr>
                     </thead>
 
                     <tbody id="issueList">
-                    <!-- JavaScript thêm dòng -->
                     </tbody>
+
                 </table>
+
             </div>
 
             <input type="hidden"
                    name="chiTietLoiJson"
-                   id="chiTietLoiJson">
+                   id="chiTietLoiJson"
+                   value="{{ formData.get('chiTietLoiJson', '[]') }}">
 
             <div class="field customer-request">
+
                 <label>Yêu cầu sửa chữa của khách hàng</label>
+
                 <textarea name="yeuCauSuaChua"
-                          rows="2"
-                          placeholder="Nhập yêu cầu sửa chữa..."></textarea>
+                          id="yeuCauSuaChua"
+                          rows="3"
+                          placeholder="Nhập yêu cầu sửa chữa...">{{ formData.get('yeuCauSuaChua', '') }}</textarea>
+
             </div>
 
         </section>
 
-        <!-- THÔNG BÁO -->
-        <div id="formNotice"
-             class="form-notice"
-             role="alert">
-            Khu vực hiển thị thông báo
-        </div>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        {% for category, message in messages %}
-        <div class="server-message {{ category }}">
-            {{ message }}
-        </div>
-        {% endfor %}
-        {% endif %}
-        {% endwith %}
-
-        <!-- NÚT THAO TÁC -->
+        <!-- Nut thao tac -->
         <div class="form-actions">
 
             <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}"
                class="action-button back-button">
-                ‹ Quay lại
+                Hủy
             </a>
 
-            <div class="right-actions">
-                <button type="reset"
-                        id="resetForm"
-                        class="action-button cancel-button">
-                    Hủy thao tác
-                </button>
-
-                <button type="submit"
-                        class="action-button confirm-button">
-                    ✓ Xác nhận lập phiếu
-                </button>
-            </div>
+            <button type="submit"
+                    class="action-button confirm-button"
+                    {% if dashboard.soXeConLai <= 0 %}
+                        disabled
+                    {% endif %}>
+                Xác nhận tiếp nhận
+            </button>
 
         </div>
 
     </form>
+
 </div>
 
 {% endblock %}

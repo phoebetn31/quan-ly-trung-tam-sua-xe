@@ -1,0 +1,645 @@
+/* ================================
+   DANH SACH PHIEU TIEP NHAN
+================================ */
+
+.reception-list-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 28px;
+
+    color: #292943;
+    background: #f7f7fc;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.reception-list-page * {
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   BREADCRUMB
+================================ */
+
+.reception-breadcrumb {
+    margin-bottom: 12px;
+
+    color: #9993a7;
+    font-size: 12px;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.reception-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.reception-header h2 {
+    margin: 0 0 7px;
+
+    color: #292943;
+
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.reception-header p {
+    margin: 0;
+
+    color: #77788f;
+    font-size: 13px;
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+.reception-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reception-button.primary {
+    color: #fff;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+}
+
+.reception-button.primary:hover {
+    color: #fff;
+
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
+}
+
+.reception-button.secondary {
+    color: #77788f;
+
+    background: #fff;
+    border-color: #e6e3ef;
+}
+
+.reception-button.secondary:hover {
+    color: #6366f1;
+
+    background: #f3edff;
+    border-color: #e6ddff;
+}
+
+.reception-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ================================
+   STATISTICS
+================================ */
+
+.reception-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.reception-stat-card {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+    padding: 19px 15px;
+
+    background: #fff;
+
+    border: 1px solid #ececf5;
+    border-radius: 16px;
+
+    box-shadow: 0 6px 20px rgba(80, 70, 150, 0.05);
+}
+
+.reception-stat-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.reception-stat-icon.purple {
+    color: #7554d8;
+    background: #f0eaff;
+}
+
+.reception-stat-icon.green {
+    color: #15966b;
+    background: #e5f8ef;
+}
+
+.reception-stat-icon.blue {
+    color: #3984df;
+    background: #e8f2ff;
+}
+
+.reception-stat-icon.orange {
+    color: #e18a35;
+    background: #fff1df;
+}
+
+.reception-stat-info {
+    min-width: 0;
+}
+
+.reception-stat-info p {
+    margin: 0 0 7px;
+
+    color: #77788f;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reception-stat-info h3 {
+    margin: 0 0 5px;
+
+    color: #292943;
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.reception-stat-info small {
+    display: block;
+
+    color: #9999ad;
+    font-size: 10px;
+}
+
+
+/* ================================
+   PANEL
+================================ */
+
+.reception-panel {
+    width: 100%;
+    min-width: 0;
+
+    background: #fff;
+
+    border: 1px solid #ececf5;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 24px rgba(80, 70, 150, 0.06);
+}
+
+.reception-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 22px 15px;
+}
+
+.reception-panel-heading h3 {
+    margin: 0 0 6px;
+
+    color: #292943;
+
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.reception-panel-heading p {
+    margin: 0;
+
+    color: #9999ad;
+    font-size: 12px;
+}
+
+
+/* ================================
+   TOOLBAR
+================================ */
+
+.reception-toolbar {
+    padding: 0 22px 20px;
+}
+
+.reception-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.reception-search-box {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex: 1;
+    min-width: 180px;
+
+    min-height: 40px;
+    padding: 0 13px;
+
+    background: #faf9fd;
+
+    border: 1px solid #e6e3ef;
+    border-radius: 10px;
+}
+
+.reception-search-box i {
+    color: #9993a7;
+    font-size: 15px;
+}
+
+.reception-search-box input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 0;
+
+    color: #292943;
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 12px;
+}
+
+.reception-search-box input::placeholder {
+    color: #a6a2b4;
+}
+
+.reception-search-box:focus-within {
+    border-color: #a78bfa;
+}
+
+
+/* ================================
+   TABLE
+================================ */
+
+.reception-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+}
+
+.reception-table {
+    width: 100%;
+    min-width: 850px;
+
+    margin: 0;
+
+    border-collapse: collapse;
+}
+
+.reception-table thead {
+    background: #f4f0ff;
+}
+
+.reception-table th {
+    padding: 15px 12px;
+
+    color: #665497;
+
+    border-top: 1px solid #ece6fa;
+    border-bottom: 1px solid #ece6fa;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.reception-table td {
+    padding: 16px 12px;
+
+    color: #55536b;
+
+    border-bottom: 1px solid #f0eef5;
+
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+.reception-table th:first-child,
+.reception-table td:first-child {
+    padding-left: 22px;
+}
+
+.reception-table th:last-child,
+.reception-table td:last-child {
+    padding-right: 22px;
+}
+
+.reception-table tbody tr:hover {
+    background: #faf8ff;
+}
+
+.reception-code {
+    color: #7554d8;
+
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.reception-customer {
+    font-weight: 650;
+}
+
+.reception-license {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    color: #514274;
+    background: #f4f1fb;
+
+    border: 1px solid #e9e3f5;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.reception-date strong,
+.reception-date small {
+    display: block;
+
+    white-space: nowrap;
+}
+
+.reception-date strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reception-date small {
+    margin-top: 4px;
+
+    color: #9999ad;
+    font-size: 11px;
+}
+
+
+/* ================================
+   TRANG THAI
+================================ */
+
+.reception-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.reception-status::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.reception-status.waiting {
+    color: #bd8522;
+    background: #fff4dc;
+}
+
+.reception-status.repairing {
+    color: #3478d4;
+    background: #e8f2ff;
+}
+
+.reception-status.completed {
+    color: #15966b;
+    background: #e5f8ef;
+}
+
+.reception-status.paid {
+    color: #7554d8;
+    background: #f0eaff;
+}
+
+.reception-status.unknown {
+    color: #77788f;
+    background: #f1f1f5;
+}
+
+
+/* ================================
+   CHI TIET PHIEU
+================================ */
+
+.reception-detail-button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    color: #7554d8;
+    background: #f3edff;
+
+    border: 1px solid #e8dfff;
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+.reception-detail-button:hover {
+    color: #fff;
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+}
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.reception-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 200px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+.reception-empty i {
+    margin-bottom: 15px;
+
+    color: #b9a9e8;
+    font-size: 40px;
+}
+
+.reception-empty h4 {
+    margin: 0 0 8px;
+
+    color: #77708e;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.reception-empty p {
+    margin: 0;
+
+    color: #a6a2b4;
+    font-size: 12px;
+}
+
+
+/* ================================
+   TABLE FOOTER
+================================ */
+
+.reception-table-footer {
+    padding: 17px 22px;
+
+    color: #9993a7;
+    font-size: 12px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1400px) {
+
+    .reception-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .reception-list-page {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .reception-list-page {
+        padding: 15px;
+    }
+
+    .reception-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .reception-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reception-header h2 {
+        font-size: 22px;
+    }
+
+    .reception-panel-heading {
+        padding: 15px;
+    }
+
+    .reception-toolbar {
+        padding: 0 15px 15px;
+    }
+
+    .reception-search-box {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+}

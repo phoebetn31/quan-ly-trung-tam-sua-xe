@@ -10,7 +10,6 @@ bp = Blueprint("tiepnhanxe", __name__)
 
 
 #kiem tra quyen tiep nhan
-
 def reception_required(func):
     @wraps(func)
     @login_required
@@ -20,7 +19,7 @@ def reception_required(func):
         if not isinstance(vaiTro, str):
             vaiTro = vaiTro.tenVaiTro
 
-        if vaiTro.strip().upper() != "NHÂN VIÊN TIẾP NHẬN":
+        if vaiTro.strip().upper() not in ("QUẢN LÝ", "NHÂN VIÊN TIẾP NHẬN"):
             abort(403)
 
         return func(*args, **kwargs)
@@ -85,15 +84,6 @@ def lapphieu():
 
         dashboard = tnx.getDashBoard()
 
-    elif dashboard["soXeConLai"] <= 0:
-        flash(
-            "Đã đạt giới hạn tiếp nhận xe trong ngày!",
-            "warning"
-        )
-
-        return redirect(
-            url_for("tiepnhanxe.danhsachphieu")
-        )
 
     return render_template(
         "quanly/tiepnhanxe/lapphieu.html",
@@ -166,3 +156,43 @@ def tra_cuu_phuong_tien():
         "sdtKhachHang": xe.khachHang.soDienThoai,
         "diaChiKhachHang": xe.khachHang.diaChi or ""
     }
+
+
+# cau hinh gioi han tiep nhan
+
+@bp.route("/cauhinh", methods=["GET", "POST"])
+@login_required
+def cauhinh():
+
+    # Chi quan ly duoc thay doi cau hinh
+    vaiTro = current_user.vaiTro
+
+    if not isinstance(vaiTro, str):
+        vaiTro = vaiTro.tenVaiTro
+
+    if vaiTro.strip().upper() != "QUẢN LÝ":
+        abort(403)
+
+    if request.method == "POST":
+
+        success, message = tnx.capNhatGioiHan(
+            request.form
+        )
+
+        if success:
+            flash(message, "success")
+
+        else:
+            flash(message, "danger")
+
+        return redirect(
+            url_for("tiepnhanxe.cauhinh")
+        )
+
+    dashboard = tnx.getDashBoard()
+
+    return render_template(
+        "quanly/tiepnhanxe/cauhinhtiepnhan.html",
+        dashboard=dashboard
+    )
+

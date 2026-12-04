@@ -1,0 +1,34 @@
+{% extends 'layouts/base.html' %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quanly.css') }}">
+
+{% block manager_styles %}{% endblock %}
+
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<div class="manager-layout">
+
+    {% include 'components/sidebar_quanly.html' %}
+
+    <main class="manager-main">
+
+        {% block manager_content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}{% endblock %}

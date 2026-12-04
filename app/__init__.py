@@ -1,6 +1,4 @@
 from flask import Flask
-from pathlib import Path
-
 from app.extensions import login_manager, db
 from config import Config
 from app.services import taikhoan_service as tk
@@ -12,10 +10,6 @@ def create_app():
     # === Nạp cấu hình ứng dụng ===
     app.config.from_object(Config)
 
-    # === Đường dẫn JSON nhân viên ===
-    app.config["EMPLOYEE_DATA_PATH"] = str(
-        Path(app.instance_path) / "nhanvien.json"
-    )
 
     # === Khởi tạo các extensions ===
     db.init_app(app)
@@ -52,10 +46,12 @@ def create_app():
     from app.routes.admin import bp as admin_bp
     from app.routes.quanly import bp as quanly_bp
     from app.routes.tiepnhanxe import bp as tiepnhanxe_bp
+    from app.routes.suachua import bp as suachua_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(quanly_bp, url_prefix="/quanly")
     app.register_blueprint(tiepnhanxe_bp, url_prefix="/tiepnhan")
+    app.register_blueprint(suachua_bp, url_prefix="/suachua")
 
     return app
