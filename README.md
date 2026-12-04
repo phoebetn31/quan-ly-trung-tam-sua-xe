@@ -31,3 +31,10 @@ Nhóm đang trong giai đoạn phân tích yêu cầu và lên kế hoạch th�
 ## 6. Mục đích repository
 
 Repository được sử dụng để giới thiệu đề tài, lưu trữ tài liệu và theo dõi quá trình phát triển hệ thống. Source code sẽ được cập nhật sau khi nhóm hoàn thành giai đoạn phân tích và thiết kế.
+
+## 7. Hướng dẫn cài đặt và chạy project
+
+Thành viên nhóm sau khi clone hoặc pull source code
+vui lòng thực hiện theo hướng dẫn tại:
+
+[Hướng dẫn chạy project](HUONG_DAN_CHAY.md)
