@@ -1,108 +1,135 @@
-from datetime import datetime, date
+
+from datetime import datetime, date, time, timedelta
 
 from app.extensions import db
-from app.models.phieutiepnhanxe import phieuTiepNhanXe
-from app.models.cauhinhtiepnhanxe import cauHinhTiepNhanXe
+from app.models.reception import (
+    KhachHang,
+    Xe,
+    PhieuTiepNhan
+)
+from app.models.catalog import LoiHong
+from app.models.config import CauHinh
 
+
+#truy van phieu tiep nhan
 
 def getAll():
-    return phieuTiepNhanXe.query.order_by(
-        phieuTiepNhanXe.id.desc()
+    return PhieuTiepNhan.query.order_by(
+        PhieuTiepNhan.maPhieuTN.desc()
     ).all()
 
 
-def getById(id):
-    return phieuTiepNhanXe.query.get(id)
+def getById(maPhieuTN):
+    return db.session.get(
+        PhieuTiepNhan,
+        maPhieuTN
+    )
 
 
-def getByMaPhieu(maPhieu):
-    return phieuTiepNhanXe.query.filter_by(
-        maPhieu=maPhieu
-    ).first()
-
+#tra cuu khach hang, phuong tien
 
 def getBySDT(sdt):
-    return phieuTiepNhanXe.query.filter_by(
-        sdtKhachHang=sdt
+    return KhachHang.query.filter_by(
+        soDienThoai=sdt.strip()
     ).order_by(
-        phieuTiepNhanXe.id.desc()
+        KhachHang.maKH.desc()
     ).first()
 
 
 def getByBienSo(bienSo):
-    return phieuTiepNhanXe.query.filter_by(
-        bienSoXe=bienSo.upper()
-    ).order_by(
-        phieuTiepNhanXe.id.desc()
+    return Xe.query.filter_by(
+        bienSoXe=bienSo.strip().upper()
     ).first()
 
 
-def countToday():
-    today = date.today()
+#kiem tra gioi gian tiep nhan
+
+def countToday(ngay=None):
+    ngay = ngay or date.today()
 
     start = datetime.combine(
-        today,
-        datetime.min.time()
+        ngay,
+        time.min
     )
 
-    end = datetime.combine(
-        today,
-        datetime.max.time()
-    )
+    end = start + timedelta(days=1)
 
-    return phieuTiepNhanXe.query.filter(
-        phieuTiepNhanXe.ngayTiepNhanXe >= start,
-        phieuTiepNhanXe.ngayTiepNhanXe <= end
+    return PhieuTiepNhan.query.filter(
+        PhieuTiepNhan.ngayTiepNhan >= start,
+        PhieuTiepNhan.ngayTiepNhan < end
     ).count()
 
 
+#luu du lieu vao csdl
+
+def addKhachHang(khachHang):
+    db.session.add(khachHang)
+    db.session.flush()
+
+    return khachHang
+
+
+def addXe(xe):
+    db.session.add(xe)
+    db.session.flush()
+
+    return xe
+
+
 def addPhieu(phieu):
-    try:
-        db.session.add(phieu)
-        db.session.commit()
-        return True
-    except Exception:
-        db.session.rollback()
-        raise
+    db.session.add(phieu)
+    db.session.flush()
+
+    return phieu
 
 
-def updatePhieu(phieu):
-    try:
-        db.session.commit()
-        return True
-    except Exception:
-        db.session.rollback()
-        raise
+#cau hinh he thong
 
+def getConfig(forUpdate=False):
+    query = CauHinh.query.filter_by(
+        maCauHinh=1
+    )
 
-def deletePhieu(phieu):
-    try:
-        db.session.delete(phieu)
-        db.session.commit()
-        return True
-    except Exception:
-        db.session.rollback()
-        raise
+    if forUpdate:
+        query = query.with_for_update()
 
-
-def getConfig():
-    config = cauHinhTiepNhanXe.query.first()
+    config = query.first()
 
     if config is None:
-        config = cauHinhTiepNhanXe(
-            gioiHanXe=30
+        raise ValueError(
+            "Chưa khởi tạo cấu hình hệ thống."
         )
-
-        db.session.add(config)
-        db.session.commit()
 
     return config
 
 
 def updateGioiHan(limit):
-    config = getConfig()
+    config = getConfig(forUpdate=True)
     config.gioiHanXe = limit
 
-    db.session.commit()
+    db.session.flush()
 
     return config
+
+
+#danh muc loi hong
+
+def getDanhSachLoi():
+    return LoiHong.query.order_by(
+        LoiHong.nhomLoi,
+        LoiHong.tenLoi
+    ).all()
+
+
+def getLoiById(maLoi):
+    return db.session.get(
+        LoiHong,
+        maLoi
+    )
+
+
+def getLoiByName(nhomLoi, tenLoi):
+    return LoiHong.query.filter_by(
+        nhomLoi=nhomLoi,
+        tenLoi=tenLoi
+    ).first()
