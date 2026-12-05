@@ -1,32 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-    <title>{% block title %}AutoCare{% endblock %}</title>
+    <title>
+        {% block title %}Repair Center{% endblock %}
+    </title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
 
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- CSS riêng của từng màn hình -->
     {% block styles %}{% endblock %}
 </head>
 
-
 <body>
-    {% block header %}
-        {% include 'components/header.html' %}
+
+    {% block body %}
+
+        {% if current_user.is_authenticated %}
+
+            <div class="app-layout">
+
+                {% block sidebar %}
+                    {% include 'components/sidebar.html' ignore missing %}
+                {% endblock %}
+
+                <div class="app-main">
+
+                    {% block header %}
+                        {% include 'components/header.html' %}
+                    {% endblock %}
+
+                    <main class="app-content">
+
+                        {% include 'components/flash_messages.html' %}
+
+                        {% block breadcrumb %}{% endblock %}
+
+                        {% block content %}{% endblock %}
+
+                    </main>
+
+                    {% block footer %}{% endblock %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
     {% endblock %}
 
-    {% block content %}
-    {% endblock %}
-
-    {% block footer %}
-        {% include 'components/footer.html' %}
-    {% endblock %}
-
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- JavaScript dùng chung -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- JavaScript riêng của từng màn hình -->
     {% block scripts %}{% endblock %}
+
 </body>
 </html>

@@ -1,278 +1,93 @@
 {% extends 'layouts/base.html' %}
 
-{% block title %}Dashboard Quản lý{% endblock %}
-
-{% block styles %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/quanly.css') }}">
+{% block title %}
+    Quản lý trung tâm
 {% endblock %}
 
 {% block content %}
 
-<div class="manager-layout">
+<div class="mb-4">
 
-    <!-- SIDEBAR -->
-    <aside class="manager-sidebar">
+    <h4 class="fw-semibold">
+        Quản lý trung tâm
+    </h4>
 
-        <!-- LOGO -->
-        <div class="manager-logo">
-            <div class="manager-logo-icon">
-                <i class="bi bi-car-front-fill"></i>
+    <p class="text-muted">
+        Xin chào, {{ user_info.hoTen }}
+    </p>
+
+</div>
+
+<div class="row g-3">
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+
+                <i class="bi bi-bar-chart fs-2 text-primary"></i>
+
+                <h5 class="mt-3">
+                    Báo cáo và thống kê
+                </h5>
+
+                <p class="text-muted">
+                    Doanh thu, tỷ lệ loại xe
+                    và các lỗi thường gặp.
+                </p>
+
+                <span class="badge bg-warning text-dark">
+                    Đang phát triển
+                </span>
+
             </div>
+        </div>
+    </div>
 
-            <div>
-                <h4>Garage Management</h4>
-                <small>Management System</small>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+
+                <i class="bi bi-cash-stack fs-2 text-primary"></i>
+
+                <h5 class="mt-3">
+                    Đơn giá linh kiện
+                </h5>
+
+                <p class="text-muted">
+                    Tra cứu và cập nhật
+                    đơn giá linh kiện.
+                </p>
+
+                <span class="badge bg-warning text-dark">
+                    Đang phát triển
+                </span>
+
             </div>
         </div>
+    </div>
 
-        <!-- MENU -->
-        <div class="manager-menu-title">
-            MENU QUẢN LÝ
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+
+                <i class="bi bi-gear fs-2 text-primary"></i>
+
+                <h5 class="mt-3">
+                    Cấu hình vận hành
+                </h5>
+
+                <p class="text-muted">
+                    Điều chỉnh thuế VAT và
+                    giới hạn xe tiếp nhận mỗi ngày.
+                </p>
+
+                <span class="badge bg-warning text-dark">
+                    Đang phát triển
+                </span>
+
+            </div>
         </div>
-
-        <nav class="manager-nav">
-
-            <a href="{{ url_for('quanly.index') }}"
-               class="manager-nav-link active">
-                <i class="bi bi-grid-fill"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
-               class="manager-nav-link">
-                <span>&#128101</span>
-                <span>Quản lý nhân viên</span>
-            </a>
-
-            <a href="{{ url_for('quanly.tiepnhanxe') }}"
-               class="manager-nav-link">
-                <span>&#128663</span>
-                <span>Tiếp nhận xe</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128187</span>
-                <span>Quản lý sửa chữa</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128203</span>
-                <span>Hóa đơn</span>
-            </a>
-
-            <a href="#"
-               class="manager-nav-link">
-                <span>&#128202</span>
-                <span>Thống kê</span>
-            </a>
-
-        </nav>
-
-        <!-- LOGOUT -->
-        <div class="manager-sidebar-bottom">
-
-            <a href="{{ url_for('auth.logout') }}"
-               class="manager-nav-link logout-link">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Đăng xuất</span>
-            </a>
-
-        </div>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="manager-main">
-
-        <div class="manager-dashboard">
-
-            <!-- TOPBAR -->
-            <header class="manager-header">
-                <div>
-                    <h2>Dashboard Quản lý</h2>
-                    <p>QUẢN LÝ HOẠT ĐỘNG TRUNG TÂM SỬA XE</p>
-                </div>
-
-                <div class="manager-profile">
-                    <div class="manager-avatar">QL</div>
-
-                    <div>
-                        <strong>Quản lý</strong>
-                        <small>Manager</small>
-                    </div>
-                </div>
-            </header>
-
-            <!-- WELCOME -->
-            <section class="manager-welcome">
-
-                <div>
-                    <span>MANAGER WORKSPACE</span>
-
-                    <h3>CHÀO MỪNG ĐẾN TRANG QUẢN LÝ</h3>
-
-                    <p>
-                        Theo dõi nhân viên và hoạt động vận hành
-                        của trung tâm sửa chữa xe.
-                    </p>
-                </div>
-
-                <div class="manager-welcome-icon">
-                    <i class="bi bi-gear-wide-connected"></i>
-                </div>
-
-            </section>
-
-            <!-- STATISTICS -->
-            <section class="manager-stats">
-
-                <div class="manager-stat-card">
-
-                    <div class="stat-icon purple">
-                        <span>&#128100</span>
-                    </div>
-
-                    <div>
-                        <p>Tổng nhân viên</p>
-                        <h3>{{ tongNhanVien }}</h3>
-                        <small>Nhân viên trong hệ thống</small>
-                    </div>
-
-                </div>
-
-                <div class="manager-stat-card">
-
-                    <div class="stat-icon green">
-                        <span>&#128119</span>
-                    </div>
-
-                    <div>
-                        <p>Đang làm việc</p>
-                        <h3>{{ nhanVienDangLam }}</h3>
-                        <small>Nhân viên đang hoạt động</small>
-                    </div>
-
-                </div>
-
-                <div class="manager-stat-card">
-
-                    <div class="stat-icon blue">
-                        <span>&#128110</span>
-                    </div>
-
-                    <div>
-                        <p>Tiếp nhận xe</p>
-                        <h3>Quản lý</h3>
-                        <small>Theo dõi xe tại gara</small>
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- MANAGEMENT -->
-            <section class="manager-section">
-
-                <div class="manager-section-heading">
-                    <h4>Chức năng quản lý</h4>
-                    <p>Các nghiệp vụ dành cho quản lý trung tâm</p>
-                </div>
-
-                <div class="manager-function-grid">
-
-                    <!-- EMPLOYEE -->
-                    <div class="manager-function-card">
-
-                        <div class="function-icon purple">
-                            <span>&#128101</span>
-                        </div>
-
-                        <h5>Quản lý nhân viên</h5>
-
-                        <p>
-                            Xem danh sách, thêm mới, cập nhật
-                            và quản lý trạng thái nhân viên.
-                        </p>
-
-                        <a href="{{ url_for('quanly.them_nhanvien') }}"
-                           class="manager-button secondary">
-                            <i class="bi bi-plus-lg"></i>
-                            Thêm nhân viên
-                        </a>
-
-                    </div>
-
-                    <!-- VEHICLE -->
-                    <div class="manager-function-card">
-
-                        <div class="function-icon blue">
-                            <span>&#128663</span>
-                        </div>
-
-                        <h5>Tiếp nhận xe</h5>
-
-                        <p>
-                            Theo dõi thông tin xe khách hàng
-                            và tình trạng tiếp nhận tại gara.
-                        </p>
-
-                        <a href="{{ url_for('quanly.tiepnhanxe') }}" class="manager-button secondary">
-                            <i class="bi bi-plus-lg"></i>
-                            Truy cập tiếp nhận xe
-                        </a>
-
-                    </div>
-
-                    <!-- REPAIR -->
-                    <div class="manager-function-card">
-
-                        <div class="function-icon orange">
-                            <span>&#128187</span>
-                        </div>
-
-                        <h5>Quản lý sửa chữa</h5>
-
-                        <p>
-                            Theo dõi tiến độ sửa chữa,
-                            lỗi kỹ thuật và trạng thái xe.
-                        </p>
-
-                        <div class="function-coming-soon">
-                            Chức năng đang phát triển
-                        </div>
-
-                    </div>
-
-                    <!-- INVOICE -->
-                    <div class="manager-function-card">
-
-                        <div class="function-icon pink">
-                            <span>&#128202</span>
-                        </div>
-
-                        <h5>Hóa đơn và doanh thu</h5>
-
-                        <p>
-                            Theo dõi hóa đơn thanh toán
-                            và tình hình doanh thu của gara.
-                        </p>
-
-                        <div class="function-coming-soon">
-                            Chức năng đang phát triển
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </div>
-
-    </main>
+    </div>
 
 </div>
 

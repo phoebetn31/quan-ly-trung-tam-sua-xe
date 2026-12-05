@@ -2,18 +2,27 @@ from flask import render_template, Blueprint, request, redirect, url_for, flash
 from app.services import admin_service
 from flask import abort
 from flask_login import current_user, login_required
+from app.permissions import permission_required
 
 bp = Blueprint('admin', __name__)
 
 # kiem tra quyen quan tri vien
 @bp.before_request
-@login_required
+@permission_required(
+    "CF01",
+    role="Quản trị viên"
+)
 def kiemTraQuyen():
-    if current_user.vaiTro.tenVaiTro != "Quản trị viên":
-        abort(403)
 
     if request.endpoint != "admin.index":
-        abort(503, description="Chức năng đang được chuyển đổi sang MySQL.")
+
+        abort(
+            503,
+            description=(
+                "Chức năng đang được "
+                "chuyển đổi sang MySQL."
+            )
+        )
 
 
 

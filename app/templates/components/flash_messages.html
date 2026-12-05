@@ -1,10 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
 
-</body>
-</html>
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            {% set alert_type = {
+                'success': 'success',
+                'warning': 'warning',
+                'error': 'danger',
+                'danger': 'danger',
+                'info': 'info',
+                'message': 'info'
+            }.get(category, 'info') %}
+
+            {% set icon = {
+                'success': 'bi-check-circle-fill',
+                'warning': 'bi-exclamation-triangle-fill',
+                'danger': 'bi-x-circle-fill',
+                'info': 'bi-info-circle-fill'
+            }.get(alert_type, 'bi-info-circle-fill') %}
+
+            <div class="alert alert-{{ alert_type }}
+                        alert-dismissible fade show
+                        d-flex align-items-center"
+                 role="alert">
+
+                <i class="bi {{ icon }} me-2"></i>
+
+                <div>
+                    {{ message }}
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Đóng">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}

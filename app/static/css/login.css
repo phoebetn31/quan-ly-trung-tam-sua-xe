@@ -1,226 +1,252 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
+/* ========================================
+   UI01 - GIAO DIEN DANG NHAP
+======================================== */
 
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: linear-gradient(
-        135deg,
-        #e0e7ff,
-        #f5eaff,
-        #e8edfc
-    );
-}
+/* Bo cuc hai cot */
 
 .login-container {
-    width: 100%;
-    padding: 20px;
     display: flex;
-    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ========================================
+   COT TRAI - NHAN DIEN HE THONG
+======================================== */
+
+.login-brand {
+    flex: 0 0 45%;
+    min-width: 0;
+
+    background: var(--primary-dark, #4C1D95);
+    color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
-}
+    justify-content: center;
 
-.login-card {
-    width: 420px;
     padding: 40px;
-    border-radius: 25px;
-
-    background: rgba(255, 255, 255, 0.9);
-
-    box-shadow:
-        0 15px 45px rgba(90, 80, 150, 0.15);
-
-    border: 1px solid rgba(255,255,255,0.8);
+    text-align: center;
 }
+
+.brand-logo {
+    width: 240px;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 28px;
+}
+
+.login-brand h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.brand-description {
+    font-size: 14px;
+    color: #EDE9FE;
+    margin-bottom: 10px;
+}
+
+.brand-subtitle {
+    font-size: 13px;
+    color: #C4B5FD;
+    margin: 0;
+}
+
+/* ========================================
+   COT PHAI - BIEU MAU DANG NHAP
+======================================== */
+
+.login-content {
+    flex: 1;
+    min-width: 0;
+    background: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Tieu de */
 
 .login-header {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.logo {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 18px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 20px;
-
-    color: white;
-    font-size: 27px;
-
-    background: linear-gradient(
-        135deg,
-        #6366f1,
-        #a855f7
-    );
-
-    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+    margin-bottom: 24px;
 }
 
 .login-header h2 {
-    font-size: 20px;
-    color: #37345f;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1F2937;
+    margin: 0 0 4px;
 }
 
 .login-header p {
-    font-size: 13px;
-    color: #9994b2;
+    color: #6B7280;
+    font-size: 14px;
+    margin: 0;
 }
+
+/* Bieu mau */
 
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
-.premium-input {
-    height: 55px;
-    display: flex;
-    align-items: center;
-
-    padding: 0 18px;
-    gap: 12px;
-
-    border: 1px solid #e5e3f3;
-    border-radius: 50px;
-
-    background: #f8f7ff;
-
-    transition: all 0.3s ease;
+.login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
 }
 
-.premium-input:focus-within {
-    border-color: #9585f5;
-
-    box-shadow:
-        0 0 0 4px rgba(149, 133, 245, 0.12);
+.required {
+    color: #DC2626;
 }
 
-.premium-input > i {
-    color: #9388bd;
-}
+/* O nhap lieu */
 
-.premium-input input {
-    flex: 1;
-    min-width: 0;
+.login-input {
+    width: 100%;
+    height: 48px;
 
-    border: none;
+    padding: 12px 14px;
+
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    background: #FFFFFF;
+
+    font: inherit;
+    color: #1F2937;
     outline: none;
 
-    background: transparent;
-
-    font-size: 14px;
-    color: #4b456c;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
 }
 
-.premium-input input::placeholder {
-    color: #aaa5bd;
+.login-input::placeholder {
+    color: #9CA3AF;
+}
+
+.login-input:focus {
+    border-color: var(--primary, #6D28D9);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+/* Mat khau */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .login-input {
+    padding-right: 48px;
 }
 
 .password-toggle {
-    width: 34px;
-    height: 34px;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
 
     border: none;
     background: transparent;
 
-    color: #9388bd;
+    font-size: 20px;
+    color: #6B7280;
     cursor: pointer;
 }
 
-.form-options {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    font-size: 12px;
+.password-toggle:hover {
+    color: var(--primary, #6D28D9);
 }
 
-.remember-option {
-    display: flex;
-    align-items: center;
-    gap: 7px;
+/* Nut dang nhap */
 
-    color: #77728e;
-    cursor: pointer;
-}
+.login-button {
+    width: 100%;
+    height: 48px;
 
-.remember-option input {
-    accent-color: #8975ec;
-}
-
-.form-options a {
-    color: #8975ec;
-    text-decoration: none;
-}
-
-.form-options a:hover {
-    text-decoration: underline;
-}
-
-.premium-button {
-    height: 55px;
+    background: var(--primary, #6D28D9);
+    color: #FFFFFF;
 
     border: none;
-    border-radius: 50px;
+    border-radius: 6px;
 
-    background: linear-gradient(
-        105deg,
-        #6366f1,
-        #a855f7
-    );
-
-    color: white;
     font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-
+    font-weight: 600;
     cursor: pointer;
 
-    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
-
-    transition: all 0.3s ease;
+    transition: background 0.2s;
 }
 
-.premium-button:hover {
-    transform: translateY(-3px);
-
-    box-shadow: 0 12px 25px rgba(124, 58, 237, 0.35);
+.login-button:hover {
+    background: var(--primary-dark, #4C1D95);
 }
 
-.premium-button:active {
-    transform: scale(0.98);
+/* Khu vuc thong bao */
+
+.login-messages {
+    margin-top: 20px;
+    min-height: 100px;
 }
 
-.login-footer {
-    margin-top: 30px;
-    text-align: center;
-    color: #aaa5bd;
-    font-size: 11px;
+.login-messages .alert {
+    font-size: 13px;
+    border-radius: 8px;
 }
 
-@media (max-width: 480px) {
-    .login-card {
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-brand {
+        flex: none;
         width: 100%;
-        padding: 30px 22px;
+        padding: 28px 20px;
+    }
+
+    .brand-logo {
+        width: 120px;
+        margin-bottom: 16px;
+    }
+
+    .login-brand h1 {
+        font-size: 24px;
+    }
+
+    .brand-description {
+        font-size: 12px;
+    }
+
+    .login-content {
+        padding: 32px 24px;
+    }
+
+    .login-header h2 {
+        font-size: 26px;
+    }
+
+    .login-messages {
+        min-height: 0;
     }
 }

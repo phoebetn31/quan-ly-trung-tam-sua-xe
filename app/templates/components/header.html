@@ -1,98 +1,35 @@
 
-<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+<header class="app-header">
 
-    <div class="container-fluid">
+    <button type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Thu gọn hoặc mở menu"
+            aria-controls="appSidebar"
+            aria-expanded="true">
 
-        <a class="navbar-brand"
-           href="{{ url_for('auth.index') }}">
-            AutoCare
-        </a>
+        <i class="bi bi-list"></i>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mynavbar">
+    </button>
 
-            <span class="navbar-toggler-icon"></span>
+    <div class="header-user">
 
-        </button>
+        <div class="user-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
 
-        <div class="collapse navbar-collapse"
-             id="mynavbar">
+        <div class="user-details">
 
-            <ul class="navbar-nav me-auto">
+            <div class="user-name">
+                {{ user_info.hoTen }}
+            </div>
 
-                {% if current_user.is_authenticated %}
-
-                    {% set vaiTro = current_user.vaiTro.tenVaiTro %}
-
-                    {% if vaiTro == 'Nhân viên tiếp nhận' %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{{ url_for('tiepnhanxe.danhsachphieu') }}">
-                            Tiếp nhận xe
-                        </a>
-                    </li>
-
-                    {% elif vaiTro == 'Quản trị viên' %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{{ url_for('admin.index') }}">
-                            Quản trị hệ thống
-                        </a>
-                    </li>
-
-                    {% elif vaiTro == 'Quản lý' %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{{ url_for('quanly.index') }}">
-                            Quản lý trung tâm
-                        </a>
-                    </li>
-
-                    {% endif %}
-
-                {% endif %}
-
-            </ul>
-
-            <ul class="navbar-nav">
-
-                {% if current_user.is_authenticated %}
-
-                <li class="nav-item">
-                    <span class="navbar-text">
-                        {{ current_user.nhanVien.hoTen }}
-                        -
-                        {{ current_user.vaiTro.tenVaiTro }}
-                    </span>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url_for('auth.logout') }}">
-                        Đăng xuất
-                    </a>
-                </li>
-
-                {% else %}
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url_for('auth.login') }}">
-                        Đăng nhập
-                    </a>
-                </li>
-
-                {% endif %}
-
-            </ul>
+            <div class="user-role">
+                {{ user_info.vaiTro }}
+            </div>
 
         </div>
 
     </div>
 
-</nav>
+</header>

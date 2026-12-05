@@ -1,8 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, abort, flash
-from flask_login import current_user, login_required
-from functools import wraps
-from app.models.auth import NhanVien, TaiKhoan
 
+from app.permissions import permission_required
 from app.services import nhanvien_service as nv
 
 
@@ -11,48 +9,32 @@ bp = Blueprint("quanly", __name__)
 
 # === Kiểm tra quyền Admin và Quản lý ===
 
-# kiem tra quyen quan ly
-def manager_required(func):
-    @wraps(func)
-    @login_required
-    def wrapper(*args, **kwargs):
-
-        if current_user.vaiTro.tenVaiTro != "Quản lý":
-            abort(403)
-
-        return func(*args, **kwargs)
-
-    return wrapper
-
-# tam khoa cac chuc nang dang su dung JSON
 @bp.before_request
-@login_required
+@permission_required(
+    "CF01",
+    role="Quản lý"
+)
 def kiemTraPhanHe():
-    if current_user.vaiTro.tenVaiTro != "Quản lý":
-        abort(403)
 
     if request.endpoint != "quanly.index":
-        abort(503, description="Chức năng đang được chuyển đổi sang MySQL.")
+
+        abort(
+            503,
+            description=(
+                "Chức năng đang được "
+                "chuyển đổi sang MySQL."
+            )
+        )
 
 # === Dashboard Quản lý ===
 @bp.route('/')
-@manager_required
 def index():
-    tongNhanVien = NhanVien.query.count()
-
-    nhanVienDangLam = TaiKhoan.query.filter_by(
-        trangThai="HOAT_DONG"
-    ).count()
-
     return render_template(
-        'quanly/index.html',
-        tongNhanVien=tongNhanVien,
-        nhanVienDangLam=nhanVienDangLam
+        'quanly/index.html'
     )
 
 # === Danh sách nhân viên ===
 @bp.route('/nhanvien')
-@manager_required
 def danhsach_nhanvien():
     tuKhoa = request.args.get('keyword', '').strip().lower()
 
@@ -77,7 +59,6 @@ def danhsach_nhanvien():
 
 # === Thêm nhân viên ===
 @bp.route('/nhanvien/them', methods=['GET', 'POST'])
-@manager_required
 def them_nhanvien():
     if request.method == 'POST':
         nhanvien = {
@@ -112,7 +93,6 @@ def them_nhanvien():
 
 # === Cập nhật nhân viên ===
 @bp.route('/nhanvien/capnhat/<maNV>', methods=['GET', 'POST'])
-@manager_required
 def capnhat_nhanvien(maNV):
     nhanvien = nv.get_nhanviens_getID(maNV)
 
@@ -151,7 +131,6 @@ def capnhat_nhanvien(maNV):
 
 # === Xóa nhân viên ===
 @bp.route('/nhanvien/xoa/<maNV>', methods=['POST'])
-@manager_required
 def xoa_nhanvien(maNV):
     nhanvien = nv.get_nhanviens_getID(maNV)
 

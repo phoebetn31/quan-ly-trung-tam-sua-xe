@@ -1,37 +1,20 @@
-
-from functools import wraps
-from flask import Blueprint, render_template,request, redirect, url_for, abort, flash
-from flask_login import current_user,login_required
+from flask import Blueprint, render_template, request, redirect, url_for, abort, flash
+from flask_login import current_user
+from app.permissions import permission_required
 
 from app.services import tiepnhanxe_service as tnx
 
 
 bp = Blueprint("tiepnhanxe", __name__)
 
-
-#kiem tra quyen tiep nhan
-
-def reception_required(func):
-    @wraps(func)
-    @login_required
-    def wrapper(*args, **kwargs):
-        vaiTro = current_user.vaiTro
-
-        if not isinstance(vaiTro, str):
-            vaiTro = vaiTro.tenVaiTro
-
-        if vaiTro.strip().upper() != "NHÂN VIÊN TIẾP NHẬN":
-            abort(403)
-
-        return func(*args, **kwargs)
-
-    return wrapper
-
 #danh sach phieu tiep nhan
 
 @bp.route("/")
 @bp.route("/danhsach")
-@reception_required
+@permission_required(
+    "TN01", "TN02",
+    role="Nhân viên tiếp nhận"
+)
 def danhsachphieu():
     phieuList = tnx.getAll()
     dashboard = tnx.getDashBoard()
@@ -49,7 +32,7 @@ def danhsachphieu():
         ]
 
     return render_template(
-        "quanly/tiepnhanxe/danhsachphieu.html",
+        "reception/danhsachphieu.html",
         phieuList=phieuList,
         dashboard=dashboard,
         keyword=keyword
@@ -58,7 +41,10 @@ def danhsachphieu():
 #lap phieu tiep nhan
 
 @bp.route("/lapphieu", methods=["GET", "POST"])
-@reception_required
+@permission_required(
+    "TN01", "TN02",
+    role="Nhân viên tiếp nhận"
+)
 def lapphieu():
     dashboard = tnx.getDashBoard()
 
@@ -96,7 +82,7 @@ def lapphieu():
         )
 
     return render_template(
-        "quanly/tiepnhanxe/lapphieu.html",
+        "reception/lapphieu.html",
         dashboard=dashboard,
         danhSachLoi=tnx.getDanhSachLoi(),
         formData=request.form
@@ -106,7 +92,10 @@ def lapphieu():
 #chi tiet phieu tiep nhan
 
 @bp.route("/chitietphieu/<int:id>")
-@reception_required
+@permission_required(
+    "TN01",
+    role="Nhân viên tiếp nhận"
+)
 def chitietphieu(id):
     phieu = tnx.getByID(id)
 
@@ -114,7 +103,7 @@ def chitietphieu(id):
         abort(404)
 
     return render_template(
-        "quanly/tiepnhanxe/chitietphieu.html",
+        "reception/chitietphieu.html",
         phieu=phieu
     )
 
@@ -122,7 +111,10 @@ def chitietphieu(id):
 #api tra cuu khach hang
 
 @bp.route("/tracuukhachhang")
-@reception_required
+@permission_required(
+    "TN01",
+    role="Nhân viên tiếp nhận"
+)
 def tra_cuu_khach_hang():
     sdt = request.args.get(
         "sdt", ""
@@ -145,7 +137,10 @@ def tra_cuu_khach_hang():
 #tra cuu phuong tien
 
 @bp.route("/tracuuphuongtien")
-@reception_required
+@permission_required(
+    "TN01",
+    role="Nhân viên tiếp nhận"
+)
 def tra_cuu_phuong_tien():
     bienSo = request.args.get(
         "bienSo", ""

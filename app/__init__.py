@@ -1,10 +1,13 @@
 from flask import Flask
 from pathlib import Path
-
-from app.extensions import login_manager, db
+from flask_login import current_user
 from config import Config
-from app.services import taikhoan_service as tk
 
+from app.menu import get_menu_items
+from app.permissions import get_user_permissions
+from app.extensions import login_manager, db
+from app.services import taikhoan_service as tk
+from app.error_handlers import register_error_handlers
 
 def create_app():
     app = Flask(__name__, instance_relative_config=True)
@@ -47,6 +50,36 @@ def create_app():
 
         return taiKhoan
 
+    # === Du lieu giao dien dung chung ===
+    @app.context_processor
+    def inject_global_data():
+
+        if not current_user.is_authenticated:
+            return {
+                "menu_items": [],
+                "user_info": None,
+                "user_permissions": []
+            }
+
+        vai_tro = current_user.vaiTro
+
+        user_info = {
+            "maTK": current_user.maTK,
+            "tenDangNhap": current_user.tenDangNhap,
+            "hoTen": current_user.nhanVien.hoTen,
+            "vaiTro": vai_tro.tenVaiTro
+        }
+
+        user_permissions = sorted(
+            get_user_permissions()
+        )
+
+        return {
+            "menu_items": get_menu_items(),
+            "user_info": user_info,
+            "user_permissions": user_permissions
+        }
+
     # === Đăng ký Blueprint ===
     from app.routes.auth import bp as auth_bp
     from app.routes.admin import bp as admin_bp
@@ -57,5 +90,8 @@ def create_app():
     app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(quanly_bp, url_prefix="/quanly")
     app.register_blueprint(tiepnhanxe_bp, url_prefix="/tiepnhan")
+
+    # Dang ky xu ly loi dung chung
+    register_error_handlers(app)
 
     return app

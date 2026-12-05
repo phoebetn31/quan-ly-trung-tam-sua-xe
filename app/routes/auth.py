@@ -1,7 +1,7 @@
 
 from flask import (
     Blueprint, render_template,
-    request, redirect, url_for, abort
+    request, redirect, url_for, abort, flash
 )
 
 from flask_login import (
@@ -78,6 +78,7 @@ def login():
 
         if taiKhoan is not None:
             if login_user(taiKhoan):
+                flash("Đăng nhập thành công!", "success")
                 return dieuHuong()
 
             err_msg = "Tài khoản không thể đăng nhập!"
@@ -87,16 +88,13 @@ def login():
         err_msg=err_msg
     )
 
-
 # trang tam cho cac phan he chua hoan thanh
 @bp.route("/chua-hoan-thanh")
 @login_required
 def chuaHoanThanh():
-    return """
-        <h2>Phân hệ đang được phát triển</h2>
-        <p>Bạn đã đăng nhập thành công.</p>
-        <a href="/logout">Đăng xuất</a>
-    """
+    return render_template(
+        "auth/chua_hoan_thanh.html"
+    )
 
 
 # dang xuat
