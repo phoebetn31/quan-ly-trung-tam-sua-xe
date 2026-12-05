@@ -1,39 +1,50 @@
+
+# ==========================================
+# MOI TRUONG AO PYTHON
+# ==========================================
 .venv/
 .venv_backup/
-.env
-__pycache__/
-*.pyc
+venv/
 
+# ==========================================
+# CAU HINH MOI TRUONG VA BAO MAT
+# ==========================================
 .env
 .env.*
 !.env.example
 
-*.db
-*.sqlite
-*.sqlite3
+# ==========================================
+# PYTHON CACHE
+# ==========================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
 
-reset_password.py
-
-# Local database and sensitive data
-*.db
-*.sqlite
-*.sqlite3
-instance/taikhoan.json
-
-# Local password reset script
-reset_password.py
-
-# Moi truong ao Python
-.venv/
-.venv_backup/
-
-# Cau hinh IDE
+# ==========================================
+# CAU HINH IDE
+# ==========================================
 .idea/
 .vscode/
 
-# Python cache
-__pycache__/
-*.pyc
+# ==========================================
+# CO SO DU LIEU CUC BO
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
 
-# Cau hinh bao mat
-.env
+# ==========================================
+# DU LIEU NOI BO VA NHAY CAM
+# ==========================================
+instance/taikhoan.json
+reset_password.py
+
+# ==========================================
+# FILE LOG VA FILE TAM
+# ==========================================
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
