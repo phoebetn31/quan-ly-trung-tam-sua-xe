@@ -22,3 +22,18 @@ instance/taikhoan.json
 
 # Local password reset script
 reset_password.py
+
+# Moi truong ao Python
+.venv/
+.venv_backup/
+
+# Cau hinh IDE
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Cau hinh bao mat
+.env
