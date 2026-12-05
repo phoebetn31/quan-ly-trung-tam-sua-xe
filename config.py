@@ -1,8 +1,13 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy.engine import URL
 
-load_dotenv() #doc thong tin trong env
+# Xac dinh thu muc goc cua project
+BASE_DIR = Path(__file__).resolve().parent
+
+# Doc cau hinh tu file .env
+load_dotenv(BASE_DIR / ".env")
 
 #lay thong tin tu DB
 class Config:

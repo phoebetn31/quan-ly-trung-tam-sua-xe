@@ -1,64 +1,57 @@
-import json
-from pathlib import Path
-from flask import current_app
+from app.extensions import db
+from app.models.auth import NhanVien
 
-def data_path():
-    return Path(current_app.config["EMPLOYEE_DATA_PATH"])
-
-
-# Đọc danh sách nhân viên
-def load_nhanviens():
-    with open(data_path(), encoding="utf_8") as f:
-        return json.load(f)
-
-# Lưu danh sách nhân viên
-def save_nhanviens(nhanviens):
-    with open(data_path(), "w", encoding="utf-8") as f:
-        json.dump(nhanviens, f, ensure_ascii=False, indent=4)
 
 # Lấy danh sách nhân viên
 def get_nhanviens():
-    return load_nhanviens()
+    return NhanVien.query.order_by(NhanVien.maNV.asc()).all()
 
 # Tìm nhân viên theo mã
 def get_nhanviens_getID(maNV):
-    nhanviens = load_nhanviens()
-
-    for nv in nhanviens:
-        if nv['maNV'] == maNV:
-            return nv
-
-    return None
+    return db.session.get(NhanVien, maNV)
 
 # Thêm nhân viên
 def add_nhanviens(nhanvien):
-    nhanviens = load_nhanviens()
-    for nv in nhanviens:
-        if nv['maNV'] == nhanvien['maNV']:
-            return False
-    nhanviens.append(nhanvien)
-    save_nhanviens(nhanviens)
-
-    return True
+    db.session.add(nhanvien)
+    db.session.flush()
+    return nhanvien
 
 # Cập nhật nhân viên
 def update_nhanviens(maNV, data):
-    nhanviens = load_nhanviens()
-    for nv in nhanviens:
-        if nv['maNV'] == maNV:
-            nv.update(data)
-            save_nhanviens(nhanviens)
-            return True
+    nhanvien = get_nhanviens_getID(maNV)
 
-    return False
+    if nhanvien is None:
+        return False
+
+    nhanvien.hoTen = data['hoTen']
+    nhanvien.email = data['email'] or None
+    nhanvien.soDienThoai = data['soDienThoai']
+
+    db.session.flush()
+    return True
 
 # Xóa nhân viên
 def delete_nhanviens(maNV):
-    nhanviens = load_nhanviens()
-    for nv in nhanviens:
-        if nv['maNV'] == maNV:
-            nhanviens.remove(nv)
-            save_nhanviens(nhanviens)
-            return True
+    nhanvien = get_nhanviens_getID(maNV)
 
-    return False
+    if nhanvien is None:
+        return False
+
+    # Khoa tai khoan neu da co tai khoan
+    if nhanvien.taiKhoan is not None:
+        nhanvien.taiKhoan.trangThai = "BI_KHOA"
+    else:
+        # Chi xoa truc tiep khi khong co du lieu lien quan
+        if (
+            nhanvien.phieuTiepNhanList
+            or nhanvien.phieuSuaChuaList
+            or nhanvien.hoaDonList
+            or nhanvien.thanhToanList
+        ):
+            return False
+
+        db.session.delete(nhanvien)
+
+    db.session.flush()
+
+    return True

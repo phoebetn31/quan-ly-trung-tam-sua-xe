@@ -1,0 +1,395 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}{{ tieuDe }}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/suachua.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="repair-management-page">
+
+    <!-- ĐƯỜNG DẪN -->
+    <div class="sc-breadcrumb">
+        Trang chủ / Sửa chữa / {{ tieuDe }}
+    </div>
+
+    <!-- TIÊU ĐỀ -->
+    <div class="sc-header">
+        <div>
+            <h2>{{ tieuDe }}</h2>
+            <p>Theo dõi và quản lý tiến độ sửa chữa phương tiện</p>
+        </div>
+
+        {% if choSua %}
+        <a href="{{ url_for('suachua.lapphieu') }}"
+           class="sc-button primary">
+            <i class="bi bi-plus-lg"></i>
+            Lập phiếu sửa chữa
+        </a>
+        {% endif %}
+    </div>
+
+
+    <!-- THỐNG KÊ -->
+    <section class="sc-stats">
+
+        <div class="sc-stat-card">
+            <div class="sc-stat-icon purple">
+                <i class="bi bi-clipboard-data"></i>
+            </div>
+
+            <div>
+                <p>Tổng số phiếu</p>
+                <h3>{{ dashboard.tongPhieu }}</h3>
+            </div>
+        </div>
+
+        <div class="sc-stat-card">
+            <div class="sc-stat-icon orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <div>
+                <p>Chờ sửa chữa</p>
+                <h3>{{ dashboard.soXeChoSua }}</h3>
+            </div>
+        </div>
+
+        <div class="sc-stat-card">
+            <div class="sc-stat-icon blue">
+                <i class="bi bi-tools"></i>
+            </div>
+
+            <div>
+                <p>Đang sửa chữa</p>
+                <h3>{{ dashboard.soXeDangSua }}</h3>
+            </div>
+        </div>
+
+        <div class="sc-stat-card">
+            <div class="sc-stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <div>
+                <p>Đã hoàn thành</p>
+                <h3>{{ dashboard.soXeDaSua }}</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DANH SÁCH SỬA CHỮA -->
+    <section class="sc-card">
+
+        <div class="sc-card-heading">
+            <div>
+                <h3>
+                    <i class="bi bi-list-task"></i>
+                    {{ tieuDe }}
+                </h3>
+
+                <p>Quản lý thông tin và trạng thái sửa chữa</p>
+            </div>
+        </div>
+
+        <!-- TÌM KIẾM VÀ LỌC -->
+        <form method="GET"
+              action="{{ url_for(endpoint) }}"
+              class="sc-filter">
+
+            <div class="sc-search">
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       name="keyword"
+                       value="{{ keyword }}"
+                       placeholder="Tìm mã tiếp nhận, biển số, khách hàng...">
+            </div>
+
+            {% if not choSua %}
+            <select name="trangThai" class="sc-select">
+
+                <option value="">
+                    Tất cả trạng thái
+                </option>
+
+                <option value="CHUA_HOAN_THANH"
+                        {% if trangThai=='CHUA_HOAN_THANH' %}selected{% endif %}>
+                Chưa hoàn thành
+                </option>
+
+                <option value="DA_HOAN_THANH"
+                        {% if trangThai=='DA_HOAN_THANH' %}selected{% endif %}>
+                Đã hoàn thành
+                </option>
+
+            </select>
+            {% endif %}
+
+            <button type="submit"
+                    class="sc-button primary">
+                <i class="bi bi-search"></i>
+                Tìm kiếm
+            </button>
+
+            <a href="{{ url_for(endpoint) }}"
+               class="sc-button secondary">
+                <i class="bi bi-arrow-clockwise"></i>
+                Làm mới
+            </a>
+
+        </form>
+
+        <!-- BẢNG DANH SÁCH -->
+        <div class="sc-table-wrapper">
+
+            <table class="sc-table">
+
+                <thead>
+                <tr>
+                    <th>Mã tiếp nhận</th>
+                    <th>Mã sửa chữa</th>
+                    <th>Khách hàng</th>
+                    <th>Phương tiện</th>
+                    <th>Ngày tiếp nhận</th>
+                    <th>Kỹ thuật viên</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {% for p in danhSach %}
+
+                <tr>
+
+                    <!-- MÃ TIẾP NHẬN -->
+                    <td>
+                            <span class="sc-code">
+                                TN-{{ p.maPhieuTN }}
+                            </span>
+                    </td>
+
+                    <!-- MÃ SỬA CHỮA -->
+                    <td>
+                        {% if p.phieuSuaChua %}
+                        <span class="sc-code">
+                                    SC-{{ p.phieuSuaChua.maPhieuSC }}
+                                </span>
+                        {% else %}
+                        <span class="sc-muted">—</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- KHÁCH HÀNG -->
+                    <td>
+                        <div class="sc-customer">
+
+                            <div class="sc-avatar">
+                                {{ p.xe.khachHang.hoTen[:1] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ p.xe.khachHang.hoTen }}
+                                </strong>
+
+                                <small>
+                                    {{ p.xe.khachHang.soDienThoai }}
+                                </small>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <!-- PHƯƠNG TIỆN -->
+                    <td>
+                        <div class="sc-vehicle">
+
+                            <strong>{{ p.xe.bienSoXe }}</strong>
+
+                            <small>
+                                {% if p.xe.loaiXe == 'XE_MAY' %}
+                                Xe máy
+                                {% elif p.xe.loaiXe == 'O_TO' %}
+                                Ô tô
+                                {% else %}
+                                {{ p.xe.loaiXe }}
+                                {% endif %}
+
+                                {% if p.xe.hangXe %}
+                                - {{ p.xe.hangXe }}
+                                {% endif %}
+                            </small>
+
+                        </div>
+                    </td>
+
+                    <!-- NGÀY TIẾP NHẬN -->
+                    <td>
+                        <div class="sc-date">
+                            {% if p.ngayTiepNhan %}
+
+                            <strong>
+                                {{ p.ngayTiepNhan.strftime('%d/%m/%Y') }}
+                            </strong>
+
+                            <small>
+                                {{ p.ngayTiepNhan.strftime('%H:%M') }}
+                            </small>
+
+                            {% else %}
+                            —
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <!-- KỸ THUẬT VIÊN -->
+                    <td>
+                        {% if p.phieuSuaChua and p.phieuSuaChua.nhanVien %}
+
+                        <div class="sc-technician">
+                            <i class="bi bi-person-circle"></i>
+
+                            {{ p.phieuSuaChua.nhanVien.hoTen }}
+                        </div>
+
+                        {% else %}
+
+                        <span class="sc-muted">
+                                    Chưa lập phiếu
+                                </span>
+
+                        {% endif %}
+                    </td>
+
+                    <!-- TRẠNG THÁI -->
+                    <td>
+
+                        {% if p.trangThaiPhieu == 'CHO_SUA' %}
+
+                        <span class="sc-status waiting">
+                                    Chờ sửa chữa
+                                </span>
+
+                        {% elif p.trangThaiPhieu == 'DANG_SUA' %}
+
+                        <span class="sc-status repairing">
+                                    Đang sửa chữa
+                                </span>
+
+                        {% elif p.trangThaiPhieu == 'DA_SUA' %}
+
+                        <span class="sc-status completed">
+                                    Đã sửa chữa
+                                </span>
+
+                        {% elif p.trangThaiPhieu == 'DA_THANH_TOAN' %}
+
+                        <span class="sc-status paid">
+                                    Đã thanh toán
+                                </span>
+
+                        {% else %}
+
+                        <span class="sc-status neutral">
+                                    {{ p.trangThaiPhieu }}
+                                </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- THAO TÁC -->
+                    <td>
+
+                        <div class="sc-row-actions">
+
+                            {% if p.trangThaiPhieu == 'CHO_SUA'
+                            and not p.phieuSuaChua %}
+
+                            <a href="{{ url_for(
+                                        'suachua.lapphieu',
+                                        maPhieuTN=p.maPhieuTN
+                                    ) }}"
+                               class="sc-action create">
+
+                                <i class="bi bi-file-earmark-plus"></i>
+                                Lập phiếu
+
+                            </a>
+
+                            {% elif p.phieuSuaChua %}
+
+                            <a href="{{ url_for('suachua.chitietphieu',id=p.phieuSuaChua.maPhieuSC) }}"
+                               class="sc-action detail">
+
+                                <i class="bi bi-eye"></i>
+                                Chi tiết
+
+                            </a>
+
+                            {% else %}
+
+                            <span class="sc-muted">—</span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8">
+
+                        <div class="sc-empty">
+
+                            <div class="sc-empty-icon">
+                                <i class="bi bi-clipboard-x"></i>
+                            </div>
+
+                            <h4>{{ "Không tìm thấy xe chờ sửa chữa" if choSua else "Không tìm thấy phiếu sửa chữa"
+                                }}</h4>
+
+                            <p>
+                                Chưa có phương tiện phù hợp
+                                với điều kiện tìm kiếm.
+                            </p>
+
+                            <a href="{{ url_for(endpoint) }}"
+                               class="sc-button secondary">
+                                Làm mới danh sách
+                            </a>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- CHÂN BẢNG -->
+        <div class="sc-table-footer">
+            Hiển thị {{ danhSach | length }} phương tiện
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

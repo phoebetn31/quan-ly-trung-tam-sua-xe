@@ -1,3 +1,4 @@
+
 from flask import Flask
 from pathlib import Path
 from flask_login import current_user
@@ -9,18 +10,20 @@ from app.extensions import login_manager, db
 from app.services import taikhoan_service as tk
 from app.error_handlers import register_error_handlers
 
+
 def create_app():
     app = Flask(__name__, instance_relative_config=True)
 
-    # === Nạp cấu hình ứng dụng ===
+    # === Nap cau hinh ung dung ===
     app.config.from_object(Config)
 
-    # === Đường dẫn JSON nhân viên ===
+    # === Duong dan JSON nhan vien cu ===
+    # Tam giu de tuong thich trong qua trinh tich hop
     app.config["EMPLOYEE_DATA_PATH"] = str(
         Path(app.instance_path) / "nhanvien.json"
     )
 
-    # === Khởi tạo các extensions ===
+    # === Khoi tao cac extensions ===
     db.init_app(app)
 
     # Dang ky toan bo Models ORM
@@ -32,7 +35,7 @@ def create_app():
     login_manager.login_message = "Vui lòng đăng nhập!"
     login_manager.login_message_category = "warning"
 
-    # tai nguoi dung tu MySQL
+    # === Tai nguoi dung tu MySQL ===
     @login_manager.user_loader
     def load_user(user_id):
         try:
@@ -80,18 +83,36 @@ def create_app():
             "user_permissions": user_permissions
         }
 
-    # === Đăng ký Blueprint ===
+    # === Dang ky Blueprint ===
     from app.routes.auth import bp as auth_bp
     from app.routes.admin import bp as admin_bp
     from app.routes.quanly import bp as quanly_bp
     from app.routes.tiepnhanxe import bp as tiepnhanxe_bp
+    from app.routes.suachua import bp as suachua_bp
 
     app.register_blueprint(auth_bp)
-    app.register_blueprint(admin_bp, url_prefix="/admin")
-    app.register_blueprint(quanly_bp, url_prefix="/quanly")
-    app.register_blueprint(tiepnhanxe_bp, url_prefix="/tiepnhan")
 
-    # Dang ky xu ly loi dung chung
+    app.register_blueprint(
+        admin_bp,
+        url_prefix="/admin"
+    )
+
+    app.register_blueprint(
+        quanly_bp,
+        url_prefix="/quanly"
+    )
+
+    app.register_blueprint(
+        tiepnhanxe_bp,
+        url_prefix="/tiepnhan"
+    )
+
+    app.register_blueprint(
+        suachua_bp,
+        url_prefix="/suachua"
+    )
+
+    # === Dang ky xu ly loi dung chung ===
     register_error_handlers(app)
 
     return app

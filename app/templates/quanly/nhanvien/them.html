@@ -1,19 +1,24 @@
+{% extends 'layouts/quanly_layout.html' %}
 
-{% extends 'layouts/base.html' %}
+{% block manager_styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/nhanvien.css') }}">
+{% endblock %}
 
-{% block title %}Thêm nhân viên{% endblock %}
-
-{% block content %}
-<div class="container mt-4 mb-5">
+{% block manager_content %}
+<div class="employee-page">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h3 class="fw-bold">Thêm nhân viên</h3>
-            <p class="text-muted mb-0">Nhập thông tin nhân viên mới</p>
+            <p class="text-muted mb-0">
+                Nhập thông tin nhân viên mới
+            </p>
         </div>
-        <a href="{{ url_for('quanly.index') }}"
+
+        <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
            class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Quay lại
+            Quay lại
         </a>
     </div>
 
@@ -27,72 +32,44 @@
         <div class="card-body p-4">
 
             <form method="POST">
-
                 <div class="row">
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Mã nhân viên</label>
-                        <input type="text" name="maNV"
+                        <input type="text"
                                class="form-control"
-                               placeholder="VD: NV001" required>
+                               value="Tự động tạo"
+                               disabled>
                     </div>
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Họ và tên</label>
-                        <input type="text" name="hoTen"
+                        <input type="text"
+                               name="hoTen"
                                class="form-control"
-                               placeholder="Nhập họ và tên" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Ngày sinh</label>
-                        <input type="date" name="ngaySinh"
-                               class="form-control">
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Giới tính</label>
-                        <select name="gioiTinh" class="form-select">
-                            <option value="Nam">Nam</option>
-                            <option value="Nữ">Nữ</option>
-                        </select>
+                               maxlength="100"
+                               value="{{ request.form.get('hoTen', '') }}"
+                               required>
                     </div>
 
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Số điện thoại</label>
-                        <input type="text" name="sdt"
+                        <input type="tel"
+                               name="soDienThoai"
                                class="form-control"
-                               placeholder="Nhập số điện thoại">
+                               pattern="[0-9]{10,15}"
+                               maxlength="15"
+                               value="{{ request.form.get('soDienThoai', '') }}"
+                               required>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Địa chỉ</label>
-                        <input type="text" name="diaChi"
+                        <label class="form-label">Email</label>
+                        <input type="email"
+                               name="email"
                                class="form-control"
-                               placeholder="Nhập địa chỉ">
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Chức vụ</label>
-                        <select name="chucVu" class="form-select">
-                            <option value="Nhân viên tiếp nhận">Nhân viên tiếp nhận</option>
-                            <option value="Kỹ thuật viên">Kỹ thuật viên</option>
-                            <option value="Nhân viên thu ngân">Nhân viên thu ngân</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Ngày vào làm</label>
-                        <input type="date" name="ngayVaoLam"
-                               class="form-control">
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Trạng thái</label>
-                        <select name="trangThai" class="form-select">
-                            <option value="Đang làm">Đang làm</option>
-                            <option value="Nghỉ việc">Đã nghỉ</option>
-                        </select>
+                               maxlength="254"
+                               value="{{ request.form.get('email', '') }}">
                     </div>
 
                 </div>

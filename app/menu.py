@@ -27,21 +27,28 @@ MENU_CONFIG = {
     ],
 
     "Nhân viên kỹ thuật": [
-        {
-            "ui": "UI05",
-            "label": "Xe chờ sửa chữa",
-            "icon": "bi-tools",
-            "permissions": ["SC01"],
-            "endpoint": None
-        },
-        {
-            "ui": "UI07",
-            "label": "Phiếu sửa chữa",
-            "icon": "bi-clipboard-check",
-            "permissions": ["SC01"],
-            "endpoint": None
-        }
-    ],
+    {
+        "ui": "UI05",
+        "label": "Xe chờ sửa chữa",
+        "icon": "bi-tools",
+        "permissions": ["SC01"],
+        "endpoint": "suachua.danhsach",
+        "related_endpoints": [
+            "suachua.lapphieu"
+        ]
+    },
+    {
+        "ui": "UI07",
+        "label": "Phiếu sửa chữa",
+        "icon": "bi-clipboard-check",
+        "permissions": ["SC01"],
+        "endpoint": "suachua.danhsachphieusuachua",
+        "related_endpoints": [
+            "suachua.chitietphieu",
+            "suachua.hoanthanh"
+        ]
+    }
+],
 
     "Nhân viên thu ngân": [
         {

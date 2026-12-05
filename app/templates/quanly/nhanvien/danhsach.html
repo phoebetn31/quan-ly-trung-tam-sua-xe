@@ -1,157 +1,347 @@
-{% extends 'layouts/base.html' %}
+{% extends 'layouts/quanly_layout.html' %}
 
-{% block title %}Danh sách nhân viên{% endblock %}
+{% block title %}Quản lý nhân viên{% endblock %}
 
-{% block content %}
+{% block manager_styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/nhanvien.css') }}">
+{% endblock %}
 
-<div class="container-fluid py-4">
+{% block manager_content %}
 
-    <!-- Tiêu đề -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="employee-page">
+
+    <!-- TIEU DE -->
+    <div class="employee-breadcrumb">
+        Trang chủ / Quản lý nhân viên
+    </div>
+
+    <div class="employee-header">
+
         <div>
-            <h3 class="fw-bold mb-1">Quản lý nhân viên</h3>
-            <p class="text-muted mb-0">Quản lý thông tin nhân viên trung tâm</p>
+            <h2>Quản lý nhân viên</h2>
+            <p>Quản lý thông tin nhân viên trung tâm</p>
         </div>
 
+        <a href="{{ url_for('quanly.them_nhanvien') }}"
+           class="employee-button primary">
 
+            <i class="bi bi-plus-lg"></i>
+            Thêm nhân viên
 
-        <a href="{{ url_for('quanly.them_nhanvien') }}" class="btn btn-primary">
-            + Thêm nhân viên
         </a>
+
     </div>
 
-    <!-- Thống kê -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body">
-                    <p class="text-muted mb-1">Tổng nhân viên</p>
-                    <h3 class="fw-bold">{{ nhanviens|length }}</h3>
-                </div>
+
+    <!-- THONG BAO -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
             </div>
-        </div>
+        {% endfor %}
+    {% endwith %}
 
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body">
-                    <p class="text-muted mb-1">Đang làm</p>
-                    <h3 class="fw-bold text-success">
-                        {{ nhanviens|selectattr('trangThai', 'equalto', 'Đang làm')|list|length }}
-                    </h3>
-                </div>
-            </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body">
-                    <p class="text-muted mb-1">Đã nghỉ việc</p>
-                    <h3 class="fw-bold text-danger">
-                        {{ nhanviens|selectattr('trangThai', 'equalto', 'Nghỉ việc')|list|length }}
-                    </h3>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- DEM TRANG THAI -->
+    {% set stats = namespace(active=0, locked=0) %}
 
-    <!-- Tìm kiếm -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
-            <form action="{{ url_for('quanly.danhsach_nhanvien') }}" method="GET"
-                  class="row g-2">
+    {% for nv in nhanviens %}
 
-                <div class="col-md-10">
-                    <input type="text" name="keyword"
-                           class="form-control"
-                           placeholder="Tìm theo mã nhân viên, họ tên hoặc số điện thoại..."
-                           value="{{ request.args.get('keyword', '') }}">
-                </div>
+        {% if nv.taiKhoan %}
 
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">
-                        Tìm kiếm
-                    </button>
-                </div>
+            {% if nv.taiKhoan.trangThai == 'HOAT_DONG' %}
+                {% set stats.active = stats.active + 1 %}
 
-            </form>
-        </div>
-    </div>
+            {% elif nv.taiKhoan.trangThai == 'BI_KHOA' %}
+                {% set stats.locked = stats.locked + 1 %}
 
-    <!-- Bảng nhân viên -->
-    <div class="card shadow-sm border-0">
-        <div class="card-body">
+            {% endif %}
 
-            <div class="d-flex justify-content-between mb-3">
-                <h5 class="fw-bold mb-0">Danh sách nhân viên</h5>
-                <span class="text-muted">
-                    {{ nhanviens|length }} nhân viên
-                </span>
+        {% endif %}
+
+    {% endfor %}
+
+
+    <!-- THONG KE -->
+    <section class="employee-stats">
+
+        <div class="employee-stat-card">
+
+            <div class="employee-stat-icon purple">
+                <i class="bi bi-people-fill"></i>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Mã NV</th>
-                            <th>Họ và tên</th>
-                            <th>Giới tính</th>
-                            <th>Số điện thoại</th>
-                            <th>Chức vụ</th>
-                            <th>Ngày vào làm</th>
-                            <th>Trạng thái</th>
-                            <th class="text-center">Thao tác</th>
-                        </tr>
-                    </thead>
+            <div>
+                <p>Tổng nhân viên trong danh sách</p>
+                <h3>{{ nhanviens | length }}</h3>
+                <small>Nhân viên</small>
+            </div>
 
-                    <tbody>
-                        {% for nv in nhanviens %}
-                        <tr>
-                            <td class="fw-bold">{{ nv.maNV }}</td>
-                            <td>{{ nv.hoTen }}</td>
-                            <td>{{ nv.gioiTinh }}</td>
-                            <td>{{ nv.sdt }}</td>
-                            <td>{{ nv.chucVu }}</td>
-                            <td>{{ nv.ngayVaoLam }}</td>
+        </div>
 
-                            <td>
-                                {% if nv.trangThai == 'Đang làm' %}
-                                    <span class="badge bg-success">Đang làm</span>
-                                {% else %}
-                                    <span class="badge bg-secondary">Nghỉ việc</span>
-                                {% endif %}
-                            </td>
 
-                            <td class="text-center">
-                                <a href="{{ url_for('quanly.capnhat_nhanvien', maNV=nv.maNV) }}"
-                                   class="btn btn-sm btn-outline-primary">
-                                    Sửa
+        <div class="employee-stat-card">
+
+            <div class="employee-stat-icon green">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+
+            <div>
+                <p>Tài khoản hoạt động</p>
+                <h3>{{ stats.active }}</h3>
+                <small>Nhân viên</small>
+            </div>
+
+        </div>
+
+
+        <div class="employee-stat-card">
+
+            <div class="employee-stat-icon red">
+                <i class="bi bi-person-lock"></i>
+            </div>
+
+            <div>
+                <p>Tài khoản bị khóa</p>
+                <h3>{{ stats.locked }}</h3>
+                <small>Nhân viên</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DANH SACH -->
+    <section class="employee-card">
+
+        <div class="employee-card-heading">
+
+            <div>
+                <h3>Danh sách nhân viên</h3>
+                <p>Hiển thị {{ nhanviens | length }} nhân viên</p>
+            </div>
+
+        </div>
+
+
+        <!-- TIM KIEM -->
+        <form method="GET"
+              action="{{ url_for('quanly.danhsach_nhanvien') }}"
+              class="employee-search">
+
+            <div class="employee-search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       name="keyword"
+                       value="{{ request.args.get('keyword', '') }}"
+                       placeholder="Tìm theo mã, họ tên, số điện thoại...">
+
+            </div>
+
+            <button type="submit"
+                    class="employee-button primary">
+                Tìm kiếm
+            </button>
+
+            <a href="{{ url_for('quanly.danhsach_nhanvien') }}"
+               class="employee-button secondary">
+
+                <i class="bi bi-arrow-clockwise"></i>
+                Làm mới
+
+            </a>
+
+        </form>
+
+
+        <!-- BANG NHAN VIEN -->
+        <div class="employee-table-wrapper">
+
+            <table class="employee-table">
+
+                <thead>
+                    <tr>
+                        <th>Mã NV</th>
+                        <th>Họ và tên</th>
+                        <th>Số điện thoại</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for nv in nhanviens %}
+
+                    <tr>
+
+                        <td class="employee-code">
+                            #{{ nv.maNV }}
+                        </td>
+
+
+                        <td>
+
+                            <div class="employee-person">
+
+                                <div class="employee-avatar">
+                                    {{ nv.hoTen[:1] | upper }}
+                                </div>
+
+                                <strong>{{ nv.hoTen }}</strong>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            {{ nv.soDienThoai or '—' }}
+                        </td>
+
+
+                        <td>
+                            {{ nv.email or '—' }}
+                        </td>
+
+
+                        <td>
+
+                            {% if nv.taiKhoan and nv.taiKhoan.vaiTro %}
+
+                                {{ nv.taiKhoan.vaiTro.tenVaiTro }}
+
+                            {% else %}
+
+                                Chưa phân quyền
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if not nv.taiKhoan %}
+
+                                <span class="employee-status neutral">
+                                    Chưa có tài khoản
+                                </span>
+
+                            {% elif nv.taiKhoan.trangThai == 'HOAT_DONG' %}
+
+                                <span class="employee-status active">
+                                    Hoạt động
+                                </span>
+
+                            {% elif nv.taiKhoan.trangThai == 'BI_KHOA' %}
+
+                                <span class="employee-status locked">
+                                    Bị khóa
+                                </span>
+
+                            {% else %}
+
+                                <span class="employee-status neutral">
+                                    {{ nv.taiKhoan.trangThai }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="employee-row-actions">
+
+                                <a href="{{ url_for(
+                                    'quanly.capnhat_nhanvien',
+                                    maNV=nv.maNV
+                                ) }}"
+                                   class="employee-edit"
+                                   title="Cập nhật nhân viên"
+                                   aria-label="Cập nhật nhân viên">
+
+                                    <i class="bi bi-pencil-square"></i>
+
                                 </a>
 
-                                <form action="{{ url_for('quanly.xoa_nhanvien', maNV=nv.maNV) }}"
-                                      method="POST" class="d-inline"
-                                      onsubmit="return confirm('Bạn có chắc muốn xóa nhân viên này?')">
+
+                                {% if nv.maNV != current_user.maNV
+                                    and not (
+                                        nv.taiKhoan
+                                        and nv.taiKhoan.vaiTro
+                                        and nv.taiKhoan.vaiTro.tenVaiTro == 'Quản trị viên'
+                                    )
+                                %}
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'quanly.xoa_nhanvien',
+                                          maNV=nv.maNV
+                                      ) }}"
+                                      onsubmit="return confirm('Bạn có chắc muốn xóa nhân viên này?');">
 
                                     <button type="submit"
-                                            class="btn btn-sm btn-outline-danger">
-                                        Xóa
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
+                                            class="employee-delete"
+                                            title="Xóa nhân viên"
+                                            aria-label="Xóa nhân viên">
 
-                        {% else %}
-                        <tr>
-                            <td colspan="8" class="text-center text-muted py-4">
-                                Không tìm thấy nhân viên nào.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
+                                        <i class="bi bi-trash3"></i>
+
+                                    </button>
+
+                                </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="employee-empty">
+
+                                <i class="bi bi-people"></i>
+
+                                <h4>Không tìm thấy nhân viên</h4>
+
+                                <p>Chưa có dữ liệu phù hợp.</p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
 
         </div>
-    </div>
+
+        <div class="employee-table-footer">
+            Hiển thị {{ nhanviens | length }} nhân viên
+        </div>
+
+    </section>
 
 </div>
 
