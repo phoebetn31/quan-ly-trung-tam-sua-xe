@@ -3,8 +3,13 @@
 
 {% block title %}Chi tiết phiếu tiếp nhận{% endblock %}
 
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/chitietphieu.css') }}">
+{% endblock %}
+
 {% block content %}
-<div class="container-fluid py-4">
+<div class="container-fluid p-0 reception-detail-page">
 
     <!-- Tiêu đề -->
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -36,14 +41,14 @@
     <!-- Thông tin phiếu -->
     <div class="card shadow-sm mb-4">
 
-        <div class="card-header bg-primary text-white">
+        <div class="card-header">
             <h5 class="mb-0">Thông tin phiếu</h5>
         </div>
 
         <div class="card-body">
             <div class="row g-3">
 
-                <div class="col-md-6">
+                <div class="col-6 col-lg-3">
                     <label class="text-muted">Mã phiếu</label>
 
                     <p class="fw-semibold">
@@ -51,7 +56,7 @@
                     </p>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-6 col-lg-3">
                     <label class="text-muted">Ngày tiếp nhận</label>
 
                     <p class="fw-semibold">
@@ -60,7 +65,7 @@
                     </p>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-6 col-lg-3">
                     <label class="text-muted">
                         Nhân viên tiếp nhận
                     </label>
@@ -70,7 +75,7 @@
                     </p>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-6 col-lg-3">
                     <label class="text-muted">Trạng thái</label>
 
                     <p>
@@ -112,8 +117,11 @@
         </div>
     </div>
 
+<div class="row g-3 mb-3">
+
     <!-- Thông tin khách hàng -->
-    <div class="card shadow-sm mb-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
 
         <div class="card-header">
             <h5 class="mb-0">Thông tin khách hàng</h5>
@@ -151,10 +159,12 @@
 
             </div>
         </div>
+        </div>
     </div>
 
     <!-- Thông tin phương tiện -->
-    <div class="card shadow-sm mb-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
 
         <div class="card-header">
             <h5 class="mb-0">Thông tin phương tiện</h5>
@@ -195,9 +205,12 @@
 
             </div>
         </div>
+        </div>
     </div>
 
-    <!-- Tình trạng xe -->
+</div>
+
+<!-- Tình trạng xe -->
     <div class="card shadow-sm mb-4">
 
         <div class="card-header">

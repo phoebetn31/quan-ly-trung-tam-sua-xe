@@ -1,411 +1,49 @@
 {% extends 'layouts/base.html' %}
-
 {% block title %}Chi tiết phiếu sửa chữa{% endblock %}
-
 {% block styles %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/suachua.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chitietsuachua.css') }}">
 {% endblock %}
-
 {% block content %}
-
 {% set p = phieu.phieuTiepNhan %}
 {% set xe = p.xe %}
 {% set kh = xe.khachHang %}
-
-<div class="repair-management-page">
-
-    <!-- ĐƯỜNG DẪN -->
-    <div class="sc-breadcrumb">
-        Trang chủ / Quản lý sửa chữa / Chi tiết phiếu sửa chữa
-    </div>
-
-    <!-- TIÊU ĐỀ -->
-    <div class="sc-header">
-
-        <div>
-            <h2>Chi tiết phiếu sửa chữa</h2>
-            <p>Thông tin phiếu sửa chữa SC-{{ phieu.maPhieuSC }}</p>
-        </div>
-
-        <a href="{{ url_for('suachua.danhsachphieusuachua') }}"
-           class="sc-button secondary">
-
-            <i class="bi bi-arrow-left"></i>
-            Quay lại
-
-        </a>
-
-    </div>
-
-    <!-- TỔNG QUAN PHIẾU SỬA CHỮA -->
-    <section class="sc-ticket-banner">
-
-        <div class="sc-ticket-info">
-
-            <div class="sc-ticket-icon">
-                <i class="bi bi-file-earmark-text"></i>
+{% macro money(v) %}{{ '{:,.0f}'.format(v).replace(',', '.') }} đ{% endmacro %}
+{% macro item(label, value) %}<div class="u8-item"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endmacro %}
+<div class="ui08">
+    <div class="u8-breadcrumb">Trang chủ / Phiếu sửa chữa / Chi tiết phiếu</div>
+    <h2>Chi tiết phiếu sửa chữa</h2>
+    <section class="u8-card">
+        <h3>Thông tin phiếu sửa chữa</h3>
+        <div class="u8-grid five">
+            {{ item('Mã phiếu sửa chữa', 'SC-' ~ phieu.maPhieuSC) }}
+            {{ item('Mã phiếu tiếp nhận', 'TN-' ~ p.maPhieuTN) }}
+            {{ item('Kỹ thuật viên', phieu.nhanVien.hoTen if phieu.nhanVien else '—') }}
+            {{ item('Ngày lập phiếu', phieu.ngaySuaChua.strftime('%d/%m/%Y %H:%M') if phieu.ngaySuaChua else '—') }}
+            <div class="u8-item"><span>Trạng thái</span>
+                {% if phieu.trangThaiPhieu == 'DA_HOAN_THANH' %}<strong class="u8-status done">Đã hoàn thành</strong>
+                {% elif phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' %}<strong class="u8-status waiting">Chưa hoàn thành</strong>
+                {% else %}<strong>{{ phieu.trangThaiPhieu }}</strong>{% endif %}
             </div>
-
-            <div>
-
-                <span>PHIẾU SỬA CHỮA</span>
-
-                <h3>SC-{{ phieu.maPhieuSC }}</h3>
-
-                <p>
-                    Phiếu tiếp nhận: TN-{{ p.maPhieuTN }}
-                </p>
-
-            </div>
-
         </div>
-
-        <div class="sc-ticket-status">
-
-            {% if phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' %}
-
-            <span class="sc-status repairing">
-                    Đang sửa chữa
-                </span>
-
-            {% elif phieu.trangThaiPhieu == 'DA_HOAN_THANH' %}
-
-            <span class="sc-status completed">
-                    Đã hoàn thành
-                </span>
-
-            {% else %}
-
-            <span class="sc-status neutral">
-                    {{ phieu.trangThaiPhieu }}
-                </span>
-
-            {% endif %}
-
-        </div>
-
     </section>
-
-
-    <!-- THÔNG TIN KHÁCH HÀNG VÀ PHƯƠNG TIỆN -->
-    <div class="sc-detail-grid">
-
-        <!-- KHÁCH HÀNG -->
-        <section class="sc-form-card">
-
-            <div class="sc-form-heading">
-
-                <div class="sc-form-icon">
-                    <i class="bi bi-person"></i>
-                </div>
-
-                <div>
-                    <h3>Thông tin khách hàng</h3>
-                    <p>Thông tin chủ phương tiện</p>
-                </div>
-
-            </div>
-
-            <div class="sc-info-list">
-
-                <div class="sc-info-row">
-                    <span>Mã khách hàng</span>
-                    <strong>KH-{{ kh.maKH }}</strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Họ và tên</span>
-                    <strong>{{ kh.hoTen }}</strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Số điện thoại</span>
-                    <strong>{{ kh.soDienThoai }}</strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Địa chỉ</span>
-                    <strong>{{ kh.diaChi or 'Chưa cập nhật' }}</strong>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- PHƯƠNG TIỆN -->
-        <section class="sc-form-card">
-
-            <div class="sc-form-heading">
-
-                <div class="sc-form-icon">
-                    <i class="bi bi-car-front"></i>
-                </div>
-
-                <div>
-                    <h3>Thông tin phương tiện</h3>
-                    <p>Phương tiện đang được xử lý</p>
-                </div>
-
-            </div>
-
-            <div class="sc-info-list">
-
-                <div class="sc-info-row">
-                    <span>Mã phương tiện</span>
-                    <strong>XE-{{ xe.maXe }}</strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Biển số xe</span>
-
-                    <strong class="sc-highlight">
-                        {{ xe.bienSoXe }}
-                    </strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Loại phương tiện</span>
-
-                    <strong>
-
-                        {% if xe.loaiXe == 'XE_MAY' %}
-                        Xe máy
-                        {% elif xe.loaiXe == 'O_TO' %}
-                        Ô tô
-                        {% else %}
-                        {{ xe.loaiXe }}
-                        {% endif %}
-
-                    </strong>
-                </div>
-
-                <div class="sc-info-row">
-                    <span>Hãng xe</span>
-                    <strong>{{ xe.hangXe or 'Chưa cập nhật' }}</strong>
-                </div>
-
-            </div>
-
-        </section>
-
-    </div>
-
-
-    <!-- THÔNG TIN TIẾP NHẬN -->
-    <section class="sc-form-card">
-
-        <div class="sc-form-heading">
-
-            <div class="sc-form-icon">
-                <i class="bi bi-clipboard-check"></i>
-            </div>
-
-            <div>
-                <h3>Thông tin tiếp nhận</h3>
-                <p>Tình trạng phương tiện trước khi sửa chữa</p>
-            </div>
-
+    <section class="u8-card">
+        <h3>Thông tin khách hàng và phương tiện</h3>
+        <div class="u8-grid five">
+            {{ item('Khách hàng', kh.hoTen) }}
+            {{ item('Số điện thoại', kh.soDienThoai) }}
+            {{ item('Biển số xe', xe.bienSoXe) }}
+            {{ item('Loại xe / Hãng', ('Xe máy' if xe.loaiXe == 'XE_MAY' else 'Ô tô' if xe.loaiXe == 'O_TO' else xe.loaiXe) ~ ' / ' ~ (xe.hangXe or '—')) }}
+            {{ item('Ngày tiếp nhận', p.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') if p.ngayTiepNhan else '—') }}
         </div>
-
-        <div class="sc-form-grid">
-
-            <div class="sc-field">
-
-                <label>Mã phiếu tiếp nhận</label>
-
-                <div class="sc-readonly">
-                    TN-{{ p.maPhieuTN }}
-                </div>
-
-            </div>
-
-            <div class="sc-field">
-
-                <label>Ngày tiếp nhận</label>
-
-                <div class="sc-readonly">
-
-                    {% if p.ngayTiepNhan %}
-
-                    {{ p.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') }}
-
-                    {% else %}
-                    —
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-            <div class="sc-field full">
-
-                <label>Tình trạng ban đầu</label>
-
-                <div class="sc-readonly multiline">
-                    {{ p.tinhTrangBanDau or 'Không có thông tin' }}
-                </div>
-
-            </div>
-
-            <div class="sc-field full">
-
-                <label>Yêu cầu sửa chữa của khách hàng</label>
-
-                <div class="sc-readonly multiline">
-                    {{ p.yeuCauSuaChua or 'Không có yêu cầu bổ sung' }}
-                </div>
-
-            </div>
-
+        <div class="u8-description">
+            {{ item('Địa chỉ', kh.diaChi or '—') }}
+            {{ item('Tình trạng ban đầu', p.tinhTrangBanDau or '—') }}
+            {{ item('Yêu cầu sửa chữa', p.yeuCauSuaChua or 'Không có yêu cầu bổ sung') }}
+            <div class="u8-item"><span>Lỗi tiếp nhận</span><strong>{% for ct in p.chiTietLoiList %}{{ ct.loiHong.nhomLoi }} – {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %}; {% endif %}{% else %}Không có lỗi được ghi nhận.{% endfor %}</strong></div>
         </div>
-
-
-        <!-- DANH SÁCH LỖI TIẾP NHẬN -->
-        <div class="sc-section-label">
-            Danh sách lỗi đã ghi nhận
-        </div>
-
-        <div class="sc-detail-table-wrapper">
-
-            <table class="sc-detail-table">
-
-                <thead>
-                <tr>
-                    <th>STT</th>
-                    <th>Nhóm lỗi</th>
-                    <th>Tên lỗi</th>
-                    <th>Mô tả cụ thể</th>
-                </tr>
-                </thead>
-
-                <tbody>
-
-                {% for ct in p.chiTietLoiList %}
-
-                <tr>
-
-                    <td>{{ loop.index }}</td>
-
-                    <td>{{ ct.loiHong.nhomLoi }}</td>
-
-                    <td>{{ ct.loiHong.tenLoi }}</td>
-
-                    <td>{{ ct.moTaCuThe or '—' }}</td>
-
-                </tr>
-
-                {% else %}
-
-                <tr>
-                    <td colspan="4" class="sc-table-empty">
-                        Không có lỗi được ghi nhận.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
     </section>
-
-
-    <!-- THÔNG TIN SỬA CHỮA -->
-    <section class="sc-form-card">
-
-        <div class="sc-form-heading">
-
-            <div class="sc-form-icon">
-                <i class="bi bi-tools"></i>
-            </div>
-
-            <div>
-                <h3>Thông tin sửa chữa</h3>
-                <p>Kỹ thuật viên và kết quả kiểm tra phương tiện</p>
-            </div>
-
-        </div>
-
-        <div class="sc-form-grid">
-
-            <div class="sc-field">
-
-                <label>Kỹ thuật viên phụ trách</label>
-
-                <div class="sc-readonly">
-
-                    {% if phieu.nhanVien %}
-
-                    NV-{{ phieu.nhanVien.maNV }}
-                    - {{ phieu.nhanVien.hoTen }}
-
-                    {% else %}
-
-                    Chưa phân công
-
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-            <div class="sc-field">
-
-                <label>Ngày lập phiếu sửa chữa</label>
-
-                <div class="sc-readonly">
-
-                    {% if phieu.ngaySuaChua %}
-
-                    {{ phieu.ngaySuaChua.strftime('%d/%m/%Y %H:%M') }}
-
-                    {% else %}
-                    —
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-            <div class="sc-field full">
-
-                <label>Kết quả kiểm tra xe</label>
-
-                <div class="sc-readonly multiline">
-                    {{ phieu.ketQuaKiemTra }}
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- HẠNG MỤC SỬA CHỮA -->
-    <section class="sc-form-card">
-
-        <div class="sc-form-heading">
-
-            <div class="sc-form-icon">
-                <i class="bi bi-wrench-adjustable"></i>
-            </div>
-
-            <div>
-                <h3>Hạng mục sửa chữa</h3>
-                <p>Danh sách công việc và tiền công sửa chữa</p>
-            </div>
-
-        </div>
-
-        <div class="sc-detail-table-wrapper">
-
-            <table class="sc-detail-table">
+    <section class="u8-card"><h3>Kết quả kiểm tra thực tế</h3><div class="u8-result">{{ phieu.ketQuaKiemTra or '—' }}</div></section>
+    <section class="u8-card"><h3>Hạng mục sửa chữa</h3><div class="u8-table"><table class="sc-detail-table">
 
                 <thead>
                 <tr>
@@ -452,44 +90,8 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-        <div class="sc-subtotal">
-
-            <span>Tổng tiền công</span>
-
-            <strong>
-
-                {{ '{:,.0f}'.format(chiPhi.tienCong).replace(',', '.') }} đ
-
-            </strong>
-
-        </div>
-
-    </section>
-
-
-    <!-- LINH KIỆN SỬ DỤNG -->
-    <section class="sc-form-card">
-
-        <div class="sc-form-heading">
-
-            <div class="sc-form-icon">
-                <i class="bi bi-gear-wide-connected"></i>
-            </div>
-
-            <div>
-                <h3>Linh kiện sử dụng</h3>
-                <p>Danh sách linh kiện dùng trong quá trình sửa chữa</p>
-            </div>
-
-        </div>
-
-        <div class="sc-detail-table-wrapper">
-
-            <table class="sc-detail-table">
+            </table></div></section>
+    <section class="u8-card"><h3>Linh kiện sử dụng</h3><div class="u8-table"><table class="sc-detail-table">
 
                 <thead>
                 <tr>
@@ -562,153 +164,22 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-        <div class="sc-subtotal">
-
-            <span>Tổng tiền linh kiện</span>
-
-            <strong>
-
-                {{ '{:,.0f}'.format(chiPhi.tienLinhKien).replace(',', '.') }} đ
-
-            </strong>
-
-        </div>
-
+            </table></div></section>
+    <section class="u8-total">
+        {{ item('Tổng tiền công', money(chiPhi.tienCong)) }}
+        {{ item('Tổng tiền linh kiện', money(chiPhi.tienLinhKien)) }}
+        {{ item('Tổng chi phí (chưa VAT)', money(chiPhi.tongTien)) }}
     </section>
-
-
-    <!-- TỔNG CHI PHÍ -->
-    <section class="sc-form-card">
-
-        <div class="sc-form-heading">
-
-            <div class="sc-form-icon">
-                <i class="bi bi-calculator"></i>
-            </div>
-
-            <div>
-                <h3>Tổng chi phí sửa chữa</h3>
-                <p>Chi phí sửa chữa được ghi nhận trong hệ thống</p>
-            </div>
-
-        </div>
-
-        <div class="sc-cost-summary">
-
-            <div class="sc-cost-row">
-
-                <span>Tiền công sửa chữa</span>
-
-                <strong>
-
-                    {{ '{:,.0f}'.format(chiPhi.tienCong).replace(',', '.') }} đ
-
-                </strong>
-
-            </div>
-
-            <div class="sc-cost-row">
-
-                <span>Tiền linh kiện</span>
-
-                <strong>
-
-                    {{ '{:,.0f}'.format(chiPhi.tienLinhKien).replace(',', '.') }} đ
-
-                </strong>
-
-            </div>
-
-            <div class="sc-cost-total">
-
-                <div>
-                    <strong>Tổng cộng</strong>
-                    <small>Chưa bao gồm VAT</small>
-                </div>
-
-                <strong id="tongChiPhi">
-
-                    {{ '{:,.0f}'.format(chiPhi.tongTien).replace(',', '.') }} đ
-
-                </strong>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- THÔNG BÁO TRẠNG THÁI -->
     {% if phieu.trangThaiPhieu == 'DA_HOAN_THANH' %}
-
-    <div class="sc-completed-notice">
-
-        <i class="bi bi-check-circle-fill"></i>
-
-        <div>
-
-            <strong>Phiếu sửa chữa đã hoàn thành</strong>
-
-            {% if p.trangThaiPhieu == 'DA_THANH_TOAN' %}
-
-            <p>Phương tiện đã được thanh toán.</p>
-
-            {% else %}
-
-            <p>
-                Phương tiện đã sửa chữa xong
-                và có thể chuyển sang lập hóa đơn.
-            </p>
-
-            {% endif %}
-
-        </div>
-
-    </div>
-
+    <div class="u8-notice">Phiếu sửa chữa đã hoàn thành. {% if p.trangThaiPhieu == 'DA_THANH_TOAN' %}Phương tiện đã được thanh toán.{% else %}Có thể chuyển sang lập hóa đơn.{% endif %}</div>
     {% endif %}
-
-
-    <!-- THAO TÁC -->
-    <div class="sc-form-actions">
-
-        <a href="{{ url_for('suachua.danhsach') }}"
-           class="sc-button secondary">
-
-            <i class="bi bi-arrow-left"></i>
-            Quay lại danh sách
-
-        </a>
-
-
-        {% if phieu.trangThaiPhieu == 'CHUA_HOAN_THANH'
-        and p.trangThaiPhieu == 'DANG_SUA'
-        and phieu.maNV == current_user.maNV %}
-
-        <form method="POST"
-              action="{{ url_for('suachua.hoanthanh',
-                                     id=phieu.maPhieuSC) }}"
-              onsubmit="return confirm('Xác nhận phương tiện đã hoàn thành sửa chữa?');">
-
-            <button type="submit"
-                    class="sc-button complete">
-
-                <i class="bi bi-check-circle"></i>
-                Hoàn thành sửa chữa
-
-            </button>
-
+    <div class="u8-actions">
+        <a class="u8-button" href="{{ url_for('suachua.danhsachphieusuachua') }}">‹ Quay lại</a>
+        {% if phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' and p.trangThaiPhieu == 'DANG_SUA' and phieu.maNV == current_user.maNV %}
+        <form method="POST" action="{{ url_for('suachua.hoanthanh', id=phieu.maPhieuSC) }}" onsubmit="return confirm('Xác nhận phương tiện đã hoàn thành sửa chữa?');">
+            <button type="submit" class="u8-button primary">✓ Xác nhận hoàn thành sửa chữa</button>
         </form>
-
         {% endif %}
-
     </div>
-
 </div>
-
 {% endblock %}

@@ -3,11 +3,11 @@
 ========================= */
 
 .repair-page {
-    background: #f7f6fb;
+    background: transparent;
     min-height: 100%;
-    padding: 22px 28px 30px;
+    padding: 0;
     color: #393544;
-    font-family: Arial, sans-serif;
+    font-family: inherit;
 }
 
 .repair-breadcrumb {
@@ -64,8 +64,8 @@
     background: #fff;
     border: 1px solid #dcd8e3;
     border-radius: 9px;
-    padding: 15px;
-    margin-bottom: 15px;
+    padding: 12px;
+    margin-bottom: 12px;
     min-width: 0;
 }
 
@@ -186,7 +186,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin: 38px 0 10px;
+    margin: 12px 0 8px;
 }
 
 .issue-header h4 {
@@ -453,4 +453,15 @@
     padding: 12px 16px;
     border-radius: 8px;
     margin-bottom: 16px;
+}
+
+/* Thu gon o nhap noi dung - UI03 */
+
+#tinhTrangBanDau,
+#yeuCauSuaChua {
+    height: 44px;
+    min-height: 44px;
+    padding: 10px 12px;
+    resize: vertical;
+    border-radius: 10px;
 }

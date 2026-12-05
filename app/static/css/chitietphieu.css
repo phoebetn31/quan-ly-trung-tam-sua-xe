@@ -1,0 +1,93 @@
+/* UI04 - Chi tiet phieu tiep nhan */
+
+.card {
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    box-shadow: none !important;
+    margin-bottom: 14px;
+}
+
+.card-header {
+    background: #FFFFFF;
+    color: #4C1D95;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 16px;
+}
+
+.card-body {
+    padding: 14px 16px;
+}
+
+.table thead th {
+    background: #EDE9FE;
+    color: #4C1D95;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+}
+
+.btn-secondary:hover {
+    background: #EDE9FE;
+    color: #4C1D95;
+    border-color: #C4B5FD;
+}
+
+/* Thu gon bo cuc UI04 */
+
+.reception-detail-page .card {
+    margin-bottom: 12px !important;
+}
+
+.reception-detail-page .card.h-100 {
+    margin-bottom: 0 !important;
+}
+
+.reception-detail-page .card-header {
+    padding: 8px 14px;
+}
+
+.reception-detail-page .card-header h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4C1D95;
+}
+
+.reception-detail-page .card-body {
+    padding: 10px 14px;
+}
+
+.reception-detail-page .card-body p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.reception-detail-page .card-body label {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.reception-detail-page .card-body .row {
+    --bs-gutter-y: 8px;
+}
+
+.reception-detail-page hr {
+    margin: 8px 0;
+}
+
+.reception-detail-page .table {
+    margin-bottom: 0;
+}
+
+.reception-detail-page .table th,
+.reception-detail-page .table td {
+    padding: 8px 10px;
+    font-size: 13px;
+}

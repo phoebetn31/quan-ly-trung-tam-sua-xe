@@ -1,41 +1,57 @@
-
 <aside class="app-sidebar" id="appSidebar">
 
     <a class="sidebar-brand"
        href="{{ url_for('auth.index') }}">
-        <i class="bi bi-tools"></i>
-        <span>REPAIR CENTER</span>
-    </a>
 
-    <div class="sidebar-role">
-        {{ user_info.vaiTro }}
-    </div>
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Repair Center"
+             class="sidebar-logo">
+
+        <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">Repair Center</span>
+            <span class="sidebar-brand-subtitle">
+            Quản lí trung tâm sửa xe
+        </span>
+        </div>
+
+    </a>
 
     <nav class="sidebar-nav">
 
         <div class="sidebar-heading">
-            QUẢN LÝ NGHIỆP VỤ
+
+            {% if user_info.vaiTro == "Quản trị viên" %}
+            QUẢN LÍ HỆ THỐNG
+
+            {% elif user_info.vaiTro == "Quản lý" %}
+            QUẢN LÍ HOẠT ĐỘNG
+
+            {% else %}
+            QUẢN LÍ NGHIỆP VỤ
+
+            {% endif %}
+
         </div>
 
         {% for item in menu_items %}
 
-            {% if item.available %}
+        {% if item.available %}
 
-                <a href="{{ item.url }}"
-                   class="sidebar-link
+        <a href="{{ item.url }}"
+           class="sidebar-link
                    {% if item.active %}active{% endif %}">
 
-                    <i class="bi {{ item.icon }}"></i>
+            <i class="bi {{ item.icon }}"></i>
 
-                    <span>{{ item.label }}</span>
+            <span>{{ item.label }}</span>
 
-                </a>
+        </a>
 
-            {% else %}
+        {% else %}
 
-                <span class="sidebar-link disabled"
-                      title="Chức năng đang phát triển"
-                      aria-disabled="true">
+        <span class="sidebar-link disabled"
+              title="Chức năng đang phát triển"
+              aria-disabled="true">
 
                     <i class="bi {{ item.icon }}"></i>
 
@@ -45,7 +61,7 @@
 
                 </span>
 
-            {% endif %}
+        {% endif %}
 
         {% endfor %}
 

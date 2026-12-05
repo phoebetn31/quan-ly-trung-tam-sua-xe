@@ -1,0 +1,6 @@
+/* UI05 + UI07: overrides scoped to list */
+.repair-management-page {padding:0; min-height:auto; background:transparent; font-family:inherit;}
+.repair-management-page .sc-stats {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:14px; margin-bottom:16px;}
+.repair-management-page .sc-stat-card,.repair-management-page .sc-card {border:1px solid #d1d5db; border-radius:8px; box-shadow:none; min-width:0;}
+.repair-management-page .sc-button.primary {background:#6d28d9;color:white;box-shadow:none;}
+@media(max-width:768px){.repair-management-page .sc-stats{grid-template-columns:1fr;}}

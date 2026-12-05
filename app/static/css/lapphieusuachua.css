@@ -1,0 +1,253 @@
+/* UI06 only - loaded after suachua.css */
+.repair-management-page.ui06 {
+    padding: 0;
+    min-height: auto;
+    background: transparent;
+    font-family: inherit;
+}
+
+.ui06 .sc-breadcrumb {
+    margin-bottom: 6px;
+}
+
+.ui06 .sc-header {
+    margin-bottom: 12px;
+    gap: 6px;
+}
+
+.ui06 .sc-header h2 {
+    font-size: 30px;
+    margin: 0 0 4px;
+}
+
+.ui06 .sc-header p {
+    margin: 0;
+}
+
+.ui06 .sc-form-card {
+    padding: 12px 14px;
+    margin: 0 0 8px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.ui06 .sc-form-heading {
+    padding: 0;
+    margin: 0 0 8px;
+    gap: 8px;
+    border: 0;
+}
+
+.ui06 .sc-form-heading h3 {
+    font-size: 15px;
+    color: #4C1D95;
+    margin: 0;
+}
+
+.ui06 .sc-form-icon {
+    display: none;
+}
+
+.ui06 .sc-form-grid {
+    gap: 8px;
+}
+
+.ui06 .sc-field label {
+    margin-bottom: 4px;
+}
+
+.ui06 .sc-reception-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    border-bottom: 1px solid #D1D5DB;
+    padding: 0 0 7px;
+    margin-bottom: 6px;
+}
+
+.ui06 .sc-reception-summary span, .ui06 .sc-description-row > span {
+    color: #6B7280;
+    font-size: 13px;
+}
+
+.ui06 .sc-reception-summary p {
+    font-size: 14px;
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.ui06 .sc-description-row {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ui06 .sc-description-row > div {
+    white-space: normal;
+    line-height: 1.5;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ui06 #ketQuaKiemTra {
+    height: 44px;
+    min-height: 44px;
+    padding: 7px 10px;
+    resize: vertical;
+}
+
+.ui06 .sc-detail-table {
+    min-width: 650px;
+}
+
+.ui06 .sc-detail-table th {
+    background: #EDE9FE;
+    color: #4C1D95;
+    padding: 6px 8px;
+}
+
+.ui06 .sc-detail-table td {
+    padding: 5px 8px;
+}
+
+.ui06 .sc-detail-table input, .ui06 .sc-detail-table select, .ui06 .sc-detail-table textarea {
+    min-height: 34px;
+    padding: 6px 9px;
+    border-radius: 16px;
+    background: white;
+    border-color: #B9BBC4;
+}
+
+.ui06 .sc-detail-table textarea {
+    height: 34px;
+    resize: vertical;
+    border-radius: 8px;
+}
+
+.ui06 .sc-detail-table input[readonly] {
+    background: #F1F1F3;
+}
+
+.ui06 .sc-detail-table .donViTinh {
+    min-width: 60px;
+}
+
+.ui06 .sc-detail-table .soLuongLinhKien {
+    min-width: 65px;
+}
+
+.ui06 .sc-remove-row {
+    width: 30px;
+    height: 30px;
+    color: #DC2626;
+    background: transparent;
+}
+
+.ui06 .sc-remove-row:hover {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.ui06 .sc-heading-button {
+    background: #EDE9FE;
+    color: #4C1D95;
+    border: 0;
+    border-radius: 18px;
+    min-height: 30px;
+    padding: 5px 12px;
+    box-shadow: none;
+    margin-left: auto;
+}
+
+.ui06 .sc-inline-empty {
+    padding: 8px;
+}
+
+.ui06 .ui06-hidden {
+    display: none;
+}
+
+.ui06 .ui06-total {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    background: #EDE9FE;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+}
+
+.ui06 .ui06-total span {
+    display: block;
+    color: #6D28D9;
+    font-size: 13px;
+}
+
+.ui06 .ui06-total strong, .ui06 #tongChiPhi {
+    display: block;
+    font-size: 20px;
+    color: #1F2937;
+    overflow-wrap: anywhere;
+}
+
+.ui06 .sc-form-actions {
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.ui06 .sc-form-actions .sc-button {
+    min-height: 36px;
+    padding: 7px 16px;
+    border-radius: 8px;
+}
+
+.ui06 .sc-button.primary {
+    background: #4C1D95;
+    color: white;
+    box-shadow: none;
+}
+
+.ui06 .sc-button.primary:hover {
+    background: #6D28D9;
+}
+
+@media (max-width: 992px) {
+    .ui06 .sc-reception-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .ui06 .sc-reception-summary, .ui06 .sc-description-row, .ui06 .ui06-total {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Hieu chinh cac o nhap lieu UI06 */
+
+.ui06 #ketQuaKiemTra {
+    background: #FFFFFF;
+    border: 1px solid #B9BBC4;
+    border-radius: 16px;
+    height: 36px;
+    min-height: 36px;
+    padding: 8px 12px;
+}
+
+.ui06 .sc-detail-table textarea {
+    height: 34px;
+    min-height: 34px;
+    border-radius: 16px;
+    padding: 6px 10px;
+}
+
+.ui06 .sc-heading-button {
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 32px;
+    padding: 6px 14px;
+}
