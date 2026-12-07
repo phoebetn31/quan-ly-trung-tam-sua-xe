@@ -1,6 +1,8 @@
 from datetime import date
 
 from flask import Blueprint, render_template, request, abort
+from sqlalchemy.exc import SQLAlchemyError
+from app.extensions import db
 
 from app.permissions import permission_required, get_user_permissions
 from app.services import baocao_service
@@ -36,10 +38,23 @@ def index():
         if coQuyenBC03:
             ketQuaNhomLoi = baocao_service.thongKeNhomLoi(tuNgay, denNgay)
     except ValueError as e:
+        ketQuaLoaiXe = None
+        ketQuaNhomLoi = None
         err_msg = str(e)
 
+    except SQLAlchemyError:
+        db.session.rollback()
+
+        ketQuaLoaiXe = None
+        ketQuaNhomLoi = None
+
+        err_msg = (
+            "Không thể truy xuất dữ liệu thống kê. "
+            "Vui lòng thử lại sau."
+        )
+
     return render_template(
-        "quanly/baocao.html",
+        "manager/baocao.html",
         tuNgay=tuNgay,
         denNgay=denNgay,
         ketQuaLoaiXe=ketQuaLoaiXe,

@@ -1,5 +1,3 @@
-from itertools import count
-
 from sqlalchemy import func
 
 from app.extensions import db

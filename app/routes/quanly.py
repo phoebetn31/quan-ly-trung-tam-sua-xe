@@ -30,7 +30,7 @@ def kiemTraPhanHe():
 @bp.route('/')
 def index():
     return render_template(
-        'quanly/index.html'
+        'manager/index.html'
     )
 
 # === Danh sách nhân viên ===
@@ -51,7 +51,7 @@ def danhsach_nhanvien():
         ketQua = nhanviens
 
     return render_template(
-        'quanly/nhanvien/danhsach.html',
+        'manager/nhanvien/danhsach.html',
         nhanviens=ketQua,
         keyword=tuKhoa
     )
@@ -75,7 +75,7 @@ def them_nhanvien():
 
         if not nhanvien['maNV'] or not nhanvien['hoTen']:
             return render_template(
-                'quanly/nhanvien/them.html',
+                'manager/nhanvien/them.html',
                 err_msg='Mã nhân viên và họ tên không được để trống!'
             )
 
@@ -84,11 +84,11 @@ def them_nhanvien():
             return redirect(url_for('quanly.danhsach_nhanvien'))
 
         return render_template(
-            'quanly/nhanvien/them.html',
+            'manager/nhanvien/them.html',
             err_msg='Mã nhân viên đã tồn tại!'
         )
 
-    return render_template('quanly/nhanvien/them.html')
+    return render_template('manager/nhanvien/them.html')
 
 
 # === Cập nhật nhân viên ===
@@ -113,7 +113,7 @@ def capnhat_nhanvien(maNV):
 
         if not data['hoTen']:
             return render_template(
-                'quanly/nhanvien/capnhat.html',
+                'manager/nhanvien/capnhat.html',
                 nhanvien=nhanvien,
                 err_msg='Họ tên không được để trống!'
             )
@@ -124,7 +124,7 @@ def capnhat_nhanvien(maNV):
         return redirect(url_for('quanly.danhsach_nhanvien'))
 
     return render_template(
-        'quanly/nhanvien/capnhat.html',
+        'manager/nhanvien/capnhat.html',
         nhanvien=nhanvien
     )
 
