@@ -92,10 +92,8 @@ MENU_CONFIG = {
             "ui": "UI15",
             "label": "Báo cáo và thống kê",
             "icon": "bi-bar-chart",
-            "permissions": [
-                "BC01", "BC02", "BC03"
-            ],
-            "endpoint": None
+            "permissions": ["BC02", "BC03"],
+            "endpoint": "baocao.index"
         },
         {
             "ui": "UI16",

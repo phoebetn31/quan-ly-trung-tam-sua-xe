@@ -1,0 +1,315 @@
+/* =========================
+   1. DINH DANG TONG THE
+   ========================= */
+
+.report-page {
+    --report-primary: #4C1D95;
+    --report-purple: #6D28D9;
+    --report-light: #EDE9FE;
+    --report-border: #D1D5DB;
+    --report-text: #292943;
+    --report-muted: #6B7280;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    color: var(--report-text);
+}
+
+.report-page * {
+    box-sizing: border-box;
+}
+
+.report-heading h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.report-heading p {
+    color: var(--report-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.report-breadcrumb {
+    font-size: 12px;
+    color: var(--report-muted);
+}
+
+.report-card {
+    background: #FFFFFF;
+    border: 1px solid var(--report-border);
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.report-card-title {
+    color: var(--report-primary);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 14px;
+}
+
+/* =========================
+   2. BO LOC THONG KE
+   ========================= */
+
+.report-filter form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.report-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.report-filter-group label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.report-filter-group input,
+.report-filter-group select {
+    width: 100%;
+    height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--report-border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--report-text);
+    font-size: 13px;
+}
+
+.report-filter-group input:focus,
+.report-filter-group select:focus {
+    outline: none;
+    border-color: var(--report-purple);
+}
+
+.report-filter-group select:disabled {
+    background: #F5F3F8;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+.report-button {
+    height: 38px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--report-primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-button:hover {
+    background: var(--report-purple);
+}
+
+/* =========================
+   3. THE THONG KE TONG QUAN
+   ========================= */
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+    );
+    gap: 14px;
+}
+
+.report-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-height: 85px;
+}
+
+.report-stat-label {
+    color: var(--report-muted);
+    font-size: 13px;
+}
+
+.report-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--report-text);
+}
+
+.report-stat-value.report-pending {
+    color: var(--report-muted);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* =========================
+   4. BIEU DO VA BANG THONG KE
+   ========================= */
+
+.report-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(300px, 1fr)
+    );
+    gap: 14px;
+    align-items: start;
+}
+
+.report-chart {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    margin-bottom: 16px;
+}
+
+.report-chart canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.report-table thead {
+    background: var(--report-light);
+    color: var(--report-primary);
+}
+
+.report-table th,
+.report-table td {
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.report-table th {
+    font-weight: 600;
+}
+
+.report-table tbody td {
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-table tbody tr:hover {
+    background: #FAF9FC;
+}
+
+.report-table th:last-child,
+.report-table td:last-child {
+    text-align: right;
+}
+
+/* =========================
+   5. TRANG THAI VA THONG BAO
+   ========================= */
+
+.report-empty {
+    min-height: 120px;
+    background: #FAF9FC;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 20px;
+    color: var(--report-muted);
+    text-align: center;
+}
+
+.report-empty i {
+    font-size: 28px;
+    color: #9CA3AF;
+}
+
+.report-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.report-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    color: #B91C1C;
+
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+/* =========================
+   6. RESPONSIVE
+   ========================= */
+
+@media (max-width: 992px) {
+    .report-filter form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-filter form,
+    .report-summary,
+    .report-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-card {
+        padding: 12px;
+    }
+
+    .report-heading h2 {
+        font-size: 22px;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 8px;
+    }
+}
+
+/* Chu thich mau sac bieu do */
+
+.report-legend {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    background: #A78BFA;
+}
+
+.report-legend-oto {
+    background: #C4B5FD;
+}
+
+.report-legend-xemay {
+    background: #7C3AED;
+}

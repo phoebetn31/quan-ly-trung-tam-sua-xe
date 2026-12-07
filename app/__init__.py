@@ -89,6 +89,7 @@ def create_app():
     from app.routes.quanly import bp as quanly_bp
     from app.routes.tiepnhanxe import bp as tiepnhanxe_bp
     from app.routes.suachua import bp as suachua_bp
+    from app.routes.baocao import bp as baocao_bp
 
     app.register_blueprint(auth_bp)
 
@@ -110,6 +111,11 @@ def create_app():
     app.register_blueprint(
         suachua_bp,
         url_prefix="/suachua"
+    )
+
+    app.register_blueprint(
+        baocao_bp,
+        url_prefix="/baocao"
     )
 
     # === Dang ky xu ly loi dung chung ===
