@@ -107,7 +107,11 @@ MENU_CONFIG = {
             "label": "Cấu hình vận hành",
             "icon": "bi-gear",
             "permissions": ["CF05", "CF06"],
-            "endpoint": None
+            "endpoint": "cauhinh.index",
+            "related_endpoints": [
+                "cauhinh.capNhatVAT",
+                "cauhinh.capNhatGioiHan"
+            ]
         }
     ]
 }

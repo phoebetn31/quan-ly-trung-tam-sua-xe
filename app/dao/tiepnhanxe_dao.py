@@ -2,14 +2,8 @@
 from datetime import datetime, date, time, timedelta
 
 from app.extensions import db
-from app.models.reception import (
-    KhachHang,
-    Xe,
-    PhieuTiepNhan
-)
+from app.models.reception import KhachHang,Xe,PhieuTiepNhan
 from app.models.catalog import LoiHong
-from app.models.config import CauHinh
-
 
 #truy van phieu tiep nhan
 
@@ -81,36 +75,6 @@ def addPhieu(phieu):
     db.session.flush()
 
     return phieu
-
-
-#cau hinh he thong
-
-def getConfig(forUpdate=False):
-    query = CauHinh.query.filter_by(
-        maCauHinh=1
-    )
-
-    if forUpdate:
-        query = query.with_for_update()
-
-    config = query.first()
-
-    if config is None:
-        raise ValueError(
-            "Chưa khởi tạo cấu hình hệ thống."
-        )
-
-    return config
-
-
-def updateGioiHan(limit):
-    config = getConfig(forUpdate=True)
-    config.gioiHanXe = limit
-
-    db.session.flush()
-
-    return config
-
 
 #danh muc loi hong
 
