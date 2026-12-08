@@ -30,7 +30,7 @@ Báo cáo và thống kê
     <!-- Bo loc thong ke -->
     <section class="report-card report-filter">
 
-        <form method="GET"
+        <form class="{{ '' if coQuyenBC01 else 'report-filter-no-revenue' }}" method="GET"
               action="{{ url_for('baocao.index') }}">
 
             <div class="report-filter-group">
@@ -57,18 +57,15 @@ Báo cáo và thống kê
 
             </div>
 
+            {% if coQuyenBC01 %}
             <div class="report-filter-group">
-
-                <label for="kieuThongKe">
-                    Thống kê doanh thu
-                </label>
-
-                <select id="kieuThongKe" disabled>
-                    <option>Theo ngày</option>
-                    <option>Theo tháng</option>
+                <label for="kieuThongKe">Thống kê doanh thu</label>
+                <select id="kieuThongKe" name="kieuThongKe">
+                    <option value="ngay" {% if kieuThongKe == 'ngay' %}selected{% endif %}>Theo ngày</option>
+                    <option value="thang" {% if kieuThongKe == 'thang' %}selected{% endif %}>Theo tháng</option>
                 </select>
-
             </div>
+            {% endif %}
 
             <button type="submit"
                     class="report-button">
@@ -85,16 +82,17 @@ Báo cáo và thống kê
     <!-- Cac the thong ke tong quan -->
     <section class="report-summary">
 
-        <!-- Tong doanh thu -->
+        <!-- BC01 - Tong doanh thu -->
+        {% if coQuyenBC01 %}
         <div class="report-card report-stat">
-        <span class="report-stat-label">
-            Tổng doanh thu
-        </span>
-
-            <strong class="report-stat-value report-pending">
-                Chưa có kết quả
+            <span class="report-stat-label">Tổng doanh thu</span>
+            <strong class="report-stat-value">
+                {% if ketQuaDoanhThu is not none %}
+                {{ "{:,}".format(ketQuaDoanhThu.tongDoanhThu).replace(",", ".") }} đ
+                {% else %}—{% endif %}
             </strong>
         </div>
+        {% endif %}
 
         <!-- Tong luot xe -->
         {% if coQuyenBC02 %}
@@ -136,24 +134,38 @@ Báo cáo và thống kê
 
     </section>
 
-    <!-- Bieu do doanh thu -->
+    <!-- BC01 - Bieu do va bang doanh thu -->
+    {% if coQuyenBC01 %}
     <section class="report-card">
-
-        <h5 class="report-card-title">
-            Thống kê doanh thu
-        </h5>
-
-        <div class="report-empty">
-
-            <i class="bi bi-bar-chart"></i>
-
-            <p>Chức năng đang được hoàn thiện.</p>
-
+        <h5 class="report-card-title">Thống kê doanh thu {% if kieuThongKe == 'thang' %}theo tháng{% else %}theo ngày{% endif %}</h5>
+        {% if ketQuaDoanhThu and ketQuaDoanhThu.chiTiet %}
+        <div class="report-revenue-scroll" tabindex="0" aria-label="Biểu đồ doanh thu, có thể cuộn ngang">
+            <div class="report-chart report-revenue-chart">
+                <canvas id="doanhThuChart" role="img" aria-label="Biểu đồ doanh thu theo kỳ, chi tiết trong bảng bên dưới"></canvas>
+            </div>
         </div>
-
+        <div class="report-revenue-table">
+            <table class="report-table">
+                <thead><tr><th>{{ 'Tháng' if kieuThongKe == 'thang' else 'Ngày' }}</th><th>Doanh thu (VNĐ)</th></tr></thead>
+                <tbody>
+                {% for item in ketQuaDoanhThu.chiTiet %}
+                    <tr><td>{{ item.nhan }}</td><td>{{ "{:,}".format(item.doanhThu).replace(",", ".") }}</td></tr>
+                {% endfor %}
+                </tbody>
+                <tfoot><tr><th>Tổng cộng</th><th>{{ "{:,}".format(ketQuaDoanhThu.tongDoanhThu).replace(",", ".") }}</th></tr></tfoot>
+            </table>
+        </div>
+        {% else %}
+        <div class="report-empty">
+            <i class="bi bi-bar-chart"></i>
+            <p>{{ 'Chưa có kết quả thống kê.' if err_msg else 'Không có giao dịch thanh toán trong khoảng thời gian này.' }}</p>
+        </div>
+        {% endif %}
     </section>
+    {% endif %}
 
     <!-- Bieu do ty le xe va nhom loi -->
+    {% if coQuyenBC02 or coQuyenBC03 %}
     <section class="report-chart-grid">
 
         <!-- Thong ke ty le loai xe -->
@@ -299,6 +311,8 @@ Báo cáo và thống kê
 
     </section>
 
+    {% endif %}
+
     <!-- Thong bao -->
     {% if err_msg %}
     <div class="report-alert" role="alert">
@@ -309,7 +323,7 @@ Báo cáo và thống kê
 
     <!-- Du lieu thong ke cho JavaScript -->
     <script type="application/json" id="reportData">
-    {{ {"loaiXe": ketQuaLoaiXe, "nhomLoi": ketQuaNhomLoi} | tojson }}
+    {{ {"doanhThu": ketQuaDoanhThu if coQuyenBC01 else none, "loaiXe": ketQuaLoaiXe if coQuyenBC02 else none, "nhomLoi": ketQuaNhomLoi if coQuyenBC03 else none} | tojson }}
     </script>
 
     <script src="{{ url_for('static', filename='js/baocao.js') }}"

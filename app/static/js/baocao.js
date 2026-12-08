@@ -191,8 +191,48 @@ function veBieuDoNhomLoi() {
     });
 }
 
+// BC01 - Ve bieu do cot doanh thu
+function veBieuDoDoanhThu() {
+    const rows = duLieu.doanhThu?.chiTiet;
+    const canvas = document.getElementById("doanhThuChart");
+    if (!canvas || !rows || !rows.length) return;
+    canvas.parentElement.style.minWidth = Math.max(280, rows.length * 88 + 100) + "px";
+    const chart = chuanBiCanvas("doanhThuChart");
+    if (!chart) return;
+    const {ctx, width, height} = chart;
+    const left = 86, right = 14, top = 22, bottom = height - 32;
+    const plotWidth = width - left - right;
+    const maxValue = rows.reduce((max, row) => Math.max(max, Number(row.doanhThu)), 1);
+    const fmt = new Intl.NumberFormat("vi-VN");
+    const compact = new Intl.NumberFormat("vi-VN", {notation: "compact", maximumFractionDigits: 1});
+    ctx.font = "11px sans-serif";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i <= 4; i++) {
+        const y = bottom - (bottom - top) * i / 4;
+        ctx.strokeStyle = "#E5E7EB";
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(width - right, y); ctx.stroke();
+        ctx.fillStyle = "#6B7280"; ctx.textAlign = "right";
+        ctx.fillText(compact.format(maxValue * i / 4), left - 8, y);
+    }
+    const step = plotWidth / rows.length;
+    const bar = Math.min(54, step * 0.58);
+    rows.forEach((row, i) => {
+        const x = left + step * (i + 0.5);
+        const value = Number(row.doanhThu);
+        const h = value / maxValue * (bottom - top);
+        ctx.fillStyle = "#6D28D9";
+        ctx.fillRect(x - bar / 2, bottom - h, bar, h);
+        ctx.fillStyle = "#4C1D95"; ctx.textAlign = "center";
+        const label = fmt.format(value);
+        ctx.fillText(ctx.measureText(label).width > step - 4 ? compact.format(value) : label, x, Math.max(8, bottom - h - 10));
+        ctx.fillStyle = "#6B7280";
+        ctx.fillText(row.nhan, x, bottom + 15, step - 4);
+    });
+}
+
 // Hien thi cac bieu do
 function veBieuDo() {
+    veBieuDoDoanhThu();
     veBieuDoLoaiXe();
     veBieuDoNhomLoi();
 }

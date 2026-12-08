@@ -3,6 +3,7 @@ from sqlalchemy import func
 from app.extensions import db
 from app.models.reception import Xe, PhieuTiepNhan, ChiTietLoiTiepNhan
 from app.models.catalog import LoiHong
+from app.models.billing import ThanhToan
 
 #thong ke so luong tiep nhan theo loai xe
 def thongKeLoaiXe(batDau, ketThuc):
@@ -45,5 +46,32 @@ def thongKeNhomLoi(batDau, ketThuc):
         .order_by(
             func.count(ChiTietLoiTiepNhan.maLoi).desc()
         )
+        .all()
+    )
+
+#Thong ke doanh thu
+def thongKeDoanhThu(batDau, ketThuc, kieuThongKe):
+    if kieuThongKe == "ngay":
+        kyThongKe = func.date_format(
+            ThanhToan.ngayThanhToan, "%Y-%m-%d"
+        )
+    elif kieuThongKe == "thang":
+        kyThongKe = func.date_format(
+            ThanhToan.ngayThanhToan, "%Y-%m"
+        )
+    else:
+        raise ValueError("Kiểu thống kê không hợp lệ.")
+
+    return (
+        db.session.query(
+            kyThongKe,
+            func.sum(ThanhToan.soTien)
+        )
+        .filter(
+            ThanhToan.ngayThanhToan >= batDau,
+            ThanhToan.ngayThanhToan < ketThuc
+        )
+        .group_by(kyThongKe)
+        .order_by(kyThongKe)
         .all()
     )

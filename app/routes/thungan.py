@@ -1,5 +1,4 @@
 
-from datetime import date
 from secrets import token_urlsafe, compare_digest
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, session
 from flask_login import current_user
@@ -32,17 +31,6 @@ def validate_csrf():
             expected.encode("utf-8")
         ):
             abort(400)
-
-
-# === Dashboard ===
-@bp.route("/")
-@permission_required("TT01", role="Nhân viên thu ngân")
-def index():
-    return render_template(
-        "billing/index.html",
-        dashboard=tng.getDashboard()
-    )
-
 
 # === Xe chờ thanh toán ===
 @bp.route("/chothanhtoan")
@@ -173,43 +161,4 @@ def thanhToan(maHD):
             "thungan.chitiethoadon",
             maHD=maHD
         )
-    )
-
-
-# === Thống kê doanh thu ===
-@bp.route("/thongke")
-@permission_required("TT01", role="Nhân viên thu ngân")
-def thongke():
-
-    today = date.today().isoformat()
-
-    tuNgay = request.args.get("tuNgay", today)
-    denNgay = request.args.get("denNgay", today)
-
-    try:
-        start = date.fromisoformat(tuNgay)
-        end = date.fromisoformat(denNgay)
-
-        if start > end:
-            raise ValueError
-
-    except ValueError:
-        flash(
-            "Khoảng ngày không hợp lệ!",
-            "danger"
-        )
-
-        start = date.today()
-        end = date.today()
-
-        tuNgay = start.isoformat()
-        denNgay = end.isoformat()
-
-    thongKe = tng.getThongKe(start, end)
-
-    return render_template(
-        "billing/thongke.html",
-        thongKe=thongKe,
-        tuNgay=tuNgay,
-        denNgay=denNgay
     )

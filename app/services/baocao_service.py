@@ -77,3 +77,48 @@ def thongKeNhomLoi(tuNgay, denNgay):
         "tongLuot": tongLuot,
         "chiTiet": ketQua
     }
+
+#Thong ke doanh thu theo ngay hoac thang
+def thongKeDoanhThu(tuNgay, denNgay, kieuThongKe="ngay"):
+
+    if kieuThongKe not in ("ngay", "thang"):
+        raise ValueError(
+            "Kiểu thống kê doanh thu không hợp lệ."
+        )
+
+    batDau, ketThuc = xuLyKhoangThoiGian(
+        tuNgay, denNgay
+    )
+
+    duLieu = baocao_dao.thongKeDoanhThu(
+        batDau, ketThuc, kieuThongKe
+    )
+
+    chiTiet = []
+
+    for ky, soTien in duLieu:
+
+        if kieuThongKe == "ngay":
+            nhan = datetime.strptime(
+                ky, "%Y-%m-%d"
+            ).strftime("%d/%m/%Y")
+        else:
+            nhan = datetime.strptime(
+                ky, "%Y-%m"
+            ).strftime("%m/%Y")
+
+        chiTiet.append({
+            "ky": ky,
+            "nhan": nhan,
+            "doanhThu": int(soTien or 0)
+        })
+
+    tongDoanhThu = sum(
+        item["doanhThu"] for item in chiTiet
+    )
+
+    return {
+        "kieuThongKe": kieuThongKe,
+        "tongDoanhThu": tongDoanhThu,
+        "chiTiet": chiTiet
+    }

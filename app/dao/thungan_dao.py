@@ -118,18 +118,3 @@ def getDoanhThuToday():
         )
         .scalar()
     )
-
-
-# === Thống kê theo khoảng ngày ===
-def getThanhToanTheoNgay(tuNgay, denNgay):
-    return (
-        ThanhToan.query
-        .filter(
-            func.date(ThanhToan.ngayThanhToan) >= tuNgay,
-            func.date(ThanhToan.ngayThanhToan) <= denNgay
-        )
-        .order_by(
-            ThanhToan.ngayThanhToan.desc()
-        )
-        .all()
-    )

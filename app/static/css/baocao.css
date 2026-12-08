@@ -64,6 +64,10 @@
     gap: 16px;
 }
 
+.report-filter form.report-filter-no-revenue {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+
 .report-filter-group {
     display: flex;
     flex-direction: column;
@@ -265,7 +269,8 @@
    ========================= */
 
 @media (max-width: 992px) {
-    .report-filter form {
+    .report-filter form,
+    .report-filter form.report-filter-no-revenue {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -313,3 +318,11 @@
 .report-legend-xemay {
     background: #7C3AED;
 }
+
+/* BC01 - Doanh thu */
+.report-revenue-scroll { overflow-x: auto; max-width: 100%; }
+.report-revenue-chart { height: 220px; margin-bottom: 8px; }
+.report-revenue-table { max-height: 240px; overflow: auto; }
+.report-revenue-table thead { position: sticky; top: 0; }
+.report-revenue-table tfoot { background: var(--report-light); color: var(--report-primary); }
+.report-stat-value { overflow-wrap: anywhere; }
