@@ -1,124 +1,40 @@
-{% extends "layouts/base.html" %}
-
-{% block title %} Danh sách tài khoản {% endblock %}
-
+{% extends 'layouts/base.html' %}
+{% block title %}Tài khoản và phân quyền{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/linhkien.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/taikhoan.css') }}">{% endblock %}
 {% block content %}
-<div class="container mt-4 mb-5">
-    <h3 class="text-info mb-0">Quản lý tài khoản</h3>
-
-
-    <!--Thông báo-->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    {% endfor %}
-    {% endif %}
-    {% endwith %}
-
-
-    <!--Tìm kiếm-->
-    <form method="GET" action="{{url_for('admin.danhsach_taikhoan')}}" class="row g-2 mb-4">
-        <div class="col-md-6">
-            <input type="text"
-                   name="keyword"
-                   class="form-control"
-                   placeholder="Tìm mã tài khoản, tên đăng nhập, mã nhân viên"
-                   value="{{keyword}}"
-            >
-        </div>
-
-        <div class="col-auto">
-            <button type="submit" class="btn btn-info text-white">Tìm kiếm</button>
-        </div>
-
-        <div class="col-auto">
-            <a href="{{ url_for('admin.danhsach_taikhoan') }}" class="btn btn-secondary">
-                Làm mới
-            </a>
-        </div>
-
-
+<div class="lk-page tk-page">
+  <div class="lk-heading"><div><h2>Tài khoản và phân quyền</h2><p>Quản lý tài khoản nhân viên và quyền theo vai trò.</p></div><button type="button" class="lk-btn lk-primary" data-bs-toggle="modal" data-bs-target="#tkAdd"><i class="bi bi-plus-lg"></i> Thêm tài khoản</button></div>
+  {% if err_msg %}<div class="alert alert-danger">{{ err_msg }}</div>{% endif %}
+  <section class="lk-card">
+    <form method="get" action="{{ url_for('admin.danhsach_taikhoan') }}" class="lk-filter tk-filter">
+      <div><label for="keyword">Tìm kiếm</label><input class="form-control" id="keyword" name="keyword" value="{{ keyword }}" placeholder="Tên đăng nhập hoặc họ tên"></div>
+      <div><label for="maVaiTro">Vai trò</label><select class="form-select" name="maVaiTro" id="maVaiTro"><option value="">Tất cả</option>{% for vt in vaiTros %}<option value="{{ vt.maVaiTro }}" {% if maVaiTro == vt.maVaiTro %}selected{% endif %}>{{ vt.tenVaiTro }}</option>{% endfor %}</select></div>
+      <div><label for="trangThai">Trạng thái</label><select class="form-select" name="trangThai" id="trangThai"><option value="">Tất cả</option><option value="HOAT_DONG" {% if trangThai == 'HOAT_DONG' %}selected{% endif %}>Hoạt động</option><option value="BI_KHOA" {% if trangThai == 'BI_KHOA' %}selected{% endif %}>Đã khóa</option></select></div>
+      <button class="lk-btn lk-primary" type="submit"><i class="bi bi-search"></i> Tìm kiếm</button><a class="lk-btn lk-secondary" href="{{ url_for('admin.danhsach_taikhoan') }}">Đặt lại</a>
     </form>
-
-    <!--Bảng tài khoản-->
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-borderless table-hover align-middle mb-0">
-                    <thead class="table-info">
-                        <tr class="text-center">
-                            <th>STT</th>
-                            <th>Mã tài khoản</th>
-                            <th>Tên đăng nhập</th>
-                            <th>Mã nhân viên</th>
-                            <th>Họ tên</th>
-                            <th>Vai trò</th>
-                            <th>Quyền</th>
-                            <th>Trạng thái</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                    {% if taikhoans %}
-                        {% for tk in taikhoans %}
-                        <tr>
-                            <td class="text-center">{{loop.index}}</td>
-                            <td>{{tk.maTK}}</td>
-                            <td>{{tk.tenDangNhap}}</td>
-                            <td>{{tk.maNV or '-'}}</td>
-                            <td>{{tk.hoTen}}</td>
-                            <td class="text-center">{{tk.vaiTro}}</td>
-                            <td class="text-center">{{tk.quyen}}</td>
-                            <td class="text-center">
-                                {% if tk.trangThai == 'Đang hoạt động' %}
-                                    <span class="badge bg-success">
-                                        {{ tk.trangThai }}
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-secondary">
-                                        {{ tk.trangThai }}
-                                    </span>
-                                {% endif %}
-                            </td>
-
-                             <td class="text-center">
-                                <button
-                                    type="button"
-                                    class="btn btn-sm btn-warning"
-                                    disabled>
-                                    Sửa
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="btn btn-sm btn-danger"
-                                    disabled>
-                                    Xóa
-                                </button>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    {% else %}
-                        <tr>
-                            <td colspan="9" class="text-center py-4">
-                                Không tìm thấy tài khoản.
-                            </td>
-                        </tr>
-                    {% endif %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!--Số lượng tài khoản-->
-    <div class="text-muted mt-3">
-        Tổng số tài khoản: <strong>{{taiKhoans|length}}</strong>
-    </div>
+    <div class="lk-table-heading"><h3>Danh sách tài khoản</h3><span class="lk-muted">{{ pagination.total if pagination else 0 }} tài khoản</span></div>
+    <div class="lk-table-wrap"><table class="lk-table tk-table"><thead><tr><th>Mã TK</th><th>Tên đăng nhập</th><th>Nhân viên</th><th>Liên hệ</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+    {% for tk in taiKhoans %}<tr><td>TK{{ tk.maTK }}</td><td class="lk-name">{{ tk.tenDangNhap }}{% if tk.maTK == current_user.maTK %}<div class="lk-muted">Tài khoản hiện tại</div>{% endif %}</td><td>{{ tk.nhanVien.hoTen }}</td><td>{{ tk.nhanVien.soDienThoai }}<div class="lk-muted">{{ tk.nhanVien.email or '—' }}</div></td><td>{{ tk.vaiTro.tenVaiTro }}<div><button class="tk-link" type="button" data-bs-toggle="modal" data-bs-target="#tkRoles" data-role="{{ tk.maVaiTro }}">Xem quyền</button></div></td><td><span class="lk-status {{ 'lk-active' if tk.trangThai == 'HOAT_DONG' else 'tk-locked' }}">{{ 'Hoạt động' if tk.trangThai == 'HOAT_DONG' else 'Đã khóa' }}</span></td><td><div class="lk-actions"><button type="button" class="lk-btn lk-secondary lk-small" data-bs-toggle="modal" data-bs-target="#tkEdit" data-action="{{ url_for('admin.capNhatTaiKhoan', maTK=tk.maTK) }}" data-name="{{ tk.nhanVien.hoTen }}" data-email="{{ tk.nhanVien.email or '' }}" data-phone="{{ tk.nhanVien.soDienThoai }}" data-user="{{ tk.tenDangNhap }}" data-role="{{ tk.maVaiTro }}" data-self="{{ '1' if tk.maTK == current_user.maTK else '0' }}"><i class="bi bi-pencil"></i> Sửa</button>
+    {% if tk.maTK != current_user.maTK %}<form method="post" action="{{ url_for('admin.doiTrangThai', maTK=tk.maTK) }}" class="tk-status-form"><input type="hidden" name="csrf_token" value="{{ admin_csrf }}"><input type="hidden" name="trangThai" value="{{ 'BI_KHOA' if tk.trangThai == 'HOAT_DONG' else 'HOAT_DONG' }}"><button class="lk-btn lk-secondary lk-small" type="submit">{{ 'Khóa' if tk.trangThai == 'HOAT_DONG' else 'Mở khóa' }}</button></form>{% endif %}</div></td></tr>
+    {% else %}<tr><td colspan="7" class="lk-empty">{{ 'Không thể tải dữ liệu.' if err_msg else 'Không tìm thấy tài khoản phù hợp.' }}</td></tr>{% endfor %}</tbody></table></div>
+    {% if pagination and pagination.total > 0 %}
+    <div class="lk-pagination"><span class="lk-muted">Hiển thị {{ pagination.first }}–{{ pagination.last }} / {{ pagination.total }} tài khoản</span>
+    {% if pagination.pages > 1 %}<nav class="lk-pagination-buttons" aria-label="Phân trang">
+    {% if pagination.has_prev %}<a class="lk-page-btn" aria-label="Trang trước" href="{{ url_for('admin.danhsach_taikhoan', page=pagination.prev_num, keyword=keyword, maVaiTro=maVaiTro or '', trangThai=trangThai) }}"><i class="bi bi-chevron-left"></i></a>{% endif %}
+    {% for p in pagination.iter_pages() %}{% if p is none %}<span class="lk-page-dots">…</span>{% elif p == pagination.page %}<span class="lk-page-btn active" aria-current="page">{{ p }}</span>{% else %}<a class="lk-page-btn" href="{{ url_for('admin.danhsach_taikhoan', page=p, keyword=keyword, maVaiTro=maVaiTro or '', trangThai=trangThai) }}">{{ p }}</a>{% endif %}{% endfor %}
+    {% if pagination.has_next %}<a class="lk-page-btn" aria-label="Trang sau" href="{{ url_for('admin.danhsach_taikhoan', page=pagination.next_num, keyword=keyword, maVaiTro=maVaiTro or '', trangThai=trangThai) }}"><i class="bi bi-chevron-right"></i></a>{% endif %}</nav>{% endif %}</div>{% endif %}
+  </section>
 </div>
+{% for mode in ['Add','Edit'] %}
+<div class="modal fade lk-modal tk-modal" id="tk{{ mode }}" tabindex="-1" aria-labelledby="tk{{ mode }}Title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" method="post" action="{{ url_for('admin.themTaiKhoan') if mode == 'Add' else '' }}"><input type="hidden" name="csrf_token" value="{{ admin_csrf }}"><div class="modal-header"><h5 class="modal-title" id="tk{{ mode }}Title">{{ 'Thêm tài khoản' if mode == 'Add' else 'Cập nhật tài khoản' }}</h5><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Đóng"></button></div><div class="modal-body"><div class="lk-fields">
+<div><label for="{{ mode }}Name">Họ tên *</label><input class="form-control" id="{{ mode }}Name" name="hoTen" maxlength="100" required></div>
+<div><label for="{{ mode }}Phone">Số điện thoại *</label><input class="form-control" id="{{ mode }}Phone" name="soDienThoai" type="tel" pattern="[0-9]{1,15}" maxlength="15" required></div>
+<div><label for="{{ mode }}Email">Email</label><input class="form-control" id="{{ mode }}Email" name="email" type="email" maxlength="254"></div>
+<div><label for="{{ mode }}User">Tên đăng nhập *</label><input class="form-control" id="{{ mode }}User" name="tenDangNhap" maxlength="50" required></div>
+<div><label for="{{ mode }}Password">{{ 'Mật khẩu *' if mode == 'Add' else 'Mật khẩu mới (tùy chọn)' }}</label><input class="form-control" id="{{ mode }}Password" name="matKhau" type="password" autocomplete="new-password" minlength="6" maxlength="128" {% if mode == 'Add' %}required{% endif %}></div>
+<div class="lk-full"><label for="{{ mode }}Role">Vai trò *</label><select class="form-select tk-role-select" id="{{ mode }}Role" name="maVaiTro" required><option value="">Chọn vai trò</option>{% for vt in vaiTros %}<option value="{{ vt.maVaiTro }}">{{ vt.tenVaiTro }}</option>{% endfor %}</select><input type="hidden" class="tk-role-hidden" name="maVaiTro" disabled><div class="lk-note tk-role-preview">Chọn vai trò để xem quyền.</div></div></div>{% if mode == 'Edit' %}<p class="lk-muted mt-2 mb-0">Bỏ trống mật khẩu nếu không muốn thay đổi.</p>{% endif %}</div><div class="modal-footer"><button type="button" class="lk-btn lk-secondary" data-bs-dismiss="modal">Hủy</button><button class="lk-btn lk-primary" type="submit">Lưu</button></div></form></div></div>
+{% endfor %}
+<div class="modal fade lk-modal" id="tkRoles" tabindex="-1" aria-labelledby="tkRolesTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="tkRolesTitle">Quyền theo vai trò</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div><div class="modal-body tk-role-preview"></div><div class="modal-footer"><button class="lk-btn lk-secondary" type="button" data-bs-dismiss="modal">Đóng</button></div></div></div></div>
+<div hidden id="tkRoleData">{% for vt in vaiTros %}<div data-role="{{ vt.maVaiTro }}"><strong>{{ vt.tenVaiTro }}</strong><ul class="mb-0 mt-2">{% for q in vt.quyenList %}<li>{{ q.tenQuyen }}{% if q.moTa %} – {{ q.moTa }}{% endif %}</li>{% else %}<li>Chưa có quyền.</li>{% endfor %}</ul></div>{% endfor %}</div>
 {% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='js/taikhoan.js') }}"></script>{% endblock %}

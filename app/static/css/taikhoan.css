@@ -1,0 +1,4 @@
+/* UI13 - tai su dung CSS danh muc va phan trang UI14 */
+.tk-page .tk-filter{grid-template-columns:minmax(180px,1fr) minmax(140px,200px) minmax(130px,170px) auto auto}
+.tk-table td{overflow-wrap:anywhere}.tk-table td:last-child{min-width:145px}.tk-locked{background:#fee2e2;color:#991b1b}.tk-link{border:0;background:none;color:#6d28d9;font-size:12px;padding:2px 0;text-decoration:underline}.tk-modal .form-select{font-size:13px;min-height:37px}.tk-role-preview{overflow-wrap:anywhere}.tk-role-preview li{margin-bottom:4px}.tk-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tk-home .lk-card h3{font-size:17px}.tk-home .lk-card p{font-size:13px;color:#64748b}
+@media(max-width:1050px){.tk-page .tk-filter{grid-template-columns:1fr 1fr}}@media(max-width:550px){.tk-page .tk-filter{grid-template-columns:1fr}}

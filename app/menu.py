@@ -79,9 +79,11 @@ MENU_CONFIG = {
             "label": "Tài khoản và phân quyền",
             "icon": "bi-people",
             "permissions": ["CF02"],
-            "endpoint": None,
+            "endpoint": "admin.danhsach_taikhoan",
             "related_endpoints": [
-                "admin.themTaiKhoan"
+                "admin.themTaiKhoan",
+                "admin.capNhatTaiKhoan",
+                "admin.doiTrangThai"
             ]
         },
         {
