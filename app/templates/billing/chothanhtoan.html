@@ -1,0 +1,288 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}
+Xe chờ thanh toán
+{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quanly.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/thungan.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="cashier-layout">
+
+    <div class="cashier-page-heading">
+        <h2>{{ self.title() }}</h2>
+    </div>
+
+    <div class="cashier-content">
+
+        <!-- STATISTICS -->
+        <div class="cashier-overview">
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <div>
+                    <p>Chờ lập hóa đơn</p>
+                    <h3>{{ danhSach|length }}</h3>
+                    <small>Phiếu sửa chữa</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div>
+                    <p>Chưa thanh toán</p>
+                    <h3>{{ hoaDons|length }}</h3>
+                    <small>Hóa đơn đang chờ</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-car-front"></i>
+                </div>
+
+                <div>
+                    <p>Tổng số xe chờ</p>
+                    <h3>{{ danhSach|length + hoaDons|length }}</h3>
+                    <small>Cần xử lý</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PHIẾU CHỜ LẬP HÓA ĐƠN -->
+        <section class="cashier-panel">
+
+            <div class="cashier-panel-heading">
+
+                <div>
+                    <h3>Phiếu sửa chữa chưa lập hóa đơn</h3>
+
+                    <p>
+                        Các phiếu sửa chữa đã hoàn thành,
+                        đủ điều kiện lập hóa đơn.
+                    </p>
+                </div>
+
+                <span class="cashier-counter">
+            {{ danhSach|length }} phiếu
+        </span>
+
+            </div>
+
+            <div class="cashier-table-wrapper">
+
+                <table class="cashier-table">
+
+                    <thead>
+                    <tr>
+                        <th>Mã phiếu sửa chữa</th>
+                        <th>Tiền công</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for phieu in danhSach %}
+
+                    <tr>
+
+                        <td class="invoice-code">
+                            PSC{{ '%05d'|format(phieu.maPhieuSC) }}
+                        </td>
+
+                        <td class="money-cell">
+                            {{ '{:,.0f}'.format(phieu.tienCongSC or 0).replace(',', '.') }} đ
+                        </td>
+
+                        <td>
+                        <span class="cashier-status paid">
+                            <i class="bi bi-check-circle"></i>
+                            Hoàn thành sửa chữa
+                        </span>
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for(
+                            'thungan.laphoadon',
+                            maPhieuSC=phieu.maPhieuSC
+                        ) }}"
+                               class="cashier-btn primary small">
+
+                                <i class="bi bi-plus-circle"></i>
+                                Lập hóa đơn
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="cashier-empty">
+
+                            <div class="cashier-empty-icon">
+                                <i class="bi bi-car-front"></i>
+                            </div>
+
+                            <h4>Không có phiếu chờ lập hóa đơn</h4>
+
+                            <p>
+                                Phiếu sửa chữa đã hoàn thành
+                                sẽ được hiển thị tại đây.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- HÓA ĐƠN CHƯA THANH TOÁN -->
+        <section class="cashier-panel">
+
+            <div class="cashier-panel-heading">
+
+                <div>
+                    <h3>Hóa đơn chưa thanh toán</h3>
+                    <p>Danh sách hóa đơn đang chờ khách hàng thanh toán.</p>
+                </div>
+
+                <span class="cashier-counter">
+            {{ hoaDons|length }} hóa đơn
+        </span>
+
+            </div>
+
+            <div class="cashier-table-wrapper">
+
+                <table class="cashier-table">
+
+                    <thead>
+                    <tr>
+                        <th>Mã hóa đơn</th>
+                        <th>Ngày lập</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for hd in hoaDons %}
+
+                    <tr>
+
+                        <td class="invoice-code">
+                            HD{{ '%05d'|format(hd.maHD) }}
+                        </td>
+
+                        <td>
+                            {{ hd.ngayLap.strftime('%d/%m/%Y %H:%M') }}
+                        </td>
+
+                        <td class="money-cell">
+                            {{ '{:,.0f}'.format(hd.tongTien).replace(',', '.') }} đ
+                        </td>
+
+                        <td>
+                        <span class="cashier-status unpaid">
+                            Chưa thanh toán
+                        </span>
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for(
+                            'thungan.chitiethoadon',
+                            maHD=hd.maHD
+                        ) }}"
+                               class="cashier-btn success small">
+
+                                <i class="bi bi-credit-card"></i>
+                                Thanh toán
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="cashier-empty">
+
+                            <div class="cashier-empty-icon">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+
+                            <h4>Không có hóa đơn chờ thanh toán</h4>
+
+                            <p>
+                                Các hóa đơn chưa thanh toán
+                                sẽ được hiển thị tại đây.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script defer
+        src="{{ url_for('static', filename='js/thungan.js') }}">
+</script>
+
+{% endblock %}

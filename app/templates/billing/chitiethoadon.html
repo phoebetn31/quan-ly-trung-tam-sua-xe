@@ -1,10 +1,13 @@
-
-{% extends 'layouts/thungan_layout.html' %}
-
-{% block page_title %}Chi tiết hóa đơn{% endblock %}
-
-{% block cashier_content %}
-
+{% extends 'layouts/base.html' %}
+{% block title %}Chi tiết hóa đơn{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/thungan.css') }}">
+{% endblock %}
+{% block content %}
+<div class="cashier-layout">
+    <div class="cashier-page-heading"><h2>{{ self.title() }}</h2></div>
+    <div class="cashier-content">
+<div class="cashier-invoice-grid{% if hoaDon.trangThaiThanhToan == 'DA_THANH_TOAN' %} invoice-paid-layout{% endif %}">
 <section class="cashier-panel invoice-print">
 
     <div class="invoice-heading">
@@ -19,6 +22,13 @@
     </div>
 
     <div class="cashier-info-grid">
+
+        {% set xe = hoaDon.phieuSuaChua.phieuTiepNhan.xe %}
+        <div><label>Khách hàng</label><strong>{{ xe.khachHang.hoTen }}</strong></div>
+        <div><label>Số điện thoại</label><strong>{{ xe.khachHang.soDienThoai }}</strong></div>
+        <div><label>Biển số xe</label><strong>{{ xe.bienSoXe }}</strong></div>
+        <div><label>Loại xe</label><strong>{{ 'Ô tô' if xe.loaiXe == 'O_TO' else 'Xe máy' }}</strong></div>
+
 
         <div>
             <label>Ngày lập</label>
@@ -59,6 +69,7 @@
 
     </div>
 
+    <div class="cashier-table-wrapper">
     <table class="cashier-table">
 
         <thead>
@@ -98,6 +109,7 @@
         </tbody>
 
     </table>
+    </div>
 
     <div class="cashier-summary">
 
@@ -146,7 +158,7 @@
     <h3>Thực hiện thanh toán</h3>
 
     <form method="POST"
-          action="{{ url_for('thungan.thanhtoan', maHD=hoaDon.maHD) }}"
+          action="{{ url_for('thungan.thanhToan', maHD=hoaDon.maHD) }}"
           data-confirm="Xác nhận đã nhận đủ tiền của khách hàng?">
 
         <input type="hidden"
@@ -207,6 +219,8 @@
 
 {% endif %}
 
+</div>
+
 <div class="cashier-actions no-print">
 
     <a class="cashier-btn secondary"
@@ -216,7 +230,7 @@
 
     {% if hoaDon.trangThaiThanhToan == 'DA_THANH_TOAN' %}
 
-    <button class="cashier-btn" id="printInvoice">
+    <button class="cashier-btn" type="button" id="printInvoice">
         <i class="bi bi-printer"></i>
         In hóa đơn
     </button>
@@ -224,5 +238,9 @@
     {% endif %}
 
 </div>
-
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/thungan.js') }}"></script>
 {% endblock %}

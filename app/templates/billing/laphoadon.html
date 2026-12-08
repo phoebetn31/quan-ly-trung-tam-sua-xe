@@ -1,14 +1,24 @@
-{% extends 'layouts/thungan_layout.html' %}
-
-{% block page_title %}Lập hóa đơn{% endblock %}
-
-{% block cashier_content %}
-
+{% extends 'layouts/base.html' %}
+{% block title %}Lập hóa đơn{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/thungan.css') }}">
+{% endblock %}
+{% block content %}
+<div class="cashier-layout">
+    <div class="cashier-page-heading"><h2>{{ self.title() }}</h2></div>
+    <div class="cashier-content">
 <section class="cashier-panel">
 
-    <h3>Thông tin phiếu sửa chữa</h3>
+    <h3>Thông tin khách hàng và phiếu sửa chữa</h3>
 
     <div class="cashier-info-grid">
+
+        {% set xe = phieu.phieuTiepNhan.xe %}
+        <div><label>Khách hàng</label><strong>{{ xe.khachHang.hoTen }}</strong></div>
+        <div><label>Số điện thoại</label><strong>{{ xe.khachHang.soDienThoai }}</strong></div>
+        <div><label>Biển số xe</label><strong>{{ xe.bienSoXe }}</strong></div>
+        <div><label>Loại xe</label><strong>{{ 'Ô tô' if xe.loaiXe == 'O_TO' else 'Xe máy' }}</strong></div>
+
 
         <div>
             <label>Mã phiếu sửa chữa</label>
@@ -36,10 +46,13 @@
 
 </section>
 
+<div class="cashier-billing-grid">
+<div class="cashier-billing-details">
 <section class="cashier-panel">
 
     <h3>Chi tiết công việc sửa chữa</h3>
 
+    <div class="cashier-table-wrapper">
     <table class="cashier-table">
 
         <thead>
@@ -68,6 +81,7 @@
         </tbody>
 
     </table>
+    </div>
 
 </section>
 
@@ -75,11 +89,12 @@
 
     <h3>Danh sách linh kiện</h3>
 
+    <div class="cashier-table-wrapper">
     <table class="cashier-table">
 
         <thead>
             <tr>
-                <th>Mã linh kiện</th>
+                <th>Linh kiện</th>
                 <th>Số lượng</th>
                 <th>Đơn giá</th>
                 <th>Thành tiền</th>
@@ -92,7 +107,7 @@
 
             <tr>
 
-                <td>LK{{ ct.maLK }}</td>
+                <td><strong>{{ ct.linhKien.tenLK }}</strong><small>LK{{ ct.maLK }}</small></td>
 
                 <td>{{ ct.soLuongLinhKien }}</td>
 
@@ -121,10 +136,12 @@
         </tbody>
 
     </table>
+    </div>
 
 </section>
 
-<section class="cashier-panel">
+</div>
+<section class="cashier-panel cashier-cost-panel">
 
     <h3>Tổng hợp chi phí</h3>
 
@@ -177,6 +194,10 @@
 
     </form>
 
-</section>
-
+</section></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/thungan.js') }}"></script>
 {% endblock %}

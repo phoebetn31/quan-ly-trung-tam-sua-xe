@@ -1,0 +1,224 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}
+Dashboard Thu ngân
+{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quanly.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/thungan.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="cashier-layout">
+
+    <div class="cashier-page-heading">
+        <h2>{{ self.title() }}</h2>
+    </div>
+
+    <div class="cashier-content">
+
+        <!-- WELCOME -->
+        <section class="manager-welcome">
+
+            <div>
+                <span>CASHIER WORKSPACE</span>
+
+                <h3>CHÀO MỪNG ĐẾN TRANG THU NGÂN</h3>
+
+                <p>
+                    Quản lý hóa đơn, thực hiện thanh toán
+                    và theo dõi doanh thu của trung tâm sửa xe.
+                </p>
+            </div>
+
+            <div class="manager-welcome-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+        </section>
+
+        <!-- THỐNG KÊ -->
+        <section class="manager-stats cashier-stats">
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-car-front-fill"></i>
+                </div>
+
+                <div>
+                    <p>Xe chờ thanh toán</p>
+                    <h3>{{ dashboard.soXeCho }}</h3>
+                    <small>Xe đã hoàn tất sửa chữa</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <div>
+                    <p>Hóa đơn hôm nay</p>
+                    <h3>{{ dashboard.hoaDonHomNay }}</h3>
+                    <small>Hóa đơn được lập trong ngày</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <div>
+                    <p>Đã thanh toán hôm nay</p>
+                    <h3>{{ dashboard.daThanhToan }}</h3>
+                    <small>Giao dịch thành công</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div>
+                    <p>Chưa thanh toán</p>
+                    <h3>{{ dashboard.chuaThanhToan }}</h3>
+                    <small>Hóa đơn đang chờ xử lý</small>
+                </div>
+
+            </div>
+
+            <div class="manager-stat-card">
+
+                <div class="stat-icon pink">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <div>
+                    <p>Doanh thu hôm nay</p>
+
+                    <h3 class="cashier-money">
+                        {{ "{:,.0f}".format(dashboard.doanhThuHomNay) }} đ
+                    </h3>
+
+                    <small>Tổng tiền đã thu</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DANH SÁCH CHỨC NĂNG -->
+        <section class="manager-section">
+
+            <div class="manager-section-heading">
+                <h4>Chức năng thu ngân</h4>
+                <p>Lựa chọn chức năng cần thực hiện</p>
+            </div>
+
+            <div class="manager-function-grid">
+
+                <a class="manager-function-card cashier-function"
+                   href="{{ url_for('thungan.chothanhtoan') }}">
+
+                    <div class="function-icon purple">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+
+                    <h4>Xe chờ thanh toán</h4>
+
+                    <p>
+                        Xem xe đã hoàn tất sửa chữa
+                        và đang chờ xử lý hóa đơn.
+                    </p>
+
+                    <span>Truy cập chức năng →</span>
+
+                </a>
+
+                <a class="manager-function-card cashier-function"
+                   href="{{ url_for('thungan.chothanhtoan') }}">
+
+                    <div class="function-icon blue">
+                        <i class="bi bi-file-earmark-plus"></i>
+                    </div>
+
+                    <h4>Lập hóa đơn</h4>
+
+                    <p>
+                        Tạo hóa đơn từ phiếu sửa chữa,
+                        tính tiền công, linh kiện và VAT.
+                    </p>
+
+                    <span>Truy cập chức năng →</span>
+
+                </a>
+
+                <a class="manager-function-card cashier-function"
+                   href="{{ url_for('thungan.danhsachhoadon') }}">
+
+                    <div class="function-icon green">
+                        <i class="bi bi-receipt-cutoff"></i>
+                    </div>
+
+                    <h4>Quản lý hóa đơn</h4>
+
+                    <p>
+                        Tra cứu, xem chi tiết,
+                        thanh toán và in hóa đơn.
+                    </p>
+
+                    <span>Truy cập chức năng →</span>
+
+                </a>
+
+                <a class="manager-function-card cashier-function"
+                   href="{{ url_for('thungan.thongke') }}">
+
+                    <div class="function-icon orange">
+                        <i class="bi bi-bar-chart-line"></i>
+                    </div>
+
+                    <h4>Thống kê doanh thu</h4>
+
+                    <p>
+                        Theo dõi doanh thu
+                        và các giao dịch đã thực hiện.
+                    </p>
+
+                    <span>Truy cập chức năng →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script defer
+        src="{{ url_for('static', filename='js/thungan.js') }}">
+</script>
+
+{% endblock %}

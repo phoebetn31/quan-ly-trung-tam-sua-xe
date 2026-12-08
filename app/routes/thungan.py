@@ -1,33 +1,13 @@
 
 from datetime import date
-from functools import wraps
 from secrets import token_urlsafe, compare_digest
-
-from flask import (
-    Blueprint, render_template, request,
-    redirect, url_for, flash, abort, session
-)
-
-from flask_login import current_user, login_required
+from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, session
+from flask_login import current_user
+from app.permissions import permission_required
 from app.services import thungan_service as tng
 
 
 bp = Blueprint("thungan", __name__)
-
-
-# === Kiểm tra quyền thu ngân ===
-def thungan_required(func):
-    @login_required
-    @wraps(func)
-    def decorated_function(*args, **kwargs):
-        vaiTro = current_user.vaiTro.tenVaiTro
-
-        if vaiTro.strip().upper() != "NHÂN VIÊN THU NGÂN":
-            abort(403)
-
-        return func(*args, **kwargs)
-
-    return decorated_function
 
 
 # === Bảo vệ form POST ===
@@ -56,20 +36,20 @@ def validate_csrf():
 
 # === Dashboard ===
 @bp.route("/")
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def index():
     return render_template(
-        "quanly/thungan/index.html",
+        "billing/index.html",
         dashboard=tng.getDashboard()
     )
 
 
 # === Xe chờ thanh toán ===
 @bp.route("/chothanhtoan")
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def chothanhtoan():
     return render_template(
-        "quanly/thungan/chothanhtoan.html",
+        "billing/chothanhtoan.html",
         dashboard=tng.getDashboard(),
         danhSach=tng.getPhieuCho(),
         hoaDons=tng.getDanhSachHoaDon(
@@ -83,7 +63,7 @@ def chothanhtoan():
     "/laphoadon/<int:maPhieuSC>",
     methods=["GET", "POST"]
 )
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def laphoadon(maPhieuSC):
 
     if request.method == "POST":
@@ -122,7 +102,7 @@ def laphoadon(maPhieuSC):
         )
 
     return render_template(
-        "quanly/thungan/laphoadon.html",
+        "billing/laphoadon.html",
         phieu=phieu,
         data=data
     )
@@ -130,7 +110,7 @@ def laphoadon(maPhieuSC):
 
 # === Danh sách hóa đơn ===
 @bp.route("/hoadon")
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def danhsachhoadon():
 
     keyword = request.args.get("keyword", "").strip()
@@ -142,7 +122,7 @@ def danhsachhoadon():
     )
 
     return render_template(
-        "quanly/thungan/danhsachhoadon.html",
+        "billing/danhsachhoadon.html",
         danhSach=danhSach,
         keyword=keyword,
         trangThai=trangThai
@@ -151,7 +131,7 @@ def danhsachhoadon():
 
 # === Chi tiết hóa đơn ===
 @bp.route("/hoadon/<int:maHD>")
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def chitiethoadon(maHD):
 
     hoaDon = tng.getChiTietHoaDon(maHD)
@@ -160,7 +140,7 @@ def chitiethoadon(maHD):
         abort(404)
 
     return render_template(
-        "quanly/thungan/chitiethoadon.html",
+        "billing/chitiethoadon.html",
         hoaDon=hoaDon
     )
 
@@ -170,7 +150,7 @@ def chitiethoadon(maHD):
     "/hoadon/<int:maHD>/thanhtoan",
     methods=["POST"]
 )
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def thanhToan(maHD):
 
     phuongThuc = request.form.get(
@@ -198,7 +178,7 @@ def thanhToan(maHD):
 
 # === Thống kê doanh thu ===
 @bp.route("/thongke")
-@thungan_required
+@permission_required("TT01", role="Nhân viên thu ngân")
 def thongke():
 
     today = date.today().isoformat()
@@ -228,7 +208,7 @@ def thongke():
     thongKe = tng.getThongKe(start, end)
 
     return render_template(
-        "quanly/thungan/thongke.html",
+        "billing/thongke.html",
         thongKe=thongKe,
         tuNgay=tuNgay,
         denNgay=denNgay

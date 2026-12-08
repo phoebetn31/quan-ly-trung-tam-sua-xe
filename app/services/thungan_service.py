@@ -4,6 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from flask import current_app
 from app.dao import thungan_dao as dao
+from app.dao import cauhinh_dao
 from app.models.billing import HoaDon, ThanhToan
 
 
@@ -47,13 +48,9 @@ def getDanhSachHoaDon(keyword="", trangThai=""):
 def getChiTietHoaDon(maHD):
     return dao.getHoaDon(maHD)
 
-
 # === Tính tiền hóa đơn ===
 def tinhTien(phieu):
-    config = dao.getConfig()
-
-    if config is None:
-        raise ValueError("Chưa có cấu hình VAT!")
+    config = cauhinh_dao.getConfig()
 
     tienCong = Decimal(
         phieu.tienCongSC or 0

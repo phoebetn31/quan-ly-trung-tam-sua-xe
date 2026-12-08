@@ -39,9 +39,10 @@ def dieuHuong():
             url_for("suachua.danhsach")
         )
 
+
     elif vaiTro == "Nhân viên thu ngân":
         return redirect(
-            url_for("thungan.index")
+            url_for("thungan.chothanhtoan")
         )
 
     abort(403)

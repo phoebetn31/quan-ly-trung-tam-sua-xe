@@ -5,7 +5,6 @@ from sqlalchemy import func
 from app.extensions import db
 from app.models import PhieuSuaChua
 from app.models.billing import HoaDon, ThanhToan
-from app.models.config import CauHinh
 
 
 # === Phiếu sửa chữa chưa lập hóa đơn ===
@@ -68,11 +67,6 @@ def getHoaDonByPhieu(maPhieuSC):
     return HoaDon.query.filter_by(
         maPhieuSC=maPhieuSC
     ).first()
-
-
-# === Lấy cấu hình VAT ===
-def getConfig():
-    return db.session.get(CauHinh, 1)
 
 
 # === Thêm dữ liệu ===
