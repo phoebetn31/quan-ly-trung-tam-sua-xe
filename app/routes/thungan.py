@@ -119,10 +119,13 @@ def thanhToan(maHD):
         "phuongThuc", ""
     ).strip()
 
+    tienKhachDua = request.form.get("tienKhachDua", "")
+
     success, message = tng.thanhToan(
         maHD,
         current_user.maNV,
-        phuongThuc
+        phuongThuc,
+        tienKhachDua
     )
 
     flash(

@@ -1,6 +1,7 @@
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 from sqlalchemy.exc import SQLAlchemyError
+
 
 from flask import current_app
 from app.dao import thungan_dao as dao
@@ -184,7 +185,7 @@ def lapHoaDon(maPhieuSC, maNV):
 
 
 # === Xác nhận thanh toán ===
-def thanhToan(maHD, maNV, phuongThuc):
+def thanhToan(maHD, maNV, phuongThuc, tienKhachDua=None):
     try:
         if phuongThuc not in (
             "TIEN_MAT",
@@ -211,6 +212,31 @@ def thanhToan(maHD, maNV, phuongThuc):
             raise ValueError(
                 "Hóa đơn đã được thanh toán!"
             )
+
+        # Kiem tra tien khach dua khi thanh toan tien mat
+        if phuongThuc == "TIEN_MAT":
+            try:
+                tienDua = Decimal(str(tienKhachDua).strip())
+
+            except (InvalidOperation, ValueError, TypeError):
+                raise ValueError(
+                    "Tiền khách đưa không hợp lệ!"
+                )
+
+            if not tienDua.is_finite() or tienDua < 0:
+                raise ValueError(
+                    "Tiền khách đưa không hợp lệ!"
+                )
+
+            if tienDua != tienDua.to_integral_value():
+                raise ValueError(
+                    "Tiền khách đưa phải là số nguyên!"
+                )
+
+            if tienDua < hoaDon.tongTien:
+                raise ValueError(
+                    "Tiền khách đưa chưa đủ!"
+                )
 
         giaoDich = ThanhToan(
             maHD=maHD,
