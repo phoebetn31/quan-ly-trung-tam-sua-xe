@@ -1,5 +1,6 @@
 
-from flask import Flask
+from flask import Flask, request, session, abort
+from secrets import token_urlsafe, compare_digest
 from flask_login import current_user
 from config import Config
 
@@ -15,6 +16,30 @@ def create_app():
 
     # === Nap cau hinh ung dung ===
     app.config.from_object(Config)
+
+    # == Bao ve CSRF toan he thong ==
+    def csrf_token():
+        if "_csrf_token" not in session:
+            session["_csrf_token"] = token_urlsafe(32)
+
+        return session["_csrf_token"]
+    app.jinja_env.globals["csrf_token"] = csrf_token
+
+    @app.before_request
+    def validate_csrf():
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+
+            expected = session.get("_csrf_token", "")
+            submitted = request.form.get("csrf_token", "")
+
+            if not expected or not submitted:
+                abort(400)
+
+            if not compare_digest(
+                    expected.encode("utf-8"),
+                    submitted.encode("utf-8")
+            ):
+                abort(400)
 
     # === Khoi tao cac extensions ===
     db.init_app(app)

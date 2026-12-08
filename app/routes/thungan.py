@@ -1,36 +1,10 @@
-
-from secrets import token_urlsafe, compare_digest
-from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
 from flask_login import current_user
 from app.permissions import permission_required
 from app.services import thungan_service as tng
 
 
 bp = Blueprint("thungan", __name__)
-
-
-# === Bảo vệ form POST ===
-@bp.context_processor
-def inject_csrf():
-    if "thungan_csrf" not in session:
-        session["thungan_csrf"] = token_urlsafe(32)
-
-    return {
-        "thungan_csrf": session["thungan_csrf"]
-    }
-
-
-@bp.before_request
-def validate_csrf():
-    if request.method == "POST":
-        expected = session.get("thungan_csrf", "")
-        submitted = request.form.get("csrf_token", "")
-
-        if not expected or not compare_digest(
-            submitted.encode("utf-8"),
-            expected.encode("utf-8")
-        ):
-            abort(400)
 
 # === Xe chờ thanh toán ===
 @bp.route("/chothanhtoan")

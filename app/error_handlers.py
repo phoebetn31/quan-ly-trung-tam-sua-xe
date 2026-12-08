@@ -41,3 +41,17 @@ def register_error_handlers(app):
             ),
             error_icon="bi-tools"
         ), 503
+
+    @app.errorhandler(400)
+    def bad_request(error):
+        return render_template(
+            "errors/error.html",
+            error_code=400,
+            error_title="Yêu cầu không hợp lệ",
+            error_message=(
+                "Yêu cầu không hợp lệ hoặc mã bảo mật "
+                "đã hết hiệu lực. Vui lòng tải lại trang "
+                "và thực hiện lại."
+            ),
+            error_icon="bi-shield-exclamation"
+        ), 400

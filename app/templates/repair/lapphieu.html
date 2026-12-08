@@ -95,19 +95,41 @@
         {% if phieuTN %}
 
         <div class="sc-reception-summary">
-            <div><span>Mã phiếu tiếp nhận</span><p>TN-{{ phieuTN.maPhieuTN }}</p></div>
-            <div><span>Khách hàng</span><p>{{ phieuTN.xe.khachHang.hoTen }}</p></div>
-            <div><span>Biển số xe</span><p>{{ phieuTN.xe.bienSoXe }}</p></div>
-            <div><span>Loại xe / Hãng xe</span><p>{{ 'Xe máy' if phieuTN.xe.loaiXe == 'XE_MAY' else 'Ô tô' if phieuTN.xe.loaiXe == 'O_TO' else phieuTN.xe.loaiXe }} / {{ phieuTN.xe.hangXe or '—' }}</p></div>
-            <div><span>Ngày tiếp nhận</span><p>{{ phieuTN.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') if phieuTN.ngayTiepNhan else '—' }}</p></div>
+            <div>
+                <span>Mã phiếu tiếp nhận</span>
+                <p>TN-{{ phieuTN.maPhieuTN }}</p>
+            </div>
+            <div>
+                <span>Khách hàng</span>
+                <p>{{ phieuTN.xe.khachHang.hoTen }}</p></div>
+            <div>
+                <span>Biển số xe</span>
+                <p>{{ phieuTN.xe.bienSoXe }}</p>
+            </div>
+            <div>
+                <span>Loại xe / Hãng xe</span>
+                <p>{{ 'Xe máy' if phieuTN.xe.loaiXe == 'XE_MAY' else 'Ô tô' if phieuTN.xe.loaiXe == 'O_TO' else
+                    phieuTN.xe.loaiXe }} / {{ phieuTN.xe.hangXe or '—' }}</p>
+            </div>
+            <div>
+                <span>Ngày tiếp nhận</span>
+                <p>{{ phieuTN.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') if phieuTN.ngayTiepNhan else '—' }}</p>
+            </div>
         </div>
-        <div class="sc-description-row"><span>Tình trạng ban đầu</span><div>{{ phieuTN.tinhTrangBanDau or '—' }}</div></div>
-        <div class="sc-description-row"><span>Yêu cầu sửa chữa</span><div>{{ phieuTN.yeuCauSuaChua or 'Không có yêu cầu bổ sung.' }}</div></div>
-        <div class="sc-description-row"><span>Lỗi tiếp nhận</span><div>
-            {% for ct in phieuTN.chiTietLoiList %}
-                {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %}; {% endif %}
-            {% else %}Không có lỗi được ghi nhận.{% endfor %}
-        </div></div>
+        <div class="sc-description-row"><span>Tình trạng ban đầu</span>
+            <div>{{ phieuTN.tinhTrangBanDau or '—' }}</div>
+        </div>
+        <div class="sc-description-row"><span>Yêu cầu sửa chữa</span>
+            <div>{{ phieuTN.yeuCauSuaChua or 'Không có yêu cầu bổ sung.' }}</div>
+        </div>
+        <div class="sc-description-row"><span>Lỗi tiếp nhận</span>
+            <div>
+                {% for ct in phieuTN.chiTietLoiList %}
+                {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %}; {%
+                endif %}
+                {% else %}Không có lỗi được ghi nhận.{% endfor %}
+            </div>
+        </div>
 
         {% else %}
 
@@ -129,6 +151,10 @@
     <form method="POST"
           action="{{ url_for('suachua.lapphieu') }}"
           id="repairForm">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
 
         <input type="hidden"
                name="maPhieuTN"
@@ -360,18 +386,18 @@
 
     <!-- DỮ LIỆU DANH MỤC LINH KIỆN CHO JAVASCRIPT -->
 
-<script type="application/json" id="danhSachLinhKienData">
-    [
-        {% for lk in danhSachLinhKien %}
-        {
-            "maLK": {{ lk.maLK | tojson }},
-            "tenLK": {{ lk.tenLK | tojson }},
-            "donGia": {{ lk.donGia | string | tojson }},
-            "donViTinh": {{ lk.donViTinh | tojson }}
-        }{% if not loop.last %},{% endif %}
-        {% endfor %}
-    ]
-</script>
+    <script type="application/json" id="danhSachLinhKienData">
+        [
+            {% for lk in danhSachLinhKien %}
+            {
+                "maLK": {{ lk.maLK | tojson }},
+                "tenLK": {{ lk.tenLK | tojson }},
+                "donGia": {{ lk.donGia | string | tojson }},
+                "donViTinh": {{ lk.donViTinh | tojson }}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+    </script>
 
     {% elif phieuTN %}
 

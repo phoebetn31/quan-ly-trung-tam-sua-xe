@@ -1,12 +1,7 @@
-from flask import (
-    Blueprint, render_template, request,
-    redirect, url_for, flash,
-    session, abort
-)
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 
 from flask_login import current_user
 from sqlalchemy.exc import SQLAlchemyError
-from secrets import token_urlsafe, compare_digest
 
 from app.extensions import db
 from app.permissions import permission_required
@@ -14,32 +9,6 @@ from app.services import taikhoan_service as service
 
 
 bp = Blueprint("admin", __name__)
-
-
-# CSRF cho cac form quan ly tai khoan
-@bp.context_processor
-def inject_csrf():
-    if "admin_csrf" not in session:
-        session["admin_csrf"] = token_urlsafe(32)
-
-    return {
-        "admin_csrf": session["admin_csrf"]
-    }
-
-
-def validate_csrf():
-    token = request.form.get("csrf_token", "")
-    expected = session.get("admin_csrf", "")
-
-    if not token or not expected:
-        abort(400)
-
-    if not compare_digest(
-        token.encode("utf-8"),
-        expected.encode("utf-8")
-    ):
-        abort(400)
-
 
 # Trang chu Admin
 @bp.route("/")
@@ -120,8 +89,6 @@ def danhsach_taikhoan():
 @permission_required("CF02", role="Quản trị viên")
 def themTaiKhoan():
 
-    validate_csrf()
-
     thanhCong, thongBao = service.themTaiKhoan(
         request.form
     )
@@ -143,8 +110,6 @@ def themTaiKhoan():
 )
 @permission_required("CF02", role="Quản trị viên")
 def capNhatTaiKhoan(maTK):
-
-    validate_csrf()
 
     thanhCong, thongBao = service.capNhatTaiKhoan(
         maTK,
@@ -169,8 +134,6 @@ def capNhatTaiKhoan(maTK):
 )
 @permission_required("CF02", role="Quản trị viên")
 def doiTrangThai(maTK):
-
-    validate_csrf()
 
     thanhCong, thongBao = service.doiTrangThai(
         maTK,

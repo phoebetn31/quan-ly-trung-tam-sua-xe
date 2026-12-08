@@ -1,4 +1,3 @@
-
 {% extends 'layouts/base.html' %}
 
 {% block title %}Đăng nhập | Repair Center{% endblock %}
@@ -42,6 +41,10 @@
             </div>
 
             <form method="post" class="login-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
 
                 <div class="login-field">
 
@@ -106,10 +109,10 @@
                 {% include 'components/flash_messages.html' %}
 
                 {% if err_msg %}
-                    <div class="alert alert-danger" role="alert">
-                        <i class="bi bi-exclamation-circle me-2"></i>
-                        {{ err_msg }}
-                    </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    {{ err_msg }}
+                </div>
                 {% endif %}
 
             </div>

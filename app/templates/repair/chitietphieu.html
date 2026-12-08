@@ -1,14 +1,21 @@
 {% extends 'layouts/base.html' %}
+
 {% block title %}Chi tiết phiếu sửa chữa{% endblock %}
+
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/chitietsuachua.css') }}">
 {% endblock %}
+
 {% block content %}
+
 {% set p = phieu.phieuTiepNhan %}
 {% set xe = p.xe %}
 {% set kh = xe.khachHang %}
-{% macro money(v) %}{{ '{:,.0f}'.format(v).replace(',', '.') }} đ{% endmacro %}
-{% macro item(label, value) %}<div class="u8-item"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endmacro %}
+
+{% macro money(v) %}
+{{ '{:,.0f}'.format(v).replace(',', '.') }} đ{% endmacro %}
+{% macro item(label, value) %}
+<div class="u8-item"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endmacro %}
 <div class="ui08">
     <div class="u8-breadcrumb">Trang chủ / Phiếu sửa chữa / Chi tiết phiếu</div>
     <h2>Chi tiết phiếu sửa chữa</h2>
@@ -21,7 +28,8 @@
             {{ item('Ngày lập phiếu', phieu.ngaySuaChua.strftime('%d/%m/%Y %H:%M') if phieu.ngaySuaChua else '—') }}
             <div class="u8-item"><span>Trạng thái</span>
                 {% if phieu.trangThaiPhieu == 'DA_HOAN_THANH' %}<strong class="u8-status done">Đã hoàn thành</strong>
-                {% elif phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' %}<strong class="u8-status waiting">Chưa hoàn thành</strong>
+                {% elif phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' %}<strong class="u8-status waiting">Chưa hoàn
+                    thành</strong>
                 {% else %}<strong>{{ phieu.trangThaiPhieu }}</strong>{% endif %}
             </div>
         </div>
@@ -32,18 +40,25 @@
             {{ item('Khách hàng', kh.hoTen) }}
             {{ item('Số điện thoại', kh.soDienThoai) }}
             {{ item('Biển số xe', xe.bienSoXe) }}
-            {{ item('Loại xe / Hãng', ('Xe máy' if xe.loaiXe == 'XE_MAY' else 'Ô tô' if xe.loaiXe == 'O_TO' else xe.loaiXe) ~ ' / ' ~ (xe.hangXe or '—')) }}
+            {{ item('Loại xe / Hãng', ('Xe máy' if xe.loaiXe == 'XE_MAY' else 'Ô tô' if xe.loaiXe == 'O_TO' else
+            xe.loaiXe) ~ ' / ' ~ (xe.hangXe or '—')) }}
             {{ item('Ngày tiếp nhận', p.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') if p.ngayTiepNhan else '—') }}
         </div>
         <div class="u8-description">
             {{ item('Địa chỉ', kh.diaChi or '—') }}
             {{ item('Tình trạng ban đầu', p.tinhTrangBanDau or '—') }}
             {{ item('Yêu cầu sửa chữa', p.yeuCauSuaChua or 'Không có yêu cầu bổ sung') }}
-            <div class="u8-item"><span>Lỗi tiếp nhận</span><strong>{% for ct in p.chiTietLoiList %}{{ ct.loiHong.nhomLoi }} – {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %}; {% endif %}{% else %}Không có lỗi được ghi nhận.{% endfor %}</strong></div>
+            <div class="u8-item"><span>Lỗi tiếp nhận</span><strong>{% for ct in p.chiTietLoiList %}{{ ct.loiHong.nhomLoi
+                }} – {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %};
+                {% endif %}{% else %}Không có lỗi được ghi nhận.{% endfor %}</strong></div>
         </div>
     </section>
-    <section class="u8-card"><h3>Kết quả kiểm tra thực tế</h3><div class="u8-result">{{ phieu.ketQuaKiemTra or '—' }}</div></section>
-    <section class="u8-card"><h3>Hạng mục sửa chữa</h3><div class="u8-table"><table class="sc-detail-table">
+    <section class="u8-card"><h3>Kết quả kiểm tra thực tế</h3>
+        <div class="u8-result">{{ phieu.ketQuaKiemTra or '—' }}</div>
+    </section>
+    <section class="u8-card"><h3>Hạng mục sửa chữa</h3>
+        <div class="u8-table">
+            <table class="sc-detail-table">
 
                 <thead>
                 <tr>
@@ -90,8 +105,12 @@
 
                 </tbody>
 
-            </table></div></section>
-    <section class="u8-card"><h3>Linh kiện sử dụng</h3><div class="u8-table"><table class="sc-detail-table">
+            </table>
+        </div>
+    </section>
+    <section class="u8-card"><h3>Linh kiện sử dụng</h3>
+        <div class="u8-table">
+            <table class="sc-detail-table">
 
                 <thead>
                 <tr>
@@ -164,19 +183,28 @@
 
                 </tbody>
 
-            </table></div></section>
+            </table>
+        </div>
+    </section>
     <section class="u8-total">
         {{ item('Tổng tiền công', money(chiPhi.tienCong)) }}
         {{ item('Tổng tiền linh kiện', money(chiPhi.tienLinhKien)) }}
         {{ item('Tổng chi phí (chưa VAT)', money(chiPhi.tongTien)) }}
     </section>
     {% if phieu.trangThaiPhieu == 'DA_HOAN_THANH' %}
-    <div class="u8-notice">Phiếu sửa chữa đã hoàn thành. {% if p.trangThaiPhieu == 'DA_THANH_TOAN' %}Phương tiện đã được thanh toán.{% else %}Có thể chuyển sang lập hóa đơn.{% endif %}</div>
+    <div class="u8-notice">Phiếu sửa chữa đã hoàn thành. {% if p.trangThaiPhieu == 'DA_THANH_TOAN' %}Phương tiện đã được
+        thanh toán.{% else %}Có thể chuyển sang lập hóa đơn.{% endif %}
+    </div>
     {% endif %}
     <div class="u8-actions">
         <a class="u8-button" href="{{ url_for('suachua.danhsachphieusuachua') }}">‹ Quay lại</a>
-        {% if phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' and p.trangThaiPhieu == 'DANG_SUA' and phieu.maNV == current_user.maNV %}
-        <form method="POST" action="{{ url_for('suachua.hoanthanh', id=phieu.maPhieuSC) }}" onsubmit="return confirm('Xác nhận phương tiện đã hoàn thành sửa chữa?');">
+        {% if phieu.trangThaiPhieu == 'CHUA_HOAN_THANH' and p.trangThaiPhieu == 'DANG_SUA' and phieu.maNV ==
+        current_user.maNV %}
+        <form method="POST" action="{{ url_for('suachua.hoanthanh', id=phieu.maPhieuSC) }}"
+              onsubmit="return confirm('Xác nhận phương tiện đã hoàn thành sửa chữa?');">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
             <button type="submit" class="u8-button primary">✓ Xác nhận hoàn thành sửa chữa</button>
         </form>
         {% endif %}

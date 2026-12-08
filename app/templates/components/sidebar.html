@@ -69,14 +69,24 @@
 
     <div class="sidebar-bottom">
 
-        <a href="{{ url_for('auth.logout') }}"
-           class="sidebar-link">
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}"
+              class="m-0">
 
-            <i class="bi bi-box-arrow-right"></i>
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
 
-            <span>Đăng xuất</span>
+            <button type="submit"
+                    class="sidebar-link border-0 bg-transparent w-100 text-start">
 
-        </a>
+                <i class="bi bi-box-arrow-right"></i>
+
+                <span>Đăng xuất</span>
+
+            </button>
+
+        </form>
 
     </div>
 
