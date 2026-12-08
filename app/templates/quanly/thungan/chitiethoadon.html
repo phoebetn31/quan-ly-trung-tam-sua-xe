@@ -1,0 +1,228 @@
+
+{% extends 'layouts/thungan_layout.html' %}
+
+{% block page_title %}Chi tiết hóa đơn{% endblock %}
+
+{% block cashier_content %}
+
+<section class="cashier-panel invoice-print">
+
+    <div class="invoice-heading">
+
+        <i class="bi bi-car-front-fill"></i>
+
+        <h2>TRUNG TÂM SỬA XE</h2>
+        <h3>HÓA ĐƠN DỊCH VỤ SỬA CHỮA</h3>
+
+        <p>HD{{ "%05d"|format(hoaDon.maHD) }}</p>
+
+    </div>
+
+    <div class="cashier-info-grid">
+
+        <div>
+            <label>Ngày lập</label>
+            <strong>
+                {{ hoaDon.ngayLap.strftime('%d/%m/%Y %H:%M') }}
+            </strong>
+        </div>
+
+        <div>
+            <label>Phiếu sửa chữa</label>
+            <strong>PSC{{ hoaDon.maPhieuSC }}</strong>
+        </div>
+
+        <div>
+            <label>Nhân viên lập</label>
+            <strong>{{ hoaDon.nhanVien.hoTen }}</strong>
+        </div>
+
+        <div>
+
+            <label>Trạng thái thanh toán</label>
+
+            {% if hoaDon.trangThaiThanhToan == 'DA_THANH_TOAN' %}
+
+            <span class="cashier-status paid">
+                Đã thanh toán
+            </span>
+
+            {% else %}
+
+            <span class="cashier-status unpaid">
+                Chưa thanh toán
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <table class="cashier-table">
+
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Nội dung</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>1</td>
+                <td>Tiền công sửa chữa</td>
+                <td>
+                    {{ "{:,.0f}".format(hoaDon.tienCong) }} đ
+                </td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Tiền linh kiện</td>
+                <td>
+                    {{ "{:,.0f}".format(hoaDon.tienLinhKien) }} đ
+                </td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>VAT ({{ hoaDon.thueVAT }}%)</td>
+                <td>
+                    {{ "{:,.0f}".format(hoaDon.tienVAT) }} đ
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="cashier-summary">
+
+        <div class="cashier-total">
+            <span>Tổng thanh toán</span>
+            <strong>
+                {{ "{:,.0f}".format(hoaDon.tongTien) }} đ
+            </strong>
+        </div>
+
+    </div>
+
+    {% if hoaDon.thanhToan %}
+
+    <div class="cashier-info-grid">
+
+        <div>
+            <label>Phương thức thanh toán</label>
+
+            <strong>
+                {{ 'Tiền mặt' if hoaDon.thanhToan.phuongThuc
+                == 'TIEN_MAT' else 'Chuyển khoản' }}
+            </strong>
+        </div>
+
+        <div>
+            <label>Ngày thanh toán</label>
+
+            <strong>
+                {{ hoaDon.thanhToan.ngayThanhToan.strftime(
+                    '%d/%m/%Y %H:%M'
+                ) }}
+            </strong>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% if hoaDon.trangThaiThanhToan == 'CHUA_THANH_TOAN' %}
+
+<section class="cashier-panel no-print">
+
+    <h3>Thực hiện thanh toán</h3>
+
+    <form method="POST"
+          action="{{ url_for('thungan.thanhtoan', maHD=hoaDon.maHD) }}"
+          data-confirm="Xác nhận đã nhận đủ tiền của khách hàng?">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ thungan_csrf }}">
+
+        <div class="cashier-payment">
+
+            <label>
+                <input type="radio"
+                       name="phuongThuc"
+                       value="TIEN_MAT"
+                       checked>
+
+                <i class="bi bi-cash-stack"></i>
+                Tiền mặt
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="phuongThuc"
+                       value="CHUYEN_KHOAN">
+
+                <i class="bi bi-bank"></i>
+                Chuyển khoản
+            </label>
+
+        </div>
+
+        <div id="cashPayment"
+             data-total="{{ hoaDon.tongTien }}">
+
+            <label for="tienKhachDua">
+                Tiền khách đưa
+            </label>
+
+            <input type="number"
+                   id="tienKhachDua"
+                   min="0"
+                   step="1"
+                   placeholder="Nhập số tiền khách đưa">
+
+            <p>
+                Tiền thừa:
+                <strong id="tienThua">0 đ</strong>
+            </p>
+
+        </div>
+
+        <button type="submit" class="cashier-btn success">
+            <i class="bi bi-check-circle"></i>
+            Xác nhận thanh toán
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+<div class="cashier-actions no-print">
+
+    <a class="cashier-btn secondary"
+       href="{{ url_for('thungan.danhsachhoadon') }}">
+        Quay lại
+    </a>
+
+    {% if hoaDon.trangThaiThanhToan == 'DA_THANH_TOAN' %}
+
+    <button class="cashier-btn" id="printInvoice">
+        <i class="bi bi-printer"></i>
+        In hóa đơn
+    </button>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

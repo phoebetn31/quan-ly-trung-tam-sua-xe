@@ -1,0 +1,760 @@
+
+/* ==========================================
+   CASHIER LAYOUT - FIX SCROLL
+========================================== */
+
+@media screen {
+
+    /* Không cho toàn bộ trang web cuộn */
+    html:has(.cashier-layout),
+    body:has(.cashier-layout) {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Layout tổng */
+    .manager-layout.cashier-layout {
+        display: grid;
+
+        grid-template-columns:
+            var(--manager-sidebar-width)
+            minmax(0, 1fr);
+
+        align-items: stretch;
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+
+    /* ================= SIDEBAR ================= */
+
+    .cashier-layout > .manager-sidebar {
+        position: relative;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        min-height: 0;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        flex-shrink: 0;
+
+        z-index: 100;
+    }
+
+
+    /* ================= MAIN ================= */
+
+    .cashier-layout > .manager-main {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        height: 100%;
+
+        min-width: 0;
+        min-height: 0;
+
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+
+    /* ================= DASHBOARD ================= */
+
+    .cashier-layout .manager-dashboard {
+        display: flex;
+        flex-direction: column;
+
+        flex: 1;
+
+        width: 100%;
+        height: 100%;
+
+        min-width: 0;
+        min-height: 0;
+
+        overflow: hidden;
+    }
+
+
+    /* ================= HEADER ================= */
+
+    .cashier-layout .manager-header {
+        position: relative;
+
+        flex-shrink: 0;
+
+        margin-bottom: 26px;
+
+        background: var(--manager-bg);
+
+        z-index: 50;
+    }
+
+
+    /* ================= SCROLL CONTENT ================= */
+
+    .cashier-layout .cashier-content {
+        flex: 1;
+
+        min-width: 0;
+        min-height: 0;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding-bottom: 24px;
+
+        scrollbar-width: thin;
+        scrollbar-color: #d8d2ed transparent;
+    }
+
+
+    /* ================= SCROLLBAR ================= */
+
+    .cashier-content::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cashier-content::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .cashier-content::-webkit-scrollbar-thumb {
+        background: #d8d2ed;
+        border-radius: 10px;
+    }
+
+    .cashier-content::-webkit-scrollbar-thumb:hover {
+        background: #b5a9d6;
+    }
+
+
+    /* ================= TABLE ================= */
+
+    .cashier-layout .cashier-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        overflow-x: auto;
+    }
+
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 750px) {
+
+        .cashier-layout .cashier-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .cashier-layout .manager-header {
+            margin-bottom: 18px;
+        }
+
+    }
+
+}
+
+
+/* ==========================================
+   NÂNG CẤP GIAO DIỆN THU NGÂN
+========================================== */
+
+.cashier-layout {
+    --cashier-primary: #7554d8;
+    --cashier-text: #292943;
+    --cashier-muted: #77788f;
+    --cashier-border: #ececf5;
+    --cashier-bg: #f7f7fc;
+    --cashier-shadow: 0 8px 24px rgba(80, 70, 150, .08);
+}
+
+/* WELCOME BANNER */
+
+.cashier-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 34px;
+    margin-bottom: 26px;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(
+        120deg,
+        #6366f1,
+        #8b5cf6,
+        #a855f7
+    );
+    box-shadow: 0 12px 30px rgba(99, 102, 241, .18);
+}
+
+.cashier-banner span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #eee5ff;
+}
+
+.cashier-banner h3 {
+    margin: 12px 0;
+    font-size: 25px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.cashier-banner p {
+    margin: 0;
+    color: #f4efff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.cashier-banner-icon {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .22);
+    font-size: 42px;
+}
+
+/* PANEL */
+
+.cashier-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 26px;
+    margin-bottom: 26px;
+    background: #fff;
+    border: 1px solid var(--cashier-border);
+    border-radius: 22px;
+    box-shadow: var(--cashier-shadow);
+}
+
+.cashier-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cashier-panel-heading h3 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    font-weight: 750;
+    color: var(--cashier-text);
+}
+
+.cashier-panel-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cashier-muted);
+}
+
+/* THỐNG KÊ */
+
+.cashier-layout .cashier-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.cashier-layout .cashier-revenue-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.cashier-layout .manager-stat-card {
+    min-width: 0;
+}
+
+.cashier-layout .manager-stat-card > div:last-child {
+    min-width: 0;
+}
+
+.cashier-layout .manager-stat-card h3 {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FILTER
+========================================== */
+
+.cashier-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 24px;
+
+    background: #faf9fe;
+    border: 1px solid #efedf6;
+    border-radius: 14px;
+}
+
+.cashier-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cashier-filter-field.grow {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.cashier-filter-field label {
+    color: #646078;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cashier-filter input,
+.cashier-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+
+    margin: 0;
+    padding: 10px 14px;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #39354d;
+
+    border: 1px solid #e4e0ee;
+    border-radius: 10px;
+    background: #fff;
+
+    outline: none;
+
+    transition: border-color .2s,
+                box-shadow .2s;
+}
+
+.cashier-filter input:focus,
+.cashier-filter select:focus {
+    border-color: #a78be9;
+    box-shadow: 0 0 0 3px #f0eaff;
+}
+
+
+/* ==========================================
+   BỘ LỌC RIÊNG - QUẢN LÝ HÓA ĐƠN
+========================================== */
+
+.cashier-filter.cashier-invoice-filter {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        185px
+        max-content
+        max-content;
+
+    align-items: end;
+    gap: 12px;
+}
+
+/* Ô tìm kiếm */
+.cashier-invoice-filter .cashier-filter-field.grow {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Trạng thái thanh toán */
+.cashier-invoice-filter
+.cashier-filter-field:not(.grow) {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Nút tìm kiếm và làm mới */
+.cashier-invoice-filter .cashier-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 0 16px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.cashier-btn {
+    min-height: 44px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.cashier-btn.primary {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+    color: #fff;
+}
+
+.cashier-btn.primary:hover {
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
+    box-shadow: 0 5px 14px rgba(99, 102, 241, .18);
+}
+
+.cashier-btn.small {
+    min-height: 34px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* TABLE */
+
+.cashier-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #eceaf4;
+    border-radius: 13px;
+}
+
+.cashier-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.cashier-table thead {
+    background: #f7f5fc;
+}
+
+.cashier-table th {
+    padding: 17px 18px;
+    color: #646078;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #eceaf4;
+}
+
+.cashier-table td {
+    padding: 18px;
+    color: #39354d;
+    border-bottom: 1px solid #efedf5;
+    vertical-align: middle;
+}
+
+.cashier-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cashier-table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.cashier-table .money-cell {
+    color: #7554d8;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.cashier-table .invoice-code {
+    color: #7554d8;
+    font-weight: 700;
+}
+
+/* EMPTY STATE */
+
+.cashier-table .cashier-empty {
+    padding: 45px 20px !important;
+    text-align: center;
+    background: #fff;
+}
+
+.cashier-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    color: #a58be3;
+    background: #f3efff;
+    font-size: 29px;
+}
+
+.cashier-empty h4 {
+    margin: 0 0 8px;
+    color: #646078;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.cashier-empty p {
+    margin: 0;
+    color: #9996aa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* COUNTER */
+
+.cashier-counter {
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: #7554d8;
+    background: #f3efff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1450px) {
+    .cashier-layout .cashier-revenue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .cashier-layout .cashier-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cashier-banner {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 750px) {
+    .cashier-layout .cashier-overview,
+    .cashier-layout .cashier-revenue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cashier-banner-icon {
+        display: none;
+    }
+
+    .cashier-panel {
+        padding: 16px;
+    }
+
+    .cashier-filter-field,
+    .cashier-filter-field.grow {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cashier-panel-heading {
+        flex-wrap: wrap;
+    }
+}
+/* ==========================================
+   RESPONSIVE - INVOICE FILTER
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns:
+            minmax(0, 1fr)
+            170px
+            max-content
+            max-content;
+
+        gap: 8px;
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cashier-invoice-filter .cashier-filter-field.grow {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .cashier-invoice-filter .cashier-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   BỘ LỌC QUẢN LÝ HÓA ĐƠN
+========================================== */
+
+.cashier-filter.cashier-invoice-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 185px auto auto;
+
+    align-items: end;
+    gap: 12px;
+
+    width: 100%;
+}
+
+/* Ô tìm kiếm bên trái */
+.cashier-invoice-filter .cashier-filter-field.grow {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Trạng thái bên phải */
+.cashier-invoice-filter .cashier-filter-field:not(.grow) {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Input và select */
+.cashier-invoice-filter input,
+.cashier-invoice-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    box-sizing: border-box;
+}
+
+/* Nút thao tác */
+.cashier-invoice-filter .cashier-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 16px;
+    margin: 0;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Nút làm mới */
+.cashier-btn.secondary {
+    color: #7554d8;
+    background: #f2effb;
+    border: 1px solid #e7e0fa;
+}
+
+.cashier-btn.secondary:hover {
+    background: #e7e0fa;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns: minmax(0, 1fr) 170px auto auto;
+        gap: 8px;
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cashier-invoice-filter .cashier-filter-field.grow {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cashier-filter.cashier-invoice-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .cashier-invoice-filter .cashier-btn {
+        width: 100%;
+    }
+
+}
+

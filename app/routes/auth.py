@@ -1,19 +1,8 @@
-
-from flask import (
-    Blueprint, render_template,
-    request, redirect, url_for, abort
-)
-
-from flask_login import (
-    login_user, login_required,
-    logout_user, current_user
-)
-
+from flask import (Blueprint, render_template,request, redirect, url_for, abort)
+from flask_login import (login_user, login_required,logout_user, current_user)
 from app.services import taikhoan_service as tk
 
-
 bp = Blueprint("auth", __name__)
-
 
 # dieu huong theo vai tro
 def dieuHuong():
@@ -34,9 +23,13 @@ def dieuHuong():
             url_for("quanly.index")
         )
 
+    elif vaiTro == "Nhân viên thu ngân":
+        return redirect(
+            url_for("thungan.index")
+        )
+
     elif vaiTro in (
         "Nhân viên kỹ thuật",
-        "Nhân viên thu ngân"
     ):
         return redirect(
             url_for("auth.chuaHoanThanh")

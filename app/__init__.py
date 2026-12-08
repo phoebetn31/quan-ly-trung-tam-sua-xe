@@ -47,11 +47,13 @@ def create_app():
     from app.routes.quanly import bp as quanly_bp
     from app.routes.tiepnhanxe import bp as tiepnhanxe_bp
     from app.routes.suachua import bp as suachua_bp
+    from app.routes.thungan import bp as thungan_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(quanly_bp, url_prefix="/quanly")
     app.register_blueprint(tiepnhanxe_bp, url_prefix="/tiepnhan")
     app.register_blueprint(suachua_bp, url_prefix="/suachua")
+    app.register_blueprint(thungan_bp, url_prefix="/thungan")
 
     return app
