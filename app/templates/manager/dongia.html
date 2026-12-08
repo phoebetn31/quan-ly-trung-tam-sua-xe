@@ -1,0 +1,178 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Đơn giá linh kiện{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/linhkien.css') }}">{% endblock %}
+{% block content %}
+<div class="lk-page">
+    <div class="lk-heading">
+        <div>
+            <div class="lk-muted">Trang chủ / Đơn giá linh kiện</div>
+            <h2>Đơn giá linh kiện</h2>
+            <p>Tra cứu và cập nhật đơn giá sử dụng trong sửa chữa.</p></div>
+    </div>
+    {% if err_msg %}
+    <div class="alert alert-danger" role="alert">{{ err_msg }}</div>
+    {% endif %}
+    <section class="lk-card">
+        <form class="lk-filter" method="get" action="{{ url_for('linhkien.dongia') }}">
+            <div><label for="tuKhoa">Tìm kiếm</label><input class="form-control" id="tuKhoa" name="tuKhoa"
+                                                            value="{{ tuKhoa }}"
+                                                            placeholder="Nhập mã hoặc tên linh kiện"></div>
+            <div><label for="trangThai">Trạng thái</label><select class="form-select" id="trangThai" name="trangThai">
+                <option value="">Tất cả</option>
+                <option value="DANG_SU_DUNG" {% if trangThai==
+                'DANG_SU_DUNG' %}selected{% endif %}>Đang sử dụng</option>
+                <option value="NGUNG_SU_DUNG" {% if trangThai==
+                'NGUNG_SU_DUNG' %}selected{% endif %}>Ngừng sử dụng</option></select></div>
+            <button class="lk-btn lk-primary" type="submit"><i class="bi bi-search"></i> Tìm kiếm</button>
+            <a class="lk-btn lk-secondary" href="{{ url_for('linhkien.dongia') }}">Đặt lại</a>
+        </form>
+        <div class="lk-table-heading">
+            <h3>Danh sách linh kiện</h3>
+            <span class="lk-muted">
+              {{ pagination.total if pagination else 0 }} linh kiện
+          </span>
+        </div>
+        <div class="lk-table-wrap">
+            <table class="lk-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên linh kiện</th>
+                    <th>Loại</th>
+                    <th>ĐVT</th>
+                    <th class="lk-money">Đơn giá (VNĐ)</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for lk in danhSach %}
+                <tr>
+                    <td>LK{{ lk.maLK }}</td>
+                    <td class="lk-name">{{ lk.tenLK }}</td>
+                    <td>{{ lk.loaiLK }}</td>
+                    <td>{{ lk.donViTinh }}</td>
+                    <td class="lk-money">{% if lk.donGia is none %}<span class="lk-muted">Chưa thiết lập</span>{% else
+                        %}{{ "{:,.0f}".format(lk.donGia).replace(",", ".") }} đ{% endif %}
+                    </td>
+                    <td><span class="lk-status {{ 'lk-active' if lk.trangThai == 'DANG_SU_DUNG' else 'lk-inactive' }}">{{ 'Đang sử dụng' if lk.trangThai == 'DANG_SU_DUNG' else 'Ngừng sử dụng' }}</span>
+                    </td>
+                    <td>
+                        <div class="lk-actions">
+                            <button type="button" class="lk-btn lk-primary lk-small" data-bs-toggle="modal"
+                                    data-bs-target="#lkPrice"
+                                    data-action="{{ url_for('linhkien.capnhatdongia', maLK=lk.maLK) }}"
+                                    data-ten="{{ lk.tenLK }}" data-ma="LK{{ lk.maLK }}"
+                                    data-gia="{{ lk.donGia if lk.donGia is not none else '' }}"><i
+                                    class="bi bi-pencil"></i> Cập nhật giá
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="lk-empty">{{ 'Không thể tải dữ liệu.' if err_msg else 'Không tìm thấy linh
+                        kiện phù hợp.' }}
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if pagination and pagination.total > 0 %}
+        <div class="lk-pagination">
+
+    <span class="lk-muted">
+        Hiển thị {{ pagination.first }}–{{ pagination.last }}
+        / {{ pagination.total }} linh kiện
+    </span>
+
+            {% if pagination.pages > 1 %}
+            <div class="lk-pagination-buttons">
+
+                {% if pagination.has_prev %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                            page=pagination.prev_num,
+                            tuKhoa=tuKhoa,
+                            trangThai=trangThai) }}">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+                {% else %}
+                <span class="lk-page-btn disabled">
+            <i class="bi bi-chevron-left"></i>
+        </span>
+                {% endif %}
+
+                {% for p in pagination.iter_pages(
+                left_edge=1, right_edge=1,
+                left_current=2, right_current=2
+                ) %}
+
+                {% if p is none %}
+                <span class="lk-page-dots">...</span>
+
+                {% elif p == pagination.page %}
+                <span class="lk-page-btn active">
+                    {{ p }}
+                </span>
+
+                {% else %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                                    page=p,
+                                    tuKhoa=tuKhoa,
+                                    trangThai=trangThai) }}">
+                    {{ p }}
+                </a>
+                {% endif %}
+
+                {% endfor %}
+
+                {% if pagination.has_next %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                            page=pagination.next_num,
+                            tuKhoa=tuKhoa,
+                            trangThai=trangThai) }}">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% else %}
+                <span class="lk-page-btn disabled">
+            <i class="bi bi-chevron-right"></i>
+        </span>
+                {% endif %}
+
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+    </section>
+</div>
+<div class="modal fade lk-modal" id="lkPrice" tabindex="-1" aria-labelledby="lkPriceTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="" class="modal-content" data-confirm="Xác nhận cập nhật đơn giá?">{% if csrf_token
+            is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <div class="modal-header"><h5 class="modal-title" id="lkPriceTitle">Cập nhật đơn giá</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body"><p id="lkPriceName" class="lk-name"></p>
+                <p class="lk-muted">Đơn giá hiện tại: <strong id="lkPriceCurrent"></strong></p><label
+                        for="lkPriceValue">Đơn giá mới (VNĐ) *</label><input id="lkPriceValue" class="form-control"
+                                                                             name="donGia" type="number" min="0"
+                                                                             max="999999999999999" step="1" required>
+                <p class="lk-note">Đơn giá mới áp dụng cho phiếu sửa chữa mới, không thay đổi đơn giá đã lưu trên phiếu
+                    cũ.</p></div>
+            <div class="modal-footer">
+                <button type="button" class="lk-btn lk-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="lk-btn lk-primary"><i class="bi bi-check2"></i> Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/linhkien.js') }}"></script>{% endblock %}

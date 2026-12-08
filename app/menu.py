@@ -89,7 +89,13 @@ MENU_CONFIG = {
             "label": "Danh mục linh kiện",
             "icon": "bi-box-seam",
             "permissions": ["CF03"],
-            "endpoint": None
+            "endpoint": "linhkien.danhmuc",
+            "related_endpoints": [
+                "linhkien.them",
+                "linhkien.capnhat",
+                "linhkien.trangthai",
+                "linhkien.xoa"
+            ]
         }
     ],
 
@@ -106,7 +112,10 @@ MENU_CONFIG = {
             "label": "Đơn giá linh kiện",
             "icon": "bi-cash-stack",
             "permissions": ["CF04"],
-            "endpoint": None
+            "endpoint": "linhkien.dongia",
+            "related_endpoints": [
+                "linhkien.capnhatdongia"
+            ]
         },
         {
             "ui": "UI17",

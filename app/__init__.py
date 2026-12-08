@@ -92,6 +92,7 @@ def create_app():
     from app.routes.baocao import bp as baocao_bp
     from app.routes.cauhinh import bp as cauhinh_bp
     from app.routes.thungan import bp as thungan_bp
+    from app.routes.linhkien import bp as linhkien_bp
 
     app.register_blueprint(auth_bp)
 
@@ -128,6 +129,11 @@ def create_app():
     app.register_blueprint(
         thungan_bp,
         url_prefix="/thungan"
+    )
+
+    app.register_blueprint(
+        linhkien_bp,
+        url_prefix="/linhkien"
     )
 
     # === Dang ky xu ly loi dung chung ===

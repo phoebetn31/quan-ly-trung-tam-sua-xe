@@ -1,0 +1,331 @@
+/* Giao dien UI14 va UI16 - dung chung layout */
+.lk-page {
+    color: var(--app-text, #1f2937);
+    display: grid;
+    gap: 14px;
+    min-width: 0
+}
+
+.lk-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.lk-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 5px 0
+}
+
+.lk-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px
+}
+
+.lk-muted {
+    color: #6b7280;
+    font-size: 12px
+}
+
+.lk-card {
+    background: #fff;
+    border: 1px solid #e0dce9;
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 0
+}
+
+.lk-filter {
+    display: grid;
+    grid-template-columns:minmax(180px, 1fr) minmax(150px, 220px) auto auto;
+    align-items: end;
+    gap: 10px;
+    margin-bottom: 18px
+}
+
+.lk-page label, .lk-modal label {
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px
+}
+
+.lk-page .form-control, .lk-page .form-select, .lk-modal .form-control {
+    font-size: 13px;
+    min-height: 37px;
+    border-color: #d1d5db
+}
+
+.lk-page .form-control:focus, .lk-page .form-select:focus, .lk-modal .form-control:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #ede9fe
+}
+
+.lk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-height: 37px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.lk-primary {
+    background: #6d28d9;
+    color: white;
+    border-color: #6d28d9
+}
+
+.lk-primary:hover {
+    background: #4c1d95;
+    color: white
+}
+
+.lk-secondary {
+    background: white;
+    color: #374151;
+    border-color: #d1d5db
+}
+
+.lk-secondary:hover {
+    background: #f3f4f6;
+    color: #374151
+}
+
+.lk-danger {
+    color: #b91c1c;
+    background: #fff;
+    border-color: #fecaca
+}
+
+.lk-danger:hover {
+    background: #fee2e2;
+    color: #991b1b
+}
+
+.lk-small {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 12px
+}
+
+.lk-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px
+}
+
+.lk-table-heading h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4c1d95;
+    margin: 0
+}
+
+.lk-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px
+}
+
+.lk-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px
+}
+
+.lk-table th, .lk-table td {
+    padding: 11px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left
+}
+
+.lk-table th {
+    background: #f3f0fa;
+    color: #4c1d95;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.lk-table tr:last-child td {
+    border-bottom: none
+}
+
+.lk-table tbody tr:hover {
+    background: #faf9fd
+}
+
+.lk-name {
+    font-weight: 600;
+    overflow-wrap: anywhere
+}
+
+.lk-desc {
+    min-width: 100px;
+    max-width: 220px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+.lk-table .lk-money {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums
+}
+
+.lk-status {
+    display: inline-block;
+    white-space: nowrap;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 11px;
+    font-weight: 500
+}
+
+.lk-active {
+    background: #dcfce7;
+    color: #166534
+}
+
+.lk-inactive {
+    background: #f3f4f6;
+    color: #4b5563
+}
+
+.lk-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap
+}
+
+.lk-actions form {
+    margin: 0
+}
+
+.lk-table .lk-empty {
+    text-align: center;
+    color: #6b7280;
+    padding: 28px 10px
+}
+
+.lk-modal .modal-title {
+    color: #4c1d95;
+    font-weight: 600;
+    font-size: 17px
+}
+
+.lk-fields {
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: 12px
+}
+
+.lk-fields > div:first-child, .lk-full {
+    grid-column: 1/-1
+}
+
+.lk-note {
+    background: #f5f3ff;
+    color: #4c1d95;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    margin: 12px 0 0
+}
+
+.lk-modal textarea {
+    resize: vertical
+}
+
+@media (max-width: 900px) {
+    .lk-filter {
+        grid-template-columns:1fr 1fr
+    }
+
+    .lk-card {
+        padding: 12px
+    }
+}
+
+@media (max-width: 550px) {
+    .lk-filter, .lk-fields {
+        grid-template-columns:1fr
+    }
+
+    .lk-heading h2 {
+        font-size: 21px
+    }
+
+    .lk-heading .lk-btn {
+        width: 100%
+    }
+}
+
+/* Phan trang danh sach linh kien */
+.lk-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+.lk-pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lk-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    color: #475569;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.lk-page-btn:not(.disabled):hover {
+    background: #ede9fe;
+    color: #6d28d9;
+    border-color: #c4b5fd;
+}
+
+.lk-page-btn.active {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    color: #fff;
+    font-weight: 600;
+}
+
+.lk-page-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.lk-page-dots {
+    padding: 0 4px;
+    color: #64748b;
+}
