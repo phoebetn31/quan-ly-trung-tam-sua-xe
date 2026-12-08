@@ -1,6 +1,5 @@
 
 from flask import Flask
-from pathlib import Path
 from flask_login import current_user
 from config import Config
 
@@ -16,12 +15,6 @@ def create_app():
 
     # === Nap cau hinh ung dung ===
     app.config.from_object(Config)
-
-    # === Duong dan JSON nhan vien cu ===
-    # Tam giu de tuong thich trong qua trinh tich hop
-    app.config["EMPLOYEE_DATA_PATH"] = str(
-        Path(app.instance_path) / "nhanvien.json"
-    )
 
     # === Khoi tao cac extensions ===
     db.init_app(app)
