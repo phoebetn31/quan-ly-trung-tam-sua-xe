@@ -48,3 +48,8 @@ reset_password.py
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Du lieu cuc bo cu, khong dua len Git
+instance/cauhinh.json
+instance/nhanvien.json
+instance/taikhoan.json

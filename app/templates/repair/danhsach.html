@@ -5,6 +5,7 @@
 {% block styles %}
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/suachua.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/danhsachsuachua.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -22,18 +23,10 @@
             <h2>{{ tieuDe }}</h2>
             <p>Theo dõi và quản lý tiến độ sửa chữa phương tiện</p>
         </div>
-
-        {% if choSua %}
-        <a href="{{ url_for('suachua.lapphieu') }}"
-           class="sc-button primary">
-            <i class="bi bi-plus-lg"></i>
-            Lập phiếu sửa chữa
-        </a>
-        {% endif %}
     </div>
 
-
     <!-- THỐNG KÊ -->
+    {% if not choSua %}
     <section class="sc-stats">
 
         <div class="sc-stat-card">
@@ -43,18 +36,7 @@
 
             <div>
                 <p>Tổng số phiếu</p>
-                <h3>{{ dashboard.tongPhieu }}</h3>
-            </div>
-        </div>
-
-        <div class="sc-stat-card">
-            <div class="sc-stat-icon orange">
-                <i class="bi bi-clock-history"></i>
-            </div>
-
-            <div>
-                <p>Chờ sửa chữa</p>
-                <h3>{{ dashboard.soXeChoSua }}</h3>
+                <h3>{{ dashboard.tongPhieu - dashboard.soXeChoSua }}</h3>
             </div>
         </div>
 
@@ -81,6 +63,7 @@
         </div>
 
     </section>
+    {% endif %}
 
     <!-- DANH SÁCH SỬA CHỮA -->
     <section class="sc-card">
@@ -151,12 +134,13 @@
 
                 <thead>
                 <tr>
+                    <th>STT</th>
                     <th>Mã tiếp nhận</th>
-                    <th>Mã sửa chữa</th>
+                    {% if not choSua %}<th>Mã sửa chữa</th>{% endif %}
                     <th>Khách hàng</th>
                     <th>Phương tiện</th>
-                    <th>Ngày tiếp nhận</th>
-                    <th>Kỹ thuật viên</th>
+                    <th>{{ "Ngày tiếp nhận" if choSua else "Ngày lập phiếu" }}</th>
+                    {% if not choSua %}<th>Kỹ thuật viên</th>{% endif %}
                     <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
@@ -168,6 +152,7 @@
 
                 <tr>
 
+                    <td>{{ loop.index }}</td>
                     <!-- MÃ TIẾP NHẬN -->
                     <td>
                             <span class="sc-code">
@@ -175,7 +160,8 @@
                             </span>
                     </td>
 
-                    <!-- MÃ SỬA CHỮA -->
+                    {% if not choSua %}
+<!-- MÃ SỬA CHỮA -->
                     <td>
                         {% if p.phieuSuaChua %}
                         <span class="sc-code">
@@ -186,6 +172,7 @@
                         {% endif %}
                     </td>
 
+                    {% endif %}
                     <!-- KHÁCH HÀNG -->
                     <td>
                         <div class="sc-customer">
@@ -233,14 +220,15 @@
                     <!-- NGÀY TIẾP NHẬN -->
                     <td>
                         <div class="sc-date">
-                            {% if p.ngayTiepNhan %}
+                            {% set ngay = p.ngayTiepNhan if choSua else p.phieuSuaChua.ngaySuaChua %}
+                            {% if ngay %}
 
                             <strong>
-                                {{ p.ngayTiepNhan.strftime('%d/%m/%Y') }}
+                                {{ ngay.strftime('%d/%m/%Y') }}
                             </strong>
 
                             <small>
-                                {{ p.ngayTiepNhan.strftime('%H:%M') }}
+                                {{ ngay.strftime('%H:%M') }}
                             </small>
 
                             {% else %}
@@ -249,7 +237,8 @@
                         </div>
                     </td>
 
-                    <!-- KỸ THUẬT VIÊN -->
+                    {% if not choSua %}
+<!-- KỸ THUẬT VIÊN -->
                     <td>
                         {% if p.phieuSuaChua and p.phieuSuaChua.nhanVien %}
 
@@ -268,41 +257,17 @@
                         {% endif %}
                     </td>
 
+                    {% endif %}
                     <!-- TRẠNG THÁI -->
                     <td>
 
-                        {% if p.trangThaiPhieu == 'CHO_SUA' %}
-
-                        <span class="sc-status waiting">
-                                    Chờ sửa chữa
-                                </span>
-
-                        {% elif p.trangThaiPhieu == 'DANG_SUA' %}
-
-                        <span class="sc-status repairing">
-                                    Đang sửa chữa
-                                </span>
-
-                        {% elif p.trangThaiPhieu == 'DA_SUA' %}
-
-                        <span class="sc-status completed">
-                                    Đã sửa chữa
-                                </span>
-
-                        {% elif p.trangThaiPhieu == 'DA_THANH_TOAN' %}
-
-                        <span class="sc-status paid">
-                                    Đã thanh toán
-                                </span>
-
+                        {% if choSua %}
+                        <span class="sc-status waiting">Chờ sửa chữa</span>
+                        {% elif p.phieuSuaChua.trangThaiPhieu == 'DA_HOAN_THANH' %}
+                        <span class="sc-status completed">Đã hoàn thành</span>
                         {% else %}
-
-                        <span class="sc-status neutral">
-                                    {{ p.trangThaiPhieu }}
-                                </span>
-
+                        <span class="sc-status repairing">Chưa hoàn thành</span>
                         {% endif %}
-
                     </td>
 
                     <!-- THAO TÁC -->
@@ -349,7 +314,7 @@
                 {% else %}
 
                 <tr>
-                    <td colspan="8">
+                    <td colspan="{{ 7 if choSua else 9 }}">
 
                         <div class="sc-empty">
 
@@ -385,7 +350,7 @@
 
         <!-- CHÂN BẢNG -->
         <div class="sc-table-footer">
-            Hiển thị {{ danhSach | length }} phương tiện
+            Hiển thị {{ danhSach | length }} {{ "phương tiện" if choSua else "phiếu sửa chữa" }}
         </div>
 
     </section>

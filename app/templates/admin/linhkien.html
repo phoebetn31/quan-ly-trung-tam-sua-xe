@@ -1,0 +1,235 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Danh mục linh kiện{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/linhkien.css') }}">{% endblock %}
+{% block content %}
+<div class="lk-page">
+    <div class="lk-heading">
+        <div>
+            <div class="lk-muted">Trang chủ / Danh mục linh kiện</div>
+            <h2>Danh mục linh kiện</h2>
+            <p>Quản lý thông tin và trạng thái linh kiện.</p></div>
+        <button class="lk-btn lk-primary" type="button" data-bs-toggle="modal" data-bs-target="#lkAdd"><i
+                class="bi bi-plus-lg"></i> Thêm linh kiện
+        </button>
+    </div>
+    {% if err_msg %}
+    <div class="alert alert-danger" role="alert">{{ err_msg }}</div>
+    {% endif %}
+    <section class="lk-card">
+        <form class="lk-filter" method="get" action="{{ url_for('linhkien.danhmuc') }}">
+            <div><label for="tuKhoa">Tìm kiếm</label><input class="form-control" id="tuKhoa" name="tuKhoa"
+                                                            value="{{ tuKhoa }}"
+                                                            placeholder="Nhập mã hoặc tên linh kiện"></div>
+            <div><label for="trangThai">Trạng thái</label><select class="form-select" id="trangThai" name="trangThai">
+                <option value="">Tất cả</option>
+                <option value="DANG_SU_DUNG" {% if trangThai==
+                'DANG_SU_DUNG' %}selected{% endif %}>Đang sử dụng</option>
+                <option value="NGUNG_SU_DUNG" {% if trangThai==
+                'NGUNG_SU_DUNG' %}selected{% endif %}>Ngừng sử dụng</option></select></div>
+            <button class="lk-btn lk-primary" type="submit"><i class="bi bi-search"></i> Tìm kiếm</button>
+            <a class="lk-btn lk-secondary" href="{{ url_for('linhkien.danhmuc') }}">Đặt lại</a>
+        </form>
+        <div class="lk-table-heading">
+            <h3>Danh sách linh kiện</h3>
+            <span class="lk-muted">
+              {{ pagination.total if pagination else 0 }} linh kiện
+          </span>
+        </div>
+        <div class="lk-table-wrap">
+            <table class="lk-table">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên linh kiện</th>
+                    <th>Loại</th>
+                    <th>ĐVT</th>
+                    <th>Mô tả</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for lk in danhSach %}
+                <tr>
+                    <td>LK{{ lk.maLK }}</td>
+                    <td class="lk-name">{{ lk.tenLK }}</td>
+                    <td>{{ lk.loaiLK }}</td>
+                    <td>{{ lk.donViTinh }}</td>
+                    <td class="lk-desc">{{ lk.moTa or "—" }}</td>
+                    <td><span class="lk-status {{ 'lk-active' if lk.trangThai == 'DANG_SU_DUNG' else 'lk-inactive' }}">{{ 'Đang sử dụng' if lk.trangThai == 'DANG_SU_DUNG' else 'Ngừng sử dụng' }}</span>
+                    </td>
+                    <td>
+                        <div class="lk-actions">
+                            <button type="button" class="lk-btn lk-secondary lk-small" data-bs-toggle="modal"
+                                    data-bs-target="#lkEdit"
+                                    data-action="{{ url_for('linhkien.capnhat', maLK=lk.maLK) }}"
+                                    data-ten="{{ lk.tenLK }}" data-loai="{{ lk.loaiLK }}" data-dvt="{{ lk.donViTinh }}"
+                                    data-mota="{{ lk.moTa or '' }}" aria-label="Sửa linh kiện"><i
+                                    class="bi bi-pencil"></i> Sửa
+                            </button>
+                            <form method="post" action="{{ url_for('linhkien.trangthai', maLK=lk.maLK) }}"
+                                  data-confirm="Xác nhận thay đổi trạng thái linh kiện?">{% if csrf_token is defined
+                                %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}<input
+                                        type="hidden" name="trangThai"
+                                        value="{{ 'NGUNG_SU_DUNG' if lk.trangThai == 'DANG_SU_DUNG' else 'DANG_SU_DUNG' }}">
+                                <button class="lk-btn lk-secondary lk-small" type="submit">{{ 'Ngừng' if lk.trangThai ==
+                                    'DANG_SU_DUNG' else 'Kích hoạt' }}
+                                </button>
+                            </form>
+                            <form method="post" action="{{ url_for('linhkien.xoa', maLK=lk.maLK) }}"
+                                  data-confirm="Chỉ xóa được linh kiện chưa phát sinh sửa chữa. Xác nhận xóa?">{% if
+                                csrf_token is defined %}<input type="hidden" name="csrf_token"
+                                                               value="{{ csrf_token() }}">{% endif %}
+                                <button type="submit" class="lk-btn lk-danger lk-small" aria-label="Xóa linh kiện"><i
+                                        class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="lk-empty">{{ 'Không thể tải dữ liệu.' if err_msg else 'Không tìm thấy linh
+                        kiện phù hợp.' }}
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if pagination and pagination.total > 0 %}
+        <div class="lk-pagination">
+
+    <span class="lk-muted">
+        Hiển thị {{ pagination.first }}–{{ pagination.last }}
+        / {{ pagination.total }} linh kiện
+    </span>
+
+            {% if pagination.pages > 1 %}
+            <div class="lk-pagination-buttons">
+
+                {% if pagination.has_prev %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                            page=pagination.prev_num,
+                            tuKhoa=tuKhoa,
+                            trangThai=trangThai) }}">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+                {% else %}
+                <span class="lk-page-btn disabled">
+            <i class="bi bi-chevron-left"></i>
+        </span>
+                {% endif %}
+
+                {% for p in pagination.iter_pages(
+                left_edge=1, right_edge=1,
+                left_current=2, right_current=2
+                ) %}
+
+                {% if p is none %}
+                <span class="lk-page-dots">...</span>
+
+                {% elif p == pagination.page %}
+                <span class="lk-page-btn active">
+                    {{ p }}
+                </span>
+
+                {% else %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                                    page=p,
+                                    tuKhoa=tuKhoa,
+                                    trangThai=trangThai) }}">
+                    {{ p }}
+                </a>
+                {% endif %}
+
+                {% endfor %}
+
+                {% if pagination.has_next %}
+                <a class="lk-page-btn"
+                   href="{{ url_for(request.endpoint,
+                            page=pagination.next_num,
+                            tuKhoa=tuKhoa,
+                            trangThai=trangThai) }}">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% else %}
+                <span class="lk-page-btn disabled">
+            <i class="bi bi-chevron-right"></i>
+        </span>
+                {% endif %}
+
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+    </section>
+</div>
+<div class="modal fade lk-modal" id="lkAdd" tabindex="-1" aria-labelledby="lkAddTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="{{ url_for('linhkien.them') }}" class="modal-content">{% if csrf_token is defined %}<input
+                type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <div class="modal-header"><h5 class="modal-title" id="lkAddTitle">Thêm linh kiện</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="lk-fields">
+                    <div><label for="lkAddTen">Tên linh kiện *</label><input class="form-control" id="lkAddTen"
+                                                                             name="tenLK" maxlength="150" required>
+                    </div>
+                    <div><label for="lkAddLoai">Loại linh kiện *</label><input class="form-control" id="lkAddLoai"
+                                                                               name="loaiLK" maxlength="100" required>
+                    </div>
+                    <div><label for="lkAddDvt">Đơn vị tính *</label><input class="form-control" id="lkAddDvt"
+                                                                           name="donViTinh" maxlength="30" required>
+                    </div>
+                    <div class="lk-full"><label for="lkAddMoTa">Mô tả</label><textarea class="form-control"
+                                                                                       id="lkAddMoTa" name="moTa"
+                                                                                       rows="3"></textarea></div>
+                </div>
+                <p class="lk-note">Linh kiện mới chưa có đơn giá. Quản lý sẽ cập nhật giá tại UI16.</p></div>
+            <div class="modal-footer">
+                <button type="button" class="lk-btn lk-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="lk-btn lk-primary"><i class="bi bi-check2"></i> Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal fade lk-modal" id="lkEdit" tabindex="-1" aria-labelledby="lkEditTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="" class="modal-content">{% if csrf_token is defined %}<input type="hidden"
+                                                                                                 name="csrf_token"
+                                                                                                 value="{{ csrf_token() }}">{%
+            endif %}
+            <div class="modal-header"><h5 class="modal-title" id="lkEditTitle">Cập nhật linh kiện</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="lk-fields">
+                    <div><label for="lkEditTen">Tên linh kiện *</label><input class="form-control" id="lkEditTen"
+                                                                              name="tenLK" maxlength="150" required>
+                    </div>
+                    <div><label for="lkEditLoai">Loại linh kiện *</label><input class="form-control" id="lkEditLoai"
+                                                                                name="loaiLK" maxlength="100" required>
+                    </div>
+                    <div><label for="lkEditDvt">Đơn vị tính *</label><input class="form-control" id="lkEditDvt"
+                                                                            name="donViTinh" maxlength="30" required>
+                    </div>
+                    <div class="lk-full"><label for="lkEditMoTa">Mô tả</label><textarea class="form-control"
+                                                                                        id="lkEditMoTa" name="moTa"
+                                                                                        rows="3"></textarea></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="lk-btn lk-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="lk-btn lk-primary"><i class="bi bi-check2"></i> Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/linhkien.js') }}"></script>{% endblock %}

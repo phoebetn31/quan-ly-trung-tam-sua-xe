@@ -1,387 +1,107 @@
 {% extends 'layouts/base.html' %}
-
-{% block title %}
-Danh sách phiếu tiếp nhận
-{% endblock %}
-
+{% block title %}Danh sách phiếu tiếp nhận{% endblock %}
 {% block styles %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/danhsachphieu.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/danhsachphieu.css') }}">
 {% endblock %}
-
 {% block content %}
-
 <div class="reception-list-page">
-
-    <!-- TIEU DE -->
-    <div class="reception-breadcrumb">
-        Trang chủ / Tiếp nhận xe / Danh sách phiếu
-    </div>
-
+    <div class="reception-breadcrumb">Trang chủ / Phiếu tiếp nhận</div>
     <div class="reception-header">
-
         <div>
             <h2>Danh sách phiếu tiếp nhận</h2>
-
-            <p>
-                Quản lý thông tin và theo dõi tình trạng
-                tiếp nhận phương tiện
-            </p>
+            <p>Theo dõi và tra cứu thông tin tiếp nhận phương tiện</p>
         </div>
-
-        {% if dashboard.soXeConLai > 0 %}
-
-            <a href="{{ url_for('tiepnhanxe.lapphieu') }}"
-               class="reception-button primary">
-
-                <i class="bi bi-plus-lg"></i>
-                Lập phiếu tiếp nhận
-
-            </a>
-
-        {% else %}
-
-            <button class="reception-button primary" disabled>
-                Đã đạt giới hạn
-            </button>
-
-        {% endif %}
-
     </div>
-
-
     <!-- THONG KE -->
     <section class="reception-stats">
-
-        <!-- XE HOM NAY -->
         <div class="reception-stat-card">
-
-            <div class="reception-stat-icon purple">
-                <i class="bi bi-car-front-fill"></i>
-            </div>
-
             <div class="reception-stat-info">
-
-                <p>Xe tiếp nhận hôm nay</p>
-
-                <h3>
-                    {{ dashboard.soXeHomNay }}/{{ dashboard.gioiHan }}
-                </h3>
-
-                <small>Giới hạn tiếp nhận trong ngày</small>
-
+                <p>Xe đã tiếp nhận hôm nay</p>
+                <h3 class="stat-purple">{{ dashboard.soXeHomNay }} / {{ dashboard.gioiHan }}</h3>
             </div>
-
         </div>
-
-
-        <!-- LUOT CON LAI -->
         <div class="reception-stat-card">
-
-            <div class="reception-stat-icon green">
-                <i class="bi bi-check-circle"></i>
-            </div>
-
             <div class="reception-stat-info">
-
-                <p>Lượt tiếp nhận còn lại</p>
-
-                <h3>{{ dashboard.soXeConLai }}</h3>
-
-                <small>Số xe có thể tiếp nhận</small>
-
+                <p>Giới hạn tiếp nhận</p>
+                <h3 class="stat-dark">{{ dashboard.gioiHan }} xe/ngày</h3>
             </div>
-
         </div>
-
-
-        <!-- TONG PHIEU -->
         <div class="reception-stat-card">
-
-            <div class="reception-stat-icon blue">
-                <i class="bi bi-file-earmark-text"></i>
-            </div>
-
             <div class="reception-stat-info">
-
-                <p>Tổng phiếu tiếp nhận</p>
-
-                <h3>{{ dashboard.tongPhieu }}</h3>
-
-                <small>Phiếu trong hệ thống</small>
-
+                <p>Số lượt tiếp nhận còn lại</p>
+                <h3 class="stat-green">{{ dashboard.soXeConLai }} xe</h3>
             </div>
-
         </div>
-
-
-        <!-- PHIEU CHO SUA -->
-        <div class="reception-stat-card">
-
-            <div class="reception-stat-icon orange">
-                <i class="bi bi-clock-history"></i>
-            </div>
-
-            <div class="reception-stat-info">
-
-                <p>Đang chờ sửa chữa</p>
-
-                <h3>{{ dashboard.soPhieuCho }}</h3>
-
-                <small>Xe chưa bắt đầu sửa chữa</small>
-
-            </div>
-
-        </div>
-
     </section>
-
-
     <!-- DANH SACH PHIEU -->
     <section class="reception-panel">
-
-        <div class="reception-panel-heading">
-
-            <div>
-                <h3>Danh sách phiếu</h3>
-
-                <p>
-                    Hiển thị {{ phieuList | length }} phiếu tiếp nhận
-                </p>
-            </div>
-
-        </div>
-
-
-        <!-- TIM KIEM -->
+        <div class="reception-panel-heading"><h3>Danh sách phiếu</h3></div>
         <div class="reception-toolbar">
-
-            <form method="GET"
-                  action="{{ url_for('tiepnhanxe.danhsachphieu') }}"
-                  class="reception-search">
-
+            <form method="GET" action="{{ url_for('tiepnhanxe.danhsachphieu') }}" class="reception-search">
                 <div class="reception-search-box">
-
                     <i class="bi bi-search"></i>
-
-                    <input type="text"
-                           name="keyword"
-                           value="{{ keyword }}"
-                           placeholder="Tìm mã phiếu, biển số, khách hàng...">
-
+                    <input type="text" name="keyword" value="{{ keyword }}" placeholder="Tìm mã phiếu, biển số, khách hàng..." aria-label="Tìm phiếu tiếp nhận">
                 </div>
-
-                <button type="submit"
-                        class="reception-button primary">
-                    Tìm kiếm
-                </button>
-
-                <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}"
-                   class="reception-button secondary">
-
-                    <i class="bi bi-arrow-clockwise"></i>
-                    Làm mới
-
-                </a>
-
+                <select name="loaiXe" class="reception-filter" aria-label="Loại xe">
+                    <option value="">Tất cả loại xe</option>
+                    <option value="O_TO" {% if loaiXe == 'O_TO' %}selected{% endif %}>Ô tô</option>
+                    <option value="XE_MAY" {% if loaiXe == 'XE_MAY' %}selected{% endif %}>Xe máy</option>
+                </select>
+                <input type="date" name="ngayTiepNhan" value="{{ ngayTiepNhan }}" class="reception-filter" aria-label="Ngày tiếp nhận" title="Ngày tiếp nhận">
+                <button type="submit" class="reception-button filter-button">Lọc</button>
+                {% if keyword or loaiXe or ngayTiepNhan %}
+                <a href="{{ url_for('tiepnhanxe.danhsachphieu') }}" class="reception-button secondary">Làm mới</a>
+                {% endif %}
             </form>
-
+            {% if dashboard.soXeConLai > 0 %}
+            <a href="{{ url_for('tiepnhanxe.lapphieu') }}" class="reception-button primary"><i class="bi bi-plus-lg"></i> Lập phiếu tiếp nhận</a>
+            {% else %}
+            <button type="button" class="reception-button primary" disabled>Đã đạt giới hạn</button>
+            {% endif %}
         </div>
-
-
-        <!-- BANG DU LIEU -->
         <div class="reception-table-wrapper">
-
             <table class="reception-table">
-
-                <thead>
-
-                    <tr>
-                        <th>Mã phiếu</th>
-                        <th>Khách hàng</th>
-                        <th>Số điện thoại</th>
-                        <th>Biển số xe</th>
-                        <th>Loại xe</th>
-                        <th>Ngày tiếp nhận</th>
-                        <th>Trạng thái</th>
-                        <th>Thao tác</th>
-                    </tr>
-
-                </thead>
-
+                <thead><tr>
+                    <th>STT</th><th>Mã phiếu</th><th>Khách hàng</th><th>Biển số</th><th>Loại xe</th><th>Ngày tiếp nhận</th><th>Trạng thái</th><th>Thao tác</th>
+                </tr></thead>
                 <tbody>
-
-                    {% for phieu in phieuList %}
-
-                    <tr>
-
-                        <!-- MA PHIEU -->
-                        <td>
-                            <span class="reception-code">
-                                #{{ phieu.maPhieuTN }}
-                            </span>
-                        </td>
-
-
-                        <!-- KHACH HANG -->
-                        <td class="reception-customer">
-                            {{ phieu.xe.khachHang.hoTen }}
-                        </td>
-
-
-                        <!-- SO DIEN THOAI -->
-                        <td>
-                            {{ phieu.xe.khachHang.soDienThoai }}
-                        </td>
-
-
-                        <!-- BIEN SO -->
-                        <td>
-                            <span class="reception-license">
-                                {{ phieu.xe.bienSoXe }}
-                            </span>
-                        </td>
-
-
-                        <!-- LOAI XE -->
-                        <td>
-
-                            {% if phieu.xe.loaiXe == 'O_TO' %}
-
-                                Ô tô
-
-                            {% elif phieu.xe.loaiXe == 'XE_MAY' %}
-
-                                Xe máy
-
-                            {% else %}
-
-                                {{ phieu.xe.loaiXe }}
-
-                            {% endif %}
-
-                        </td>
-
-
-                        <!-- NGAY TIEP NHAN -->
-                        <td>
-
-                            <div class="reception-date">
-
-                                <strong>
-                                    {{ phieu.ngayTiepNhan.strftime('%d/%m/%Y') }}
-                                </strong>
-
-                                <small>
-                                    {{ phieu.ngayTiepNhan.strftime('%H:%M') }}
-                                </small>
-
-                            </div>
-
-                        </td>
-
-
-                        <!-- TRANG THAI -->
-                        <td>
-
-                            {% if phieu.trangThaiPhieu == 'CHO_SUA' %}
-
-                                <span class="reception-status waiting">
-                                    Chờ sửa chữa
-                                </span>
-
-                            {% elif phieu.trangThaiPhieu == 'DANG_SUA' %}
-
-                                <span class="reception-status repairing">
-                                    Đang sửa chữa
-                                </span>
-
-                            {% elif phieu.trangThaiPhieu == 'DA_SUA' %}
-
-                                <span class="reception-status completed">
-                                    Đã sửa chữa
-                                </span>
-
-                            {% elif phieu.trangThaiPhieu == 'DA_THANH_TOAN' %}
-
-                                <span class="reception-status paid">
-                                    Đã thanh toán
-                                </span>
-
-                            {% else %}
-
-                                <span class="reception-status unknown">
-                                    {{ phieu.trangThaiPhieu }}
-                                </span>
-
-                            {% endif %}
-
-                        </td>
-
-
-                        <!-- THAO TAC -->
-                        <td>
-
-                            <a href="{{ url_for(
-                                'tiepnhanxe.chitietphieu',
-                                id=phieu.maPhieuTN
-                            ) }}"
-                               class="reception-detail-button">
-
-                                <i class="bi bi-eye"></i>
-                                Chi tiết
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                    {% else %}
-
-                    <tr>
-
-                        <td colspan="8">
-
-                            <div class="reception-empty">
-
-                                <i class="bi bi-inbox"></i>
-
-                                <h4>Không có phiếu tiếp nhận</h4>
-
-                                <p>
-                                    {% if keyword %}
-                                        Không tìm thấy phiếu phù hợp.
-                                    {% else %}
-                                        Chưa có phiếu tiếp nhận trong hệ thống.
-                                    {% endif %}
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
+                {% for phieu in phieuList %}
+                <tr>
+                    <td>{{ offset + loop.index }}</td>
+                    <td><span class="reception-code">#{{ phieu.maPhieuTN }}</span></td>
+                    <td class="reception-customer">{{ phieu.xe.khachHang.hoTen }}</td>
+                    <td><span class="reception-license">{{ phieu.xe.bienSoXe }}</span></td>
+                    <td>{% if phieu.xe.loaiXe == 'O_TO' %}Ô tô{% elif phieu.xe.loaiXe == 'XE_MAY' %}Xe máy{% else %}{{ phieu.xe.loaiXe }}{% endif %}</td>
+                    <td><div class="reception-date"><strong>{{ phieu.ngayTiepNhan.strftime('%d/%m/%Y') }}</strong><small>{{ phieu.ngayTiepNhan.strftime('%H:%M') }}</small></div></td>
+                    <td>
+                        {% if phieu.trangThaiPhieu == 'CHO_SUA' %}<span class="reception-status waiting">Chờ sửa chữa</span>
+                        {% elif phieu.trangThaiPhieu == 'DANG_SUA' %}<span class="reception-status repairing">Đang sửa chữa</span>
+                        {% elif phieu.trangThaiPhieu == 'DA_SUA' %}<span class="reception-status completed">Đã sửa chữa</span>
+                        {% elif phieu.trangThaiPhieu == 'DA_THANH_TOAN' %}<span class="reception-status paid">Đã thanh toán</span>
+                        {% else %}<span class="reception-status unknown">{{ phieu.trangThaiPhieu }}</span>{% endif %}
+                    </td>
+                    <td><a href="{{ url_for('tiepnhanxe.chitietphieu', id=phieu.maPhieuTN) }}" class="reception-detail-button">Xem chi tiết</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8"><div class="reception-empty">
+                    <i class="bi bi-inbox"></i><h4>Không có phiếu tiếp nhận</h4>
+                    <p>{% if keyword or loaiXe or ngayTiepNhan %}Không tìm thấy phiếu phù hợp.{% else %}Chưa có phiếu tiếp nhận trong hệ thống.{% endif %}</p>
+                </div></td></tr>
+                {% endfor %}
                 </tbody>
-
             </table>
-
         </div>
-
-
-        <!-- FOOTER BANG -->
         <div class="reception-table-footer">
-
-            Hiển thị {{ phieuList | length }}
-            / {{ dashboard.tongPhieu }} phiếu tiếp nhận
-
+            <span>Hiển thị {% if tongKetQua %}{{ offset + 1 }}–{{ offset + (phieuList | length) }}{% else %}0{% endif %} trong {{ tongKetQua }} phiếu</span>
+            {% macro page_url(n) %}{{ url_for('tiepnhanxe.danhsachphieu', page=n, keyword=keyword, loaiXe=loaiXe, ngayTiepNhan=ngayTiepNhan) }}{% endmacro %}
+            <nav class="reception-pagination" aria-label="Phân trang">
+                {% if page > 1 %}<a href="{{ page_url(page - 1) }}" aria-label="Trang trước">«</a>{% else %}<span class="disabled">«</span>{% endif %}
+                {% for n in range([1, page - 2] | max, [tongTrang, page + 2] | min + 1) %}
+                    {% if n == page %}<span class="active" aria-current="page">{{ n }}</span>{% else %}<a href="{{ page_url(n) }}">{{ n }}</a>{% endif %}
+                {% endfor %}
+                {% if page < tongTrang %}<a href="{{ page_url(page + 1) }}" aria-label="Trang sau">»</a>{% else %}<span class="disabled">»</span>{% endif %}
+            </nav>
         </div>
-
     </section>
-
 </div>
-
 {% endblock %}

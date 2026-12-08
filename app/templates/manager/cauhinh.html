@@ -1,0 +1,245 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}
+Cấu hình vận hành
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/cauhinh.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="config-page">
+
+    <!-- Tieu de trang -->
+    <div class="config-heading">
+        <div class="config-breadcrumb">
+            Trang chủ / Cấu hình vận hành
+        </div>
+
+        <h2>Cấu hình vận hành</h2>
+
+        <p>
+            Thiết lập các quy định hoạt động
+            của trung tâm sửa chữa.
+        </p>
+    </div>
+
+    {% if err_msg %}
+
+    <div class="alert alert-danger">
+        {{ err_msg }}
+    </div>
+
+    {% elif config is not none %}
+
+    <div class="config-grid">
+
+        <!-- CF05 - Cau hinh VAT -->
+        {% if coQuyenCF05 %}
+
+        <section class="config-card">
+
+            <h3 class="config-card-title">
+                <i class="bi bi-percent"></i>
+                Thuế suất VAT
+            </h3>
+
+            <div class="config-current">
+                <span>Thuế suất hiện tại</span>
+
+                <strong>
+                    {{ config.thueVAT }}%
+                </strong>
+            </div>
+
+            <form method="POST"
+                  class="config-form"
+                  action="{{ url_for('cauhinh.capNhatVAT') }}"
+                  data-confirm="Xác nhận thay đổi thuế suất VAT?">
+
+                {% if csrf_token is defined %}
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+                {% endif %}
+
+                <div class="config-field">
+
+                    <label for="thueVAT">
+                        Thuế suất mới (%)
+                    </label>
+
+                    <input type="number"
+                           id="thueVAT"
+                           name="thueVAT"
+                           value="{{ config.thueVAT }}"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="config-note">
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Thuế suất mới áp dụng cho
+                        các hóa đơn lập sau khi thay đổi.
+                    </span>
+                </div>
+
+                <div class="config-actions">
+
+                    <button type="reset"
+                            class="config-button-secondary">
+                        Hủy thay đổi
+                    </button>
+
+                    <button type="submit"
+                            class="config-button-primary">
+                        <i class="bi bi-check2"></i>
+                        Lưu VAT
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- CF06 - Cau hinh gioi han xe -->
+        {% if coQuyenCF06 %}
+
+        <section class="config-card">
+
+            <h3 class="config-card-title">
+                <i class="bi bi-car-front"></i>
+                Giới hạn tiếp nhận xe
+            </h3>
+
+            <!-- Thong tin tiep nhan hom nay -->
+            <div class="config-summary">
+
+                <div class="config-current">
+                    <span>Giới hạn hiện tại</span>
+
+                    <strong>
+                        {{ config.gioiHanXe }} xe
+                    </strong>
+                </div>
+
+                <div class="config-current">
+                    <span>Đã tiếp nhận hôm nay</span>
+
+                    <strong>
+                        {{ config.soXeDaNhan }} xe
+                    </strong>
+                </div>
+
+                <div class="config-current">
+                    <span>Còn lại</span>
+
+                    <strong class="config-remaining">
+                        {{ config.soXeConLai }} xe
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- Tien do tiep nhan -->
+            {% set tyLe = [
+            100,
+            config.soXeDaNhan * 100 / config.gioiHanXe
+            ] | min %}
+
+            <progress class="config-progress"
+                      value="{{ tyLe }}"
+                      max="100"
+                      aria-label="Tỷ lệ tiếp nhận xe hôm nay">
+            </progress>
+
+            {% if config.soXeConLai == 0 %}
+
+            <div class="alert alert-warning">
+                Đã đạt giới hạn tiếp nhận trong ngày.
+            </div>
+
+            {% endif %}
+
+            <form method="POST"
+                  class="config-form"
+                  action="{{ url_for('cauhinh.capNhatGioiHan') }}"
+                  data-confirm="Xác nhận thay đổi giới hạn tiếp nhận xe?">
+
+                {% if csrf_token is defined %}
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+                {% endif %}
+
+                <div class="config-field">
+
+                    <label for="gioiHanXe">
+                        Giới hạn mới (xe/ngày)
+                    </label>
+
+                    <input type="number"
+                           id="gioiHanXe"
+                           name="gioiHanXe"
+                           value="{{ config.gioiHanXe }}"
+                           min="{{ [1, config.soXeDaNhan] | max }}"
+                           max="2147483647"
+                           step="1"
+                           required>
+
+                </div>
+
+                <div class="config-note">
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Giới hạn mới không được nhỏ hơn
+                        số xe đã tiếp nhận trong ngày.
+                    </span>
+                </div>
+
+                <div class="config-actions">
+
+                    <button type="reset"
+                            class="config-button-secondary">
+                        Hủy thay đổi
+                    </button>
+
+                    <button type="submit"
+                            class="config-button-primary">
+                        <i class="bi bi-check2"></i>
+                        Lưu giới hạn
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cauhinh.js') }}">
+</script>
+{% endblock %}

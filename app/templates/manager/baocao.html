@@ -1,0 +1,334 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}
+Báo cáo và thống kê
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/baocao.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="report-page">
+
+    <!-- Tieu de trang -->
+    <div class="report-heading">
+        <div class="report-breadcrumb">
+            Trang chủ / Báo cáo và thống kê
+        </div>
+
+        <h2>Báo cáo và thống kê</h2>
+
+        <p>
+            Theo dõi doanh thu, cơ cấu phương tiện
+            và các lỗi thường gặp
+        </p>
+    </div>
+
+    <!-- Bo loc thong ke -->
+    <section class="report-card report-filter">
+
+        <form class="{{ '' if coQuyenBC01 else 'report-filter-no-revenue' }}" method="GET"
+              action="{{ url_for('baocao.index') }}">
+
+            <div class="report-filter-group">
+
+                <label for="tuNgay">Từ ngày</label>
+
+                <input type="date"
+                       id="tuNgay"
+                       name="tuNgay"
+                       value="{{ tuNgay }}"
+                       required>
+
+            </div>
+
+            <div class="report-filter-group">
+
+                <label for="denNgay">Đến ngày</label>
+
+                <input type="date"
+                       id="denNgay"
+                       name="denNgay"
+                       value="{{ denNgay }}"
+                       required>
+
+            </div>
+
+            {% if coQuyenBC01 %}
+            <div class="report-filter-group">
+                <label for="kieuThongKe">Thống kê doanh thu</label>
+                <select id="kieuThongKe" name="kieuThongKe">
+                    <option value="ngay" {% if kieuThongKe == 'ngay' %}selected{% endif %}>Theo ngày</option>
+                    <option value="thang" {% if kieuThongKe == 'thang' %}selected{% endif %}>Theo tháng</option>
+                </select>
+            </div>
+            {% endif %}
+
+            <button type="submit"
+                    class="report-button">
+
+                <i class="bi bi-check2"></i>
+                Thống kê
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Cac the thong ke tong quan -->
+    <section class="report-summary">
+
+        <!-- BC01 - Tong doanh thu -->
+        {% if coQuyenBC01 %}
+        <div class="report-card report-stat">
+            <span class="report-stat-label">Tổng doanh thu</span>
+            <strong class="report-stat-value">
+                {% if ketQuaDoanhThu is not none %}
+                {{ "{:,}".format(ketQuaDoanhThu.tongDoanhThu).replace(",", ".") }} đ
+                {% else %}—{% endif %}
+            </strong>
+        </div>
+        {% endif %}
+
+        <!-- Tong luot xe -->
+        {% if coQuyenBC02 %}
+        <div class="report-card report-stat">
+
+            <span class="report-stat-label">
+                Tổng lượt xe tiếp nhận
+            </span>
+
+            <strong class="report-stat-value">
+                {% if ketQuaLoaiXe is not none %}
+                {{ ketQuaLoaiXe.tongLuot }} lượt
+                {% else %}
+                —
+                {% endif %}
+            </strong>
+
+        </div>
+        {% endif %}
+
+        <!-- Tong luot loi -->
+        {% if coQuyenBC03 %}
+        <div class="report-card report-stat">
+
+            <span class="report-stat-label">
+                Tổng lượt ghi nhận lỗi
+            </span>
+
+            <strong class="report-stat-value">
+                {% if ketQuaNhomLoi is not none %}
+                {{ ketQuaNhomLoi.tongLuot }} lượt
+                {% else %}
+                —
+                {% endif %}
+            </strong>
+
+        </div>
+        {% endif %}
+
+    </section>
+
+    <!-- BC01 - Bieu do va bang doanh thu -->
+    {% if coQuyenBC01 %}
+    <section class="report-card">
+        <h5 class="report-card-title">Thống kê doanh thu {% if kieuThongKe == 'thang' %}theo tháng{% else %}theo ngày{% endif %}</h5>
+        {% if ketQuaDoanhThu and ketQuaDoanhThu.chiTiet %}
+        <div class="report-revenue-scroll" tabindex="0" aria-label="Biểu đồ doanh thu, có thể cuộn ngang">
+            <div class="report-chart report-revenue-chart">
+                <canvas id="doanhThuChart" role="img" aria-label="Biểu đồ doanh thu theo kỳ, chi tiết trong bảng bên dưới"></canvas>
+            </div>
+        </div>
+        <div class="report-revenue-table">
+            <table class="report-table">
+                <thead><tr><th>{{ 'Tháng' if kieuThongKe == 'thang' else 'Ngày' }}</th><th>Doanh thu (VNĐ)</th></tr></thead>
+                <tbody>
+                {% for item in ketQuaDoanhThu.chiTiet %}
+                    <tr><td>{{ item.nhan }}</td><td>{{ "{:,}".format(item.doanhThu).replace(",", ".") }}</td></tr>
+                {% endfor %}
+                </tbody>
+                <tfoot><tr><th>Tổng cộng</th><th>{{ "{:,}".format(ketQuaDoanhThu.tongDoanhThu).replace(",", ".") }}</th></tr></tfoot>
+            </table>
+        </div>
+        {% else %}
+        <div class="report-empty">
+            <i class="bi bi-bar-chart"></i>
+            <p>{{ 'Chưa có kết quả thống kê.' if err_msg else 'Không có giao dịch thanh toán trong khoảng thời gian này.' }}</p>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- Bieu do ty le xe va nhom loi -->
+    {% if coQuyenBC02 or coQuyenBC03 %}
+    <section class="report-chart-grid">
+
+        <!-- Thong ke ty le loai xe -->
+        {% if coQuyenBC02 %}
+
+        <section class="report-card">
+
+            <h5 class="report-card-title">
+                Tỷ lệ các loại xe
+            </h5>
+
+            {% if ketQuaLoaiXe and ketQuaLoaiXe.tongLuot > 0 %}
+
+            <!-- Khu vuc ve bieu do -->
+            <div class="report-chart">
+                <canvas id="loaiXeChart"></canvas>
+            </div>
+
+            <!-- Bang thong ke -->
+            <table class="report-table">
+
+                <thead>
+                <tr>
+                    <th>Loại xe</th>
+                    <th>Số lượt</th>
+                    <th>Tỷ lệ (%)</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {% for item in ketQuaLoaiXe.chiTiet %}
+
+                <tr>
+                    <td>
+                        <span class="report-legend
+                            {% if item.loaiXe == 'O_TO' %}
+                                report-legend-oto
+                            {% elif item.loaiXe == 'XE_MAY' %}
+                                report-legend-xemay
+                            {% endif %}">
+                        </span>
+                        {% if item.loaiXe == 'O_TO' %}
+                        Ô tô
+                        {% elif item.loaiXe == 'XE_MAY' %}
+                        Xe máy
+                        {% else %}
+                        {{ item.loaiXe }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ item.soLuot }}</td>
+
+                    <td>
+                        {{ "%.2f"|format(item.tyLe) }}%
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="report-empty">
+                <i class="bi bi-pie-chart"></i>
+
+                {% if err_msg %}
+                <p>Chưa có kết quả thống kê.</p>
+                {% else %}
+                <p>Không có dữ liệu trong khoảng thời gian này.</p>
+                {% endif %}
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+        <!-- Thong ke loi thuong gap -->
+        {% if coQuyenBC03 %}
+
+        <section class="report-card">
+
+            <h5 class="report-card-title">
+                Thống kê lỗi thường gặp
+            </h5>
+
+            {% if ketQuaNhomLoi and ketQuaNhomLoi.tongLuot > 0 %}
+
+            <!-- Khu vuc ve bieu do -->
+            <div class="report-chart">
+                <canvas id="nhomLoiChart"></canvas>
+            </div>
+
+            <!-- Bang xep hang nhom loi -->
+            <table class="report-table">
+
+                <thead>
+                <tr>
+                    <th>Hạng</th>
+                    <th>Nhóm lỗi</th>
+                    <th>Số lượt</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {% for item in ketQuaNhomLoi.chiTiet %}
+
+                <tr>
+                    <td>{{ item.hang }}</td>
+                    <td>{{ item.nhomLoi }}</td>
+                    <td>{{ item.soLuot }}</td>
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="report-empty">
+                <i class="bi bi-bar-chart"></i>
+
+                {% if err_msg %}
+                <p>Chưa có kết quả thống kê.</p>
+                {% else %}
+                <p>Không có dữ liệu trong khoảng thời gian này.</p>
+                {% endif %}
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+    <!-- Thong bao -->
+    {% if err_msg %}
+    <div class="report-alert" role="alert">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ err_msg }}
+    </div>
+    {% endif %}
+
+    <!-- Du lieu thong ke cho JavaScript -->
+    <script type="application/json" id="reportData">
+    {{ {"doanhThu": ketQuaDoanhThu if coQuyenBC01 else none, "loaiXe": ketQuaLoaiXe if coQuyenBC02 else none, "nhomLoi": ketQuaNhomLoi if coQuyenBC03 else none} | tojson }}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/baocao.js') }}"
+            defer></script>
+
+</div>
+
+{% endblock %}

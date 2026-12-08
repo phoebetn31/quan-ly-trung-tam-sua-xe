@@ -1,0 +1,203 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Lập hóa đơn{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/thungan.css') }}">
+{% endblock %}
+{% block content %}
+<div class="cashier-layout">
+    <div class="cashier-page-heading"><h2>{{ self.title() }}</h2></div>
+    <div class="cashier-content">
+<section class="cashier-panel">
+
+    <h3>Thông tin khách hàng và phiếu sửa chữa</h3>
+
+    <div class="cashier-info-grid">
+
+        {% set xe = phieu.phieuTiepNhan.xe %}
+        <div><label>Khách hàng</label><strong>{{ xe.khachHang.hoTen }}</strong></div>
+        <div><label>Số điện thoại</label><strong>{{ xe.khachHang.soDienThoai }}</strong></div>
+        <div><label>Biển số xe</label><strong>{{ xe.bienSoXe }}</strong></div>
+        <div><label>Loại xe</label><strong>{{ 'Ô tô' if xe.loaiXe == 'O_TO' else 'Xe máy' }}</strong></div>
+
+
+        <div>
+            <label>Mã phiếu sửa chữa</label>
+            <strong>PSC{{ phieu.maPhieuSC }}</strong>
+        </div>
+
+        <div>
+            <label>Mã phiếu tiếp nhận</label>
+            <strong>PTN{{ phieu.maPhieuTN }}</strong>
+        </div>
+
+        <div>
+            <label>Ngày sửa chữa</label>
+            <strong>
+                {{ phieu.ngaySuaChua.strftime('%d/%m/%Y') }}
+            </strong>
+        </div>
+
+        <div>
+            <label>Trạng thái</label>
+            <strong>Đã hoàn thành</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="cashier-billing-grid">
+<div class="cashier-billing-details">
+<section class="cashier-panel">
+
+    <h3>Chi tiết công việc sửa chữa</h3>
+
+    <div class="cashier-table-wrapper">
+    <table class="cashier-table">
+
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Hạng mục</th>
+                <th>Tiền công</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for ct in phieu.chiTietSuaChuaList %}
+
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ ct.tenHangMuc }}</td>
+
+                <td>
+                    {{ "{:,.0f}".format(ct.tienCong) }} đ
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    </div>
+
+</section>
+
+<section class="cashier-panel">
+
+    <h3>Danh sách linh kiện</h3>
+
+    <div class="cashier-table-wrapper">
+    <table class="cashier-table">
+
+        <thead>
+            <tr>
+                <th>Linh kiện</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for ct in phieu.chiTietLinhKienList %}
+
+            <tr>
+
+                <td><strong>{{ ct.linhKien.tenLK }}</strong><small>LK{{ ct.maLK }}</small></td>
+
+                <td>{{ ct.soLuongLinhKien }}</td>
+
+                <td>
+                    {{ "{:,.0f}".format(ct.donGiaLinhKien) }} đ
+                </td>
+
+                <td>
+                    {{ "{:,.0f}".format(
+                        ct.soLuongLinhKien * ct.donGiaLinhKien
+                    ) }} đ
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4" class="cashier-empty">
+                    Không sử dụng linh kiện
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    </div>
+
+</section>
+
+</div>
+<section class="cashier-panel cashier-cost-panel">
+
+    <h3>Tổng hợp chi phí</h3>
+
+    <div class="cashier-summary">
+
+        <div>
+            <span>Tiền công</span>
+            <strong>{{ "{:,.0f}".format(data.tienCong) }} đ</strong>
+        </div>
+
+        <div>
+            <span>Tiền linh kiện</span>
+            <strong>{{ "{:,.0f}".format(data.tienLinhKien) }} đ</strong>
+        </div>
+
+        <div>
+            <span>Tạm tính</span>
+            <strong>{{ "{:,.0f}".format(data.tamTinh) }} đ</strong>
+        </div>
+
+        <div>
+            <span>VAT ({{ data.thueVAT }}%)</span>
+            <strong>{{ "{:,.0f}".format(data.tienVAT) }} đ</strong>
+        </div>
+
+        <div class="cashier-total">
+            <span>Tổng thanh toán</span>
+            <strong>{{ "{:,.0f}".format(data.tongTien) }} đ</strong>
+        </div>
+
+    </div>
+
+    <form method="POST"
+          class="cashier-actions"
+          data-confirm="Xác nhận lập hóa đơn?">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <a class="cashier-btn secondary"
+           href="{{ url_for('thungan.chothanhtoan') }}">
+            Quay lại
+        </a>
+
+        <button class="cashier-btn" type="submit">
+            <i class="bi bi-receipt"></i>
+            Xác nhận lập hóa đơn
+        </button>
+
+    </form>
+
+</section></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/thungan.js') }}"></script>
+{% endblock %}

@@ -5,15 +5,16 @@
 {% block styles %}
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/suachua.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lapphieusuachua.css') }}">
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/suachua.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lapphieusuachua.js') }}"></script>
 {% endblock %}
 
 {% block content %}
 
-<div class="repair-management-page">
+<div class="repair-management-page ui06">
 
     <!-- ĐƯỜNG DẪN -->
     <div class="sc-breadcrumb">
@@ -37,12 +38,12 @@
             </div>
 
             <div>
-                <h3>Thông tin tiếp nhận</h3>
-                <p>Chọn phương tiện đang chờ sửa chữa</p>
+                <h3>Thông tin tiếp nhận phương tiện</h3>
             </div>
         </div>
 
         <!-- CHỌN PHIẾU TIẾP NHẬN -->
+        {% if not phieuTN %}
         <form method="GET"
               action="{{ url_for('suachua.lapphieu') }}">
 
@@ -89,123 +90,45 @@
             </div>
 
         </form>
+        {% endif %}
 
         {% if phieuTN %}
 
-        <div class="sc-form-grid reception-info">
-
-            <!-- KHÁCH HÀNG -->
-            <div class="sc-field">
-                <label>Họ tên khách hàng</label>
-
-                <input type="text"
-                       value="{{ phieuTN.xe.khachHang.hoTen }}"
-                       readonly>
+        <div class="sc-reception-summary">
+            <div>
+                <span>Mã phiếu tiếp nhận</span>
+                <p>TN-{{ phieuTN.maPhieuTN }}</p>
             </div>
-
-            <div class="sc-field">
-                <label>Số điện thoại</label>
-
-                <input type="text"
-                       value="{{ phieuTN.xe.khachHang.soDienThoai }}"
-                       readonly>
+            <div>
+                <span>Khách hàng</span>
+                <p>{{ phieuTN.xe.khachHang.hoTen }}</p></div>
+            <div>
+                <span>Biển số xe</span>
+                <p>{{ phieuTN.xe.bienSoXe }}</p>
             </div>
-
-            <!-- PHƯƠNG TIỆN -->
-            <div class="sc-field">
-                <label>Biển số xe</label>
-
-                <input type="text"
-                       value="{{ phieuTN.xe.bienSoXe }}"
-                       readonly>
+            <div>
+                <span>Loại xe / Hãng xe</span>
+                <p>{{ 'Xe máy' if phieuTN.xe.loaiXe == 'XE_MAY' else 'Ô tô' if phieuTN.xe.loaiXe == 'O_TO' else
+                    phieuTN.xe.loaiXe }} / {{ phieuTN.xe.hangXe or '—' }}</p>
             </div>
-
-            <div class="sc-field">
-                <label>Loại phương tiện</label>
-
-                <input type="text"
-                       value="{{ 'Xe máy' if phieuTN.xe.loaiXe == 'XE_MAY'
-                                else 'Ô tô' if phieuTN.xe.loaiXe == 'O_TO'
-                                else phieuTN.xe.loaiXe }}"
-                       readonly>
-            </div>
-
-            <div class="sc-field">
-                <label>Hãng xe</label>
-
-                <input type="text"
-                       value="{{ phieuTN.xe.hangXe or '' }}"
-                       readonly>
-            </div>
-
-            <div class="sc-field">
-                <label>Ngày tiếp nhận</label>
-
-                <input type="text"
-                       value="{{ phieuTN.ngayTiepNhan.strftime('%d/%m/%Y %H:%M')
-                                if phieuTN.ngayTiepNhan else '' }}"
-                       readonly>
-            </div>
-
-            <!-- TÌNH TRẠNG XE -->
-            <div class="sc-field full">
-                <label>Tình trạng ban đầu</label>
-
-                <textarea rows="3"
-                          readonly>{{ phieuTN.tinhTrangBanDau or '' }}</textarea>
-            </div>
-
-            <div class="sc-field full">
-                <label>Yêu cầu sửa chữa của khách hàng</label>
-
-                <textarea rows="3"
-                          readonly>{{ phieuTN.yeuCauSuaChua or 'Không có yêu cầu bổ sung.' }}</textarea>
+            <div>
+                <span>Ngày tiếp nhận</span>
+                <p>{{ phieuTN.ngayTiepNhan.strftime('%d/%m/%Y %H:%M') if phieuTN.ngayTiepNhan else '—' }}</p>
             </div>
         </div>
-
-
-        <div class="sc-section-label">
-            Danh sách lỗi tiếp nhận
+        <div class="sc-description-row"><span>Tình trạng ban đầu</span>
+            <div>{{ phieuTN.tinhTrangBanDau or '—' }}</div>
         </div>
-
-        <div class="sc-detail-table-wrapper">
-
-            <table class="sc-detail-table">
-
-                <thead>
-                <tr>
-                    <th>STT</th>
-                    <th>Nhóm lỗi</th>
-                    <th>Tên lỗi</th>
-                    <th>Mô tả cụ thể</th>
-                </tr>
-                </thead>
-
-                <tbody>
-
+        <div class="sc-description-row"><span>Yêu cầu sửa chữa</span>
+            <div>{{ phieuTN.yeuCauSuaChua or 'Không có yêu cầu bổ sung.' }}</div>
+        </div>
+        <div class="sc-description-row"><span>Lỗi tiếp nhận</span>
+            <div>
                 {% for ct in phieuTN.chiTietLoiList %}
-
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ ct.loiHong.nhomLoi }}</td>
-                    <td>{{ ct.loiHong.tenLoi }}</td>
-                    <td>{{ ct.moTaCuThe or '—' }}</td>
-                </tr>
-
-                {% else %}
-
-                <tr>
-                    <td colspan="4" class="sc-table-empty">
-                        Không có lỗi được ghi nhận.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-                </tbody>
-
-            </table>
-
+                {{ ct.loiHong.tenLoi }}{% if ct.moTaCuThe %} ({{ ct.moTaCuThe }}){% endif %}{% if not loop.last %}; {%
+                endif %}
+                {% else %}Không có lỗi được ghi nhận.{% endfor %}
+            </div>
         </div>
 
         {% else %}
@@ -230,6 +153,10 @@
           id="repairForm">
 
         <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden"
                name="maPhieuTN"
                value="{{ phieuTN.maPhieuTN }}">
 
@@ -244,34 +171,14 @@
                 </div>
 
                 <div>
-                    <h3>Thông tin sửa chữa</h3>
-                    <p>Ghi nhận kết quả kiểm tra và nội dung sửa chữa xe</p>
+                    <h3>Thông tin kiểm tra thực tế</h3>
                 </div>
 
             </div>
 
             <div class="sc-form-grid">
 
-                <!-- KỸ THUẬT VIÊN -->
-                <div class="sc-field">
-
-                    <label>Kỹ thuật viên phụ trách</label>
-
-                    <input type="text"
-                           value="{{ current_user.nhanVien.hoTen }}"
-                           readonly>
-
-                </div>
-
-                <!-- NGÀY SỬA CHỮA -->
-                <div class="sc-field">
-                    <label>Ngày lập phiếu sửa chữa</label>
-
-                    <input type="text"
-                           id="ngaySuaChua"
-                           placeholder="Ngày hiện tại"
-                           readonly>
-                </div>
+                <input type="hidden" id="ngaySuaChua">
 
                 <!-- KẾT QUẢ KIỂM TRA -->
                 <div class="sc-field full">
@@ -282,8 +189,8 @@
 
                     <textarea name="ketQuaKiemTra"
                               id="ketQuaKiemTra"
-                              rows="4"
-                              placeholder="Nhập kết quả kiểm tra, chẩn đoán tình trạng và nguyên nhân hư hỏng..."
+                              rows="2"
+                              placeholder="Nhập kết quả kiểm tra thực tế..."
                               required>{{ formData.get('ketQuaKiemTra', '') }}</textarea>
 
                 </div>
@@ -304,7 +211,6 @@
 
                 <div>
                     <h3>Hạng mục sửa chữa</h3>
-                    <p>Ghi nhận các công việc cần thực hiện</p>
                 </div>
 
                 <button type="button"
@@ -342,7 +248,7 @@
 
             </div>
 
-            <div class="sc-subtotal">
+            <div class="sc-subtotal ui06-hidden">
 
                 <span>Tổng tiền công</span>
 
@@ -371,7 +277,6 @@
 
                 <div>
                     <h3>Linh kiện sử dụng</h3>
-                    <p>Chọn linh kiện từ danh mục của trung tâm</p>
                 </div>
 
                 <button type="button"
@@ -393,6 +298,7 @@
                     <tr>
                         <th>STT</th>
                         <th>Tên linh kiện</th>
+                        <th>ĐVT</th>
                         <th>Số lượng</th>
                         <th>Đơn giá (VNĐ)</th>
                         <th>Thành tiền (VNĐ)</th>
@@ -419,7 +325,7 @@
 
             </div>
 
-            <div class="sc-subtotal">
+            <div class="sc-subtotal ui06-hidden">
 
                 <span>Tổng tiền linh kiện</span>
 
@@ -438,56 +344,11 @@
 
 
         <!-- TỔNG CHI PHÍ SỬA CHỮA -->
-        <section class="sc-form-card">
-
-            <div class="sc-form-heading">
-
-                <div class="sc-form-icon">
-                    <i class="bi bi-calculator"></i>
-                </div>
-
-                <div>
-                    <h3>Tổng chi phí sửa chữa</h3>
-                    <p>Chi phí dựa trên hạng mục và linh kiện sử dụng</p>
-                </div>
-
-            </div>
-
-            <div class="sc-cost-summary">
-
-                <div class="sc-cost-row">
-                    <span>Tiền công sửa chữa</span>
-
-                    <strong id="summaryTienCong">
-                        0 đ
-                    </strong>
-                </div>
-
-                <div class="sc-cost-row">
-                    <span>Tiền linh kiện</span>
-
-                    <strong id="summaryTienLinhKien">
-                        0 đ
-                    </strong>
-                </div>
-
-                <div class="sc-cost-total">
-
-                    <div>
-                        <strong>Tổng cộng</strong>
-                        <small>Chưa bao gồm VAT</small>
-                    </div>
-
-                    <strong id="tongChiPhi">
-                        0 đ
-                    </strong>
-
-                </div>
-
-            </div>
-
+        <section class="ui06-total" aria-label="Tổng chi phí sửa chữa">
+            <div><span>Tổng tiền công</span><strong id="summaryTienCong">0 đ</strong></div>
+            <div><span>Tổng tiền linh kiện</span><strong id="summaryTienLinhKien">0 đ</strong></div>
+            <div><span>Chi phí dự kiến (Chưa VAT)</span><strong id="tongChiPhi">0 đ</strong></div>
         </section>
-
 
         <!-- THÔNG BÁO KIỂM TRA FORM -->
         <div id="formNotice"
@@ -503,8 +364,8 @@
             <a href="{{ url_for('suachua.danhsach') }}"
                class="sc-button secondary">
 
-                <i class="bi bi-x-lg"></i>
-                Hủy
+                <i class="bi bi-chevron-left"></i>
+                Quay lại
 
             </a>
 
@@ -525,17 +386,18 @@
 
     <!-- DỮ LIỆU DANH MỤC LINH KIỆN CHO JAVASCRIPT -->
 
-<script type="application/json" id="danhSachLinhKienData">
-    [
-        {% for lk in danhSachLinhKien %}
-        {
-            "maLK": {{ lk.maLK | tojson }},
-            "tenLK": {{ lk.tenLK | tojson }},
-            "donGia": {{ lk.donGia | string | tojson }}
-        }{% if not loop.last %},{% endif %}
-        {% endfor %}
-    ]
-</script>
+    <script type="application/json" id="danhSachLinhKienData">
+        [
+            {% for lk in danhSachLinhKien %}
+            {
+                "maLK": {{ lk.maLK | tojson }},
+                "tenLK": {{ lk.tenLK | tojson }},
+                "donGia": {{ lk.donGia | string | tojson }},
+                "donViTinh": {{ lk.donViTinh | tojson }}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+    </script>
 
     {% elif phieuTN %}
 

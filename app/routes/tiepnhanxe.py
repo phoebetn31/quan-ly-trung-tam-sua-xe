@@ -19,23 +19,52 @@ def danhsachphieu():
     phieuList = tnx.getAll()
     dashboard = tnx.getDashBoard()
 
-    keyword = request.args.get(
-        "keyword", ""
-    ).strip().lower()
+    keyword = request.args.get("keyword", "").strip()
+    tuKhoa = keyword.lower()
+    loaiXe = request.args.get("loaiXe", "").strip()
+    ngayTiepNhan = request.args.get("ngayTiepNhan", "").strip()
 
-    if keyword:
+    if tuKhoa:
         phieuList = [
             p for p in phieuList
-            if keyword in str(p.maPhieuTN)
-            or keyword in p.xe.bienSoXe.lower()
-            or keyword in p.xe.khachHang.hoTen.lower()
+            if tuKhoa in f"#{p.maPhieuTN}"
+            or tuKhoa in p.xe.bienSoXe.lower()
+            or tuKhoa in p.xe.khachHang.hoTen.lower()
         ]
+
+    if loaiXe in ("O_TO", "XE_MAY"):
+        phieuList = [p for p in phieuList if p.xe.loaiXe == loaiXe]
+    else:
+        loaiXe = ""
+
+    if ngayTiepNhan:
+        phieuList = [
+            p for p in phieuList
+            if p.ngayTiepNhan
+            and p.ngayTiepNhan.strftime("%Y-%m-%d") == ngayTiepNhan
+        ]
+
+    # Moi trang hien thi 6 phieu theo wireframe UI02
+    pageSize = 6
+    tongKetQua = len(phieuList)
+    tongTrang = max(1, (tongKetQua + pageSize - 1) // pageSize)
+    page = request.args.get("page", 1, type=int)
+    page = max(1, min(page, tongTrang))
+    offset = (page - 1) * pageSize
+
+    phieuList = phieuList[offset:offset + pageSize]
 
     return render_template(
         "reception/danhsachphieu.html",
         phieuList=phieuList,
         dashboard=dashboard,
-        keyword=keyword
+        keyword=keyword,
+        loaiXe=loaiXe,
+        ngayTiepNhan=ngayTiepNhan,
+        page=page,
+        tongTrang=tongTrang,
+        tongKetQua=tongKetQua,
+        offset=offset
     )
 
 #lap phieu tiep nhan

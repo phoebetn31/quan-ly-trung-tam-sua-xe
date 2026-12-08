@@ -59,6 +59,10 @@
           data-customer-url="{{ url_for('tiepnhanxe.tra_cuu_khach_hang') }}"
           data-vehicle-url="{{ url_for('tiepnhanxe.tra_cuu_phuong_tien') }}">
 
+        <input type="hidden"
+       name="csrf_token"
+       value="{{ csrf_token() }}">
+
         <div class="information-grid">
 
             <!-- Thong tin khach hang -->
@@ -167,16 +171,14 @@
                             <option value="">Chọn loại xe</option>
 
                             <option value="XE_MAY"
-                                    {% if formData.get(
-                            'loaiXe') == 'XE_MAY' %}
+                                    {% if formData.get('loaiXe') == 'XE_MAY' %}
                             selected
                             {% endif %}>
                             Xe máy
                             </option>
 
                             <option value="O_TO"
-                                    {% if formData.get(
-                            'loaiXe') == 'O_TO' %}
+                                    {% if formData.get('loaiXe')=='O_TO' %}
                             selected
                             {% endif %}>
                             Ô tô
@@ -227,7 +229,7 @@
 
             <h3>
                 <i class="bi bi-tools"></i>
-                Tình trạng xe
+                Tình trạng xe và yêu cầu sửa chữa
             </h3>
 
             <div class="field">

@@ -1,6 +1,6 @@
 
-from flask import Flask
-from pathlib import Path
+from flask import Flask, request, session, abort
+from secrets import token_urlsafe, compare_digest
 from flask_login import current_user
 from config import Config
 
@@ -17,11 +17,29 @@ def create_app():
     # === Nap cau hinh ung dung ===
     app.config.from_object(Config)
 
-    # === Duong dan JSON nhan vien cu ===
-    # Tam giu de tuong thich trong qua trinh tich hop
-    app.config["EMPLOYEE_DATA_PATH"] = str(
-        Path(app.instance_path) / "nhanvien.json"
-    )
+    # == Bao ve CSRF toan he thong ==
+    def csrf_token():
+        if "_csrf_token" not in session:
+            session["_csrf_token"] = token_urlsafe(32)
+
+        return session["_csrf_token"]
+    app.jinja_env.globals["csrf_token"] = csrf_token
+
+    @app.before_request
+    def validate_csrf():
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+
+            expected = session.get("_csrf_token", "")
+            submitted = request.form.get("csrf_token", "")
+
+            if not expected or not submitted:
+                abort(400)
+
+            if not compare_digest(
+                    expected.encode("utf-8"),
+                    submitted.encode("utf-8")
+            ):
+                abort(400)
 
     # === Khoi tao cac extensions ===
     db.init_app(app)
@@ -89,6 +107,10 @@ def create_app():
     from app.routes.quanly import bp as quanly_bp
     from app.routes.tiepnhanxe import bp as tiepnhanxe_bp
     from app.routes.suachua import bp as suachua_bp
+    from app.routes.baocao import bp as baocao_bp
+    from app.routes.cauhinh import bp as cauhinh_bp
+    from app.routes.thungan import bp as thungan_bp
+    from app.routes.linhkien import bp as linhkien_bp
 
     app.register_blueprint(auth_bp)
 
@@ -110,6 +132,26 @@ def create_app():
     app.register_blueprint(
         suachua_bp,
         url_prefix="/suachua"
+    )
+
+    app.register_blueprint(
+        baocao_bp,
+        url_prefix="/baocao"
+    )
+
+    app.register_blueprint(
+        cauhinh_bp,
+        url_prefix="/cauhinh"
+    )
+
+    app.register_blueprint(
+        thungan_bp,
+        url_prefix="/thungan"
+    )
+
+    app.register_blueprint(
+        linhkien_bp,
+        url_prefix="/linhkien"
     )
 
     # === Dang ky xu ly loi dung chung ===

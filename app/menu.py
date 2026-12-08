@@ -2,7 +2,6 @@ from flask import current_app, request, url_for
 from flask_login import current_user
 from app.permissions import get_user_permissions
 
-
 # Cau hinh menu theo vai tro va quyen
 MENU_CONFIG = {
     "Nhân viên tiếp nhận": [
@@ -27,28 +26,28 @@ MENU_CONFIG = {
     ],
 
     "Nhân viên kỹ thuật": [
-    {
-        "ui": "UI05",
-        "label": "Xe chờ sửa chữa",
-        "icon": "bi-tools",
-        "permissions": ["SC01"],
-        "endpoint": "suachua.danhsach",
-        "related_endpoints": [
-            "suachua.lapphieu"
-        ]
-    },
-    {
-        "ui": "UI07",
-        "label": "Phiếu sửa chữa",
-        "icon": "bi-clipboard-check",
-        "permissions": ["SC01"],
-        "endpoint": "suachua.danhsachphieusuachua",
-        "related_endpoints": [
-            "suachua.chitietphieu",
-            "suachua.hoanthanh"
-        ]
-    }
-],
+        {
+            "ui": "UI05",
+            "label": "Xe chờ sửa chữa",
+            "icon": "bi-tools",
+            "permissions": ["SC01"],
+            "endpoint": "suachua.danhsach",
+            "related_endpoints": [
+                "suachua.lapphieu"
+            ]
+        },
+        {
+            "ui": "UI07",
+            "label": "Phiếu sửa chữa",
+            "icon": "bi-clipboard-check",
+            "permissions": ["SC01"],
+            "endpoint": "suachua.danhsachphieusuachua",
+            "related_endpoints": [
+                "suachua.chitietphieu",
+                "suachua.hoanthanh"
+            ]
+        }
+    ],
 
     "Nhân viên thu ngân": [
         {
@@ -56,14 +55,21 @@ MENU_CONFIG = {
             "label": "Xe chờ lập hóa đơn",
             "icon": "bi-receipt",
             "permissions": ["TT01"],
-            "endpoint": None
+            "endpoint": "thungan.chothanhtoan",
+            "related_endpoints": [
+                "thungan.laphoadon"
+            ]
         },
         {
             "ui": "UI11",
             "label": "Danh sách hóa đơn",
             "icon": "bi-file-earmark-text",
             "permissions": ["TT01"],
-            "endpoint": None
+            "endpoint": "thungan.danhsachhoadon",
+            "related_endpoints": [
+                "thungan.chitiethoadon",
+                "thungan.thanhToan"
+            ]
         }
     ],
 
@@ -73,9 +79,11 @@ MENU_CONFIG = {
             "label": "Tài khoản và phân quyền",
             "icon": "bi-people",
             "permissions": ["CF02"],
-            "endpoint": None,
+            "endpoint": "admin.danhsach_taikhoan",
             "related_endpoints": [
-                "admin.themTaiKhoan"
+                "admin.themTaiKhoan",
+                "admin.capNhatTaiKhoan",
+                "admin.doiTrangThai"
             ]
         },
         {
@@ -83,7 +91,13 @@ MENU_CONFIG = {
             "label": "Danh mục linh kiện",
             "icon": "bi-box-seam",
             "permissions": ["CF03"],
-            "endpoint": None
+            "endpoint": "linhkien.danhmuc",
+            "related_endpoints": [
+                "linhkien.them",
+                "linhkien.capnhat",
+                "linhkien.trangthai",
+                "linhkien.xoa"
+            ]
         }
     ],
 
@@ -92,24 +106,29 @@ MENU_CONFIG = {
             "ui": "UI15",
             "label": "Báo cáo và thống kê",
             "icon": "bi-bar-chart",
-            "permissions": [
-                "BC01", "BC02", "BC03"
-            ],
-            "endpoint": None
+            "permissions":["BC01", "BC02", "BC03"],
+            "endpoint": "baocao.index"
         },
         {
             "ui": "UI16",
             "label": "Đơn giá linh kiện",
             "icon": "bi-cash-stack",
             "permissions": ["CF04"],
-            "endpoint": None
+            "endpoint": "linhkien.dongia",
+            "related_endpoints": [
+                "linhkien.capnhatdongia"
+            ]
         },
         {
             "ui": "UI17",
             "label": "Cấu hình vận hành",
             "icon": "bi-gear",
             "permissions": ["CF05", "CF06"],
-            "endpoint": None
+            "endpoint": "cauhinh.index",
+            "related_endpoints": [
+                "cauhinh.capNhatVAT",
+                "cauhinh.capNhatGioiHan"
+            ]
         }
     ]
 }
@@ -157,15 +176,15 @@ def get_menu_items():
         endpoint = item.get("endpoint")
 
         available = (
-            endpoint is not None
-            and endpoint in current_app.view_functions
+                endpoint is not None
+                and endpoint in current_app.view_functions
         )
 
         related = item.get("related_endpoints", [])
 
         active = available and (
-            request.endpoint == endpoint
-            or request.endpoint in related
+                request.endpoint == endpoint
+                or request.endpoint in related
         )
 
         result.append({

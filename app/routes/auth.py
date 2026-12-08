@@ -1,13 +1,7 @@
 
-from flask import (
-    Blueprint, render_template,
-    request, redirect, url_for, abort, flash
-)
+from flask import Blueprint, render_template,request, redirect, url_for, abort, flash, session
 
-from flask_login import (
-    login_user, login_required,
-    logout_user, current_user
-)
+from flask_login import login_user, login_required, logout_user, current_user
 
 from app.services import taikhoan_service as tk
 
@@ -34,23 +28,17 @@ def dieuHuong():
             url_for("quanly.index")
         )
 
-
     elif vaiTro == "Nhân viên kỹ thuật":
-
         return redirect(
-
             url_for("suachua.danhsach")
-
         )
 
 
     elif vaiTro == "Nhân viên thu ngân":
-
         return redirect(
-
-            url_for("auth.chuaHoanThanh")
-
+            url_for("thungan.chothanhtoan")
         )
+
     abort(403)
 
 
@@ -86,6 +74,7 @@ def login():
         )
 
         if taiKhoan is not None:
+            session.pop("_csrf_token", None)
             if login_user(taiKhoan):
                 flash("Đăng nhập thành công!", "success")
                 return dieuHuong()
@@ -106,10 +95,11 @@ def chuaHoanThanh():
     )
 
 
-# dang xuat
-@bp.route("/logout")
+@bp.route("/logout", methods=["POST"])
 @login_required
 def logout():
     logout_user()
+
+    session.pop("_csrf_token", None)
 
     return redirect(url_for("auth.login"))

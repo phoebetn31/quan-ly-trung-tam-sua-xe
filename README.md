@@ -1,40 +1,89 @@
-# Hệ thống quản lý trung tâm sửa xe
+# HỆ THỐNG QUẢN LÝ TRUNG TÂM SỬA XE
 
 ## 1. Giới thiệu đề tài
 
-Đây là đồ án nhóm thuộc học phần **Công Nghệ Phần Mềm**, với đề tài **Quản lý trung tâm sửa xe**.
+Đây là bài tập lớn thuộc học phần Công nghệ phần mềm, với đề tài **Quản lý trung tâm sửa xe**.
 
-Đề tài hướng đến xây dựng một hệ thống hỗ trợ quản lý quá trình tiếp nhận xe, lập phiếu sửa chữa, quản lý phụ tùng, thanh toán và lập hóa đơn. Hệ thống cũng hướng đến hỗ trợ thống kê doanh thu, các loại xe và những lỗi thường gặp.
+Hệ thống hỗ trợ quản lý toàn bộ quá trình tiếp nhận phương tiện, sửa chữa, lập hóa đơn, thanh toán và thống kê hoạt động của trung tâm.
 
-## 2. Công nghệ dự kiến
+## 2. Thành viên nhóm
 
-- **Ngôn ngữ:** Python
-- **Framework:** Flask
-- **Cơ sở dữ liệu:** MySQL
-- **Giao diện:** HTML, CSS, Bootstrap
+- Đặng Thị Tâm Nhân
+- Nguyễn Thị Trúc Mai
 
-## 3. Thành viên nhóm
+## 3. Công nghệ sử dụng
 
-- Thành viên 1: [Đặng Thị Tâm Nhân](...)
-- Thành viên 2: [Nguyễn Thị Trúc Mai](...)
+| Thành phần | Công nghệ |
+|---|---|
+| Ngôn ngữ lập trình | Python |
+| Backend | Flask |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Template Engine | Jinja2 |
+| Cơ sở dữ liệu | MySQL |
+| ORM | SQLAlchemy |
+| Xác thực | Flask-Login |
+| Quản lý mã nguồn | Git, GitHub |
 
-## 4. Tiến độ thực hiện
+## 4. Các chức năng chính
 
-Nhóm theo dõi kế hoạch, các công việc cũng như tài nguyên và trạng thái thực hiện tại đường dẫn:
+| Mã | Chức năng |
+|---|---|
+| C01 | Đăng nhập và phân quyền |
+| C02 | Quản lý tài khoản |
+| C03 | Tiếp nhận xe |
+| C04 | Kiểm tra giới hạn tiếp nhận |
+| C05 | Lập phiếu sửa chữa |
+| C06 | Hoàn thành sửa chữa |
+| C07 | Lập hóa đơn |
+| C08 | Thanh toán và tra cứu hóa đơn |
+| C09 | Xem và in hóa đơn |
+| C10 | Quản lý danh mục linh kiện |
+| C11 | Cập nhật đơn giá linh kiện |
+| C12 | Thay đổi quy định |
+| C13 | Thống kê doanh thu |
+| C14 | Thống kê tỷ lệ loại xe |
+| C15 | Thống kê nhóm lỗi thường gặp |
 
-- **Link Drive:**[Liên kết](https://drive.google.com/drive/folders/1gtaVLFuKvp0oisCUHWErpnZHJ20ax-pI?usp=sharing)
+## 5. Đối tượng sử dụng
 
-## 5. Trạng thái hiện tại
+- Quản trị viên.
+- Quản lý.
+- Nhân viên tiếp nhận.
+- Nhân viên kỹ thuật.
+- Nhân viên thu ngân.
 
-Nhóm đang trong giai đoạn phân tích yêu cầu và lên kế hoạch thực hiện. Các sơ đồ thiết kế, cơ sở dữ liệu và chức năng sẽ được cập nhật trong quá trình phát triển.
+Hệ thống sử dụng cơ chế phân quyền dựa trên vai trò (RBAC) để kiểm soát quyền truy cập và thực hiện nghiệp vụ.
 
-## 6. Mục đích repository
+## 6. Kiến trúc hệ thống
 
-Repository được sử dụng để giới thiệu đề tài, lưu trữ tài liệu và theo dõi quá trình phát triển hệ thống. Source code sẽ được cập nhật sau khi nhóm hoàn thành giai đoạn phân tích và thiết kế.
+Hệ thống được tổ chức theo kiến trúc phân tầng:
 
-## 7. Hướng dẫn cài đặt và chạy project
+**View → Route → Service → DAO → Model → MySQL**
 
-Thành viên nhóm sau khi clone hoặc pull source code
-vui lòng thực hiện theo hướng dẫn tại:
+- View: Hiển thị giao diện và tiếp nhận tương tác.
+- Route: Tiếp nhận yêu cầu HTTP, kiểm tra quyền và điều hướng.
+- Service: Xử lý các quy tắc nghiệp vụ.
+- DAO: Truy xuất và thao tác dữ liệu.
+- Model: Ánh xạ các đối tượng với cơ sở dữ liệu thông qua ORM.
 
-[Hướng dẫn chạy project](HUONG_DAN_CHAY.md)
+## 7. Bảo mật và tính toàn vẹn dữ liệu
+
+- Băm mật khẩu trước khi lưu trữ.
+- Kiểm soát truy cập theo vai trò và quyền.
+- Bảo vệ các yêu cầu thay đổi dữ liệu bằng CSRF Token.
+- Kiểm tra dữ liệu đầu vào phía máy chủ.
+- Sử dụng transaction, commit và rollback.
+- Kiểm soát lập hóa đơn và thanh toán trùng.
+- Bảo toàn đơn giá tại thời điểm lập phiếu sửa chữa.
+
+## 8. Hướng dẫn cài đặt
+
+Xem tài liệu [Hướng dẫn chạy project](HUONG_DAN_CHAY.md).
+
+## 9. Tài liệu và kế hoạch thực hiện
+
+[Google Drive của nhóm](https://drive.google.com/drive/folders/1gtaVLFuKvp0oisCUHWErpnZHJ20ax-pI?usp=sharing)
+
+## 10. Trạng thái dự án
+
+Đã triển khai 15 nghiệp vụ chính theo phạm vi bài tập lớn. Hệ thống đang trong giai đoạn kiểm thử tổng thể và hoàn thiện tài liệu bàn giao.

@@ -1,25 +1,19 @@
-
 import json
 from datetime import datetime, timedelta, timezone
-
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.extensions import db
 from app.dao import tiepnhanxe_dao as dao
-
 from app.models.auth import NhanVien
-from app.models.reception import (
-    KhachHang,
-    Xe,
-    PhieuTiepNhan,
-    ChiTietLoiTiepNhan
-)
+from app.models.reception import KhachHang,Xe,PhieuTiepNhan,ChiTietLoiTiepNhan
+from app.dao import cauhinh_dao
+from app.services import cauhinh_service
 
 #truy van du lieu
 
 def getDashBoard():
     listPhieu = dao.getAll()
-    config = dao.getConfig()
+    config = cauhinh_dao.getConfig()
 
     now = datetime.now(
         timezone(timedelta(hours=7))
@@ -51,7 +45,7 @@ def getAll():
 
 
 def getConfig():
-    return dao.getConfig()
+    return cauhinh_dao.getConfig()
 
 
 def getDanhSachLoi():
@@ -213,7 +207,7 @@ def lapPhieu(data, maNV=None):
     try:
         db.session.rollback()
 
-        config = dao.getConfig(forUpdate=True)
+        config = cauhinh_dao.getConfig(forUpdate=True)
 
         now = datetime.now(
             timezone(timedelta(hours=7))
@@ -347,32 +341,6 @@ def lapPhieu(data, maNV=None):
 #cau hinh gioi han tiep nhan
 
 def capNhatGioiHan(data):
-    try:
-        gioiHan = int(data.get("gioiHan", ""))
-
-        if not 0 < gioiHan <= 2147483647:
-            raise ValueError(
-                "Giới hạn xe phải là số nguyên dương hợp lệ!"
-            )
-
-        dao.updateGioiHan(gioiHan)
-
-        db.session.commit()
-
-        return True, (
-            "Cập nhật giới hạn xe thành công!"
-        )
-
-    except (ValueError, TypeError) as e:
-        db.session.rollback()
-
-        return False, (
-            "Giới hạn xe không hợp lệ hoặc chưa có cấu hình!"
-        )
-
-    except SQLAlchemyError:
-        db.session.rollback()
-
-        return False, (
-            "Không thể cập nhật giới hạn xe!"
-        )
+    return cauhinh_service.capNhatGioiHan(
+        data.get("gioiHan", "")
+    )

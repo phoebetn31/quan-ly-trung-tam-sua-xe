@@ -1,0 +1,88 @@
+/* Thu ngan - dung layout chung, khong tao sidebar rieng */
+.cashier-layout { --cashier-primary:#6d28d9; --cashier-text:#292943; --cashier-muted:#6b7280; --cashier-border:#d1d5db; --cashier-bg:#f5f3ff; --cashier-shadow:none; width:100%; min-width:0; color:var(--cashier-text); font-size:14px; }
+.cashier-layout * { box-sizing:border-box; }
+.cashier-content { width:100%; min-width:0; }
+.cashier-page-heading { margin-bottom:12px; }
+.cashier-page-heading h2 { font-size:26px; font-weight:700; margin:0; }
+.cashier-panel { background:#fff; border:1px solid var(--cashier-border); border-radius:8px; padding:16px; margin-bottom:14px; min-width:0; }
+.cashier-panel > h3,.cashier-panel-heading h3 { font-size:16px; font-weight:600; color:#4c1d95; margin:0 0 10px; }
+.cashier-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.cashier-panel-heading p { margin:0; color:var(--cashier-muted); font-size:13px; }
+.cashier-layout .cashier-overview,.cashier-layout .cashier-revenue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+.cashier-layout .cashier-revenue-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.cashier-layout .manager-stat-card { min-width:0; padding:14px; border:1px solid var(--cashier-border); border-radius:8px; box-shadow:none; }
+.cashier-layout .manager-stat-card h3 { overflow-wrap:anywhere; }
+.cashier-banner { display:flex; justify-content:space-between; align-items:center; padding:14px; margin-bottom:14px; background:#f5f3ff; border-radius:8px; color:#4c1d95; }
+.cashier-banner h3 { font-size:18px; margin:4px 0; }
+.cashier-banner p { margin:0; }
+.cashier-banner-icon { font-size:28px; }
+.cashier-filter { display:flex; flex-wrap:wrap; align-items:end; gap:10px; padding:12px; margin-bottom:14px; background:#f8f7fc; border:1px solid #e5e7eb; border-radius:8px; }
+.cashier-filter-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.cashier-filter-field.grow { flex:1 1 180px; }
+.cashier-filter-field label { font-size:13px; font-weight:500; }
+.cashier-filter input,.cashier-filter select,#cashPayment input { width:100%; min-width:0; height:38px; padding:7px 10px; border:1px solid var(--cashier-border); border-radius:6px; background:#fff; font:inherit; }
+.cashier-filter input:focus,.cashier-filter select:focus,#cashPayment input:focus { outline:2px solid #c4b5fd; outline-offset:1px; }
+.cashier-filter.cashier-invoice-filter { display:grid; grid-template-columns:minmax(0,1fr) minmax(140px,185px) auto auto; }
+.cashier-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:36px; padding:8px 12px; border:1px solid #6d28d9; border-radius:6px; background:#6d28d9; color:#fff; font:inherit; font-size:13px; font-weight:500; text-decoration:none; cursor:pointer; }
+.cashier-btn:hover,.cashier-btn.primary:hover { background:#4c1d95; color:#fff; text-decoration:none; }
+.cashier-btn.secondary { background:#fff; color:#374151; border-color:#d1d5db; }
+.cashier-btn.secondary:hover { background:#f3f4f6; color:#374151; }
+.cashier-btn.success { background:#15803d; border-color:#15803d; }
+.cashier-btn.success:hover { background:#166534; }
+.cashier-btn.small { min-height:30px; padding:5px 9px; font-size:12px; }
+.cashier-btn:disabled { opacity:.65; cursor:not-allowed; }
+.cashier-table-wrapper { width:100%; max-width:100%; overflow-x:auto; border:1px solid #e5e7eb; border-radius:6px; }
+.cashier-table { width:100%; border-collapse:collapse; font-size:13px; text-align:left; }
+.cashier-table th,.cashier-table td { padding:10px 12px; border-bottom:1px solid #e5e7eb; vertical-align:middle; }
+.cashier-table th { background:#f3f0fa; color:#4c1d95; font-weight:600; }
+.cashier-table tbody tr:last-child td { border-bottom:0; }
+.cashier-table tbody tr:hover { background:#faf9ff; }
+.cashier-table .money-cell,.cashier-money { font-weight:600; color:#4c1d95; white-space:nowrap; }
+.cashier-table .invoice-code { font-weight:600; color:#4c1d95; }
+.cashier-table small { display:block; margin-top:3px; color:var(--cashier-muted); }
+.cashier-table .cashier-empty { text-align:center; padding:22px 12px; }
+.cashier-empty-icon { display:grid; place-items:center; width:40px; height:40px; margin:0 auto 8px; background:#ede9fe; color:#6d28d9; border-radius:8px; font-size:20px; }
+.cashier-empty h4 { font-size:14px; margin:0 0 4px; }
+.cashier-empty p { color:var(--cashier-muted); margin:0; font-size:12px; }
+.cashier-counter { white-space:nowrap; padding:5px 8px; background:#ede9fe; color:#4c1d95; border-radius:5px; font-size:12px; }
+.cashier-info-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 16px; margin:12px 0; }
+.cashier-info-grid > div { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+.cashier-info-grid label { color:var(--cashier-muted); font-size:12px; }
+.cashier-info-grid strong { font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.cashier-summary { display:flex; flex-direction:column; gap:10px; width:100%; max-width:480px; margin:14px 0 14px auto; }
+.cashier-summary > div { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.cashier-total { padding:12px; border-radius:6px; background:#f5f3ff; color:#4c1d95; font-weight:600; }
+.cashier-total strong { font-size:19px; white-space:nowrap; }
+.cashier-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.cashier-status { display:inline-flex; gap:5px; align-items:center; padding:4px 8px; border-radius:5px; background:#f3f4f6; font-size:12px; }
+.cashier-status.paid { background:#dcfce7; color:#166534; }
+.cashier-status.unpaid { background:#fef3c7; color:#92400e; }
+.cashier-billing-grid,.cashier-invoice-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr); gap:14px; align-items:start; }
+.cashier-billing-details { display:flex; flex-direction:column; gap:14px; min-width:0; }
+.cashier-billing-details .cashier-panel { margin-bottom:0; }
+.cashier-cost-panel .cashier-summary { max-width:none; }
+.cashier-cost-panel .cashier-actions { flex-direction:column-reverse; align-items:stretch; }
+.cashier-invoice-grid .cashier-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.cashier-invoice-grid.invoice-paid-layout { grid-template-columns:minmax(0,1fr); max-width:960px; margin:auto; }
+.invoice-heading { text-align:center; padding:4px 0 12px; border-bottom:1px solid #e5e7eb; margin-bottom:12px; color:#4c1d95; }
+.invoice-heading > i { font-size:28px; }
+.invoice-heading h2 { font-size:20px; font-weight:700; margin:5px 0; }
+.invoice-heading h3 { font-size:16px; margin:5px 0; }
+.invoice-heading p { margin:0; }
+.cashier-payment { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.cashier-payment label { display:flex; align-items:center; gap:6px; padding:10px; border:1px solid #d1d5db; border-radius:6px; cursor:pointer; }
+.cashier-payment input { accent-color:#6d28d9; }
+#cashPayment input { display:block; margin:6px 0; max-width:320px; }
+@media(max-width:1100px) { .cashier-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cashier-filter.cashier-invoice-filter { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:1000px) { .cashier-billing-grid,.cashier-invoice-grid { grid-template-columns:minmax(0,1fr); } .cashier-layout .cashier-revenue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:576px) { .cashier-info-grid,.cashier-invoice-grid .cashier-info-grid,.cashier-layout .cashier-overview,.cashier-layout .cashier-revenue-grid,.cashier-filter.cashier-invoice-filter { grid-template-columns:minmax(0,1fr); } .cashier-total strong { font-size:16px; } }
+@media print {
+    @page { size:A4; margin:15mm; }
+    html,body { height:auto!important; overflow:visible!important; background:#fff!important; }
+    .app-sidebar,.app-header,.cashier-page-heading,.no-print,.app-content > :not(.cashier-layout),.cashier-invoice-grid > :not(.invoice-print) { display:none!important; }
+    .app-layout,.app-main,.app-content,.cashier-layout,.cashier-content,.cashier-invoice-grid { display:block!important; margin:0!important; padding:0!important; width:100%!important; max-width:none!important; height:auto!important; min-height:0!important; overflow:visible!important; }
+    .invoice-print { border:0; margin:0; padding:0; box-shadow:none; color:#000; }
+    .invoice-print .cashier-table-wrapper { overflow:visible; }
+    .invoice-print .cashier-total { background:transparent; color:#000; border-top:2px solid #333; }
+    .invoice-print tr { break-inside:avoid; }
+}

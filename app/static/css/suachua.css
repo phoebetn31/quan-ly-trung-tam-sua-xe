@@ -11,11 +11,11 @@
 
     width: 100%;
     min-width: 0;
-    min-height: 100vh;
-    padding: 28px;
-    background: #f7f7fc;
+    min-height: auto;
+    padding: 0px;
+    background: transparent;
     color: var(--sc-text);
-    font-family: "Segoe UI", sans-serif;
+    font-family: inherit;
 }
 
 .repair-management-page * {
@@ -82,14 +82,9 @@
 }
 
 .sc-button.primary {
-    background: linear-gradient(
-        135deg,
-        #6366f1,
-        #8b5cf6
-    );
-
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    background: #6D28D9;
+    color: #FFFFFF;
+    box-shadow: none;
 }
 
 .sc-button.primary:hover {
@@ -194,10 +189,9 @@
     min-width: 0;
 
     background: #ffffff;
-    border: 1px solid #ececf5;
-    border-radius: 18px;
-
-    box-shadow: 0 8px 24px rgba(80, 70, 150, 0.06);
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    box-shadow: none;
     overflow: hidden;
 }
 
@@ -1390,4 +1384,67 @@
         text-align: left;
     }
 
+}
+
+/* ================================
+   UI06 - THONG TIN TIEP NHAN
+================================ */
+
+.sc-reception-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.sc-summary-item {
+    min-width: 0;
+}
+
+.sc-summary-item label,
+.sc-description-row label {
+    color: #6B7280;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.sc-summary-item p {
+    margin: 4px 0 0;
+    color: #1F2937;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.sc-reception-description {
+    padding-top: 10px;
+}
+
+.sc-description-row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.sc-description-row span {
+    color: #1F2937;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 992px) {
+    .sc-reception-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .sc-reception-summary,
+    .sc-description-row {
+        grid-template-columns: 1fr;
+    }
 }

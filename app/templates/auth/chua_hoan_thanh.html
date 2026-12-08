@@ -1,7 +1,7 @@
 {% extends 'layouts/base.html' %}
 
 {% block title %}
-    Phân hệ đang phát triển
+Phân hệ đang phát triển
 {% endblock %}
 
 {% block content %}
@@ -31,13 +31,18 @@
             <strong>{{ user_info.vaiTro }}</strong>
         </p>
 
-        <a href="{{ url_for('auth.logout') }}"
-           class="btn btn-outline-secondary">
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
 
-            <i class="bi bi-box-arrow-right"></i>
-            Đăng xuất
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
 
-        </a>
+            <button type="submit" class="btn btn-outline-danger">
+                Đăng xuất
+            </button>
+
+        </form>
 
     </div>
 
