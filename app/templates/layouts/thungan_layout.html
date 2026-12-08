@@ -1,0 +1,204 @@
+
+{% extends 'layouts/base.html' %}
+
+{% block title %}Nhân viên thu ngân{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/quanly.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/thungan.css') }}">
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script defer
+        src="{{ url_for('static', filename='js/thungan.js') }}">
+</script>
+
+{% endblock %}
+
+
+{% block header %}{% endblock %}
+
+
+{% block content %}
+
+<div class="manager-layout cashier-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="manager-sidebar">
+
+        <div class="manager-logo">
+
+            <div class="manager-logo-icon">
+                <i class="bi bi-car-front-fill"></i>
+            </div>
+
+            <div>
+                <h4>Garage Management</h4>
+                <small>Cashier System</small>
+            </div>
+
+        </div>
+
+        <div class="manager-menu-title">
+            MENU THU NGÂN
+        </div>
+
+        <nav class="manager-nav">
+
+            <!-- DASHBOARD -->
+
+            <a href="{{ url_for('thungan.index') }}"
+               class="manager-nav-link
+               {{ 'active' if request.endpoint == 'thungan.index' else '' }}">
+
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <!-- XE CHỜ THANH TOÁN -->
+
+            <a href="{{ url_for('thungan.chothanhtoan') }}"
+               class="manager-nav-link
+               {{ 'active' if request.endpoint in
+               ['thungan.chothanhtoan',
+                'thungan.laphoadon'] else '' }}">
+
+                <i class="bi bi-car-front"></i>
+                <span>Xe chờ thanh toán</span>
+
+            </a>
+
+
+            <!-- QUẢN LÝ HÓA ĐƠN -->
+
+            <a href="{{ url_for('thungan.danhsachhoadon') }}"
+               class="manager-nav-link
+               {{ 'active' if request.endpoint in
+               ['thungan.danhsachhoadon',
+                'thungan.chitiethoadon'] else '' }}">
+
+                <i class="bi bi-receipt-cutoff"></i>
+                <span>Quản lý hóa đơn</span>
+
+            </a>
+
+
+            <!-- THỐNG KÊ DOANH THU -->
+
+            <a href="{{ url_for('thungan.thongke') }}"
+               class="manager-nav-link
+               {{ 'active' if request.endpoint == 'thungan.thongke' else '' }}">
+
+                <i class="bi bi-bar-chart-fill"></i>
+                <span>Thống kê doanh thu</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- ĐĂNG XUẤT -->
+
+        <div class="manager-sidebar-bottom">
+
+            <a href="{{ url_for('auth.logout') }}"
+               class="manager-nav-link logout-link">
+
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Đăng xuất</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="manager-main">
+
+        <div class="manager-dashboard">
+
+            <!-- HEADER -->
+
+            <header class="manager-header">
+
+                <div>
+
+                    <h2>
+                        {% block page_title %}
+                            Dashboard Thu ngân
+                        {% endblock %}
+                    </h2>
+
+                    <p>QUẢN LÝ HÓA ĐƠN VÀ THANH TOÁN</p>
+
+                </div>
+
+                <div class="manager-profile">
+
+                    <div class="manager-avatar">
+                        TN
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            {{ current_user.nhanVien.hoTen }}
+                        </strong>
+
+                        <small>Nhân viên thu ngân</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- NỘI DUNG CUỘN -->
+
+            <div class="cashier-content">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="cashier-alert {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+
+                {% block cashier_content %}
+                {% endblock %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block footer %}{% endblock %}

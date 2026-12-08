@@ -1,0 +1,235 @@
+
+{% extends 'layouts/thungan_layout.html' %}
+
+{% block page_title %}
+Quản lý hóa đơn
+{% endblock %}
+
+{% block cashier_content %}
+
+<section class="cashier-panel">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="cashier-panel-heading">
+
+        <div>
+            <h3>Danh sách hóa đơn</h3>
+            <p>Quản lý và tra cứu hóa đơn sửa chữa.</p>
+        </div>
+
+        <span class="cashier-counter">
+            {{ danhSach|length }} hóa đơn
+        </span>
+
+    </div>
+
+
+    <!-- BỘ LỌC HÓA ĐƠN -->
+    <form method="GET"
+          action="{{ url_for('thungan.danhsachhoadon') }}"
+          class="cashier-filter cashier-invoice-filter">
+
+        <!-- TÌM KIẾM BÊN TRÁI -->
+        <div class="cashier-filter-field grow">
+
+            <label for="keyword">
+                Tìm kiếm hóa đơn
+            </label>
+
+            <input type="text"
+                   id="keyword"
+                   name="keyword"
+                   value="{{ keyword }}"
+                   placeholder="Tìm theo mã hóa đơn, phiếu sửa chữa...">
+
+        </div>
+
+
+        <!-- TRẠNG THÁI BÊN PHẢI -->
+        <div class="cashier-filter-field">
+
+            <label for="trangThai">
+                Trạng thái thanh toán
+            </label>
+
+            <select id="trangThai" name="trangThai">
+
+                <option value="">
+                    Tất cả trạng thái
+                </option>
+
+                <option value="CHUA_THANH_TOAN"
+                    {{ 'selected' if trangThai == 'CHUA_THANH_TOAN' else '' }}>
+
+                    Chưa thanh toán
+
+                </option>
+
+                <option value="DA_THANH_TOAN"
+                    {{ 'selected' if trangThai == 'DA_THANH_TOAN' else '' }}>
+
+                    Đã thanh toán
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- NÚT TÌM KIẾM -->
+        <button class="cashier-btn primary" type="submit">
+
+            <i class="bi bi-search"></i>
+            Tìm kiếm
+
+        </button>
+
+
+        <!-- NÚT LÀM MỚI -->
+        <a class="cashier-btn secondary"
+           href="{{ url_for('thungan.danhsachhoadon') }}">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Làm mới
+
+        </a>
+
+    </form>
+
+
+    <!-- BẢNG HÓA ĐƠN -->
+    <div class="cashier-table-wrapper">
+
+        <table class="cashier-table">
+
+            <thead>
+
+                <tr>
+                    <th>Mã hóa đơn</th>
+                    <th>Mã phiếu SC</th>
+                    <th>Ngày lập</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for hd in danhSach %}
+
+                <tr>
+
+                    <!-- MÃ HÓA ĐƠN -->
+                    <td class="invoice-code">
+
+                        HD{{ "%05d"|format(hd.maHD) }}
+
+                    </td>
+
+
+                    <!-- MÃ PHIẾU SỬA CHỮA -->
+                    <td>
+
+                        PSC{{ hd.maPhieuSC }}
+
+                    </td>
+
+
+                    <!-- NGÀY LẬP -->
+                    <td>
+
+                        {{ hd.ngayLap.strftime('%d/%m/%Y') }}
+
+                    </td>
+
+
+                    <!-- TỔNG TIỀN -->
+                    <td class="money-cell">
+
+                        {{ "{:,.0f}".format(hd.tongTien).replace(',', '.') }} đ
+
+                    </td>
+
+
+                    <!-- TRẠNG THÁI -->
+                    <td>
+
+                        {% if hd.trangThaiThanhToan == 'DA_THANH_TOAN' %}
+
+                            <span class="cashier-status paid">
+
+                                <i class="bi bi-check-circle"></i>
+                                Đã thanh toán
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="cashier-status unpaid">
+
+                                <i class="bi bi-clock"></i>
+                                Chưa thanh toán
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- THAO TÁC -->
+                    <td>
+
+                        <a class="cashier-btn secondary small"
+                           href="{{ url_for(
+                               'thungan.chitiethoadon',
+                               maHD=hd.maHD
+                           ) }}">
+
+                            <i class="bi bi-eye"></i>
+                            Xem chi tiết
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <!-- KHÔNG CÓ DỮ LIỆU -->
+                <tr>
+
+                    <td colspan="6" class="cashier-empty">
+
+                        <div class="cashier-empty-icon">
+
+                            <i class="bi bi-receipt-cutoff"></i>
+
+                        </div>
+
+                        <h4>Không tìm thấy hóa đơn</h4>
+
+                        <p>
+                            Chưa có hóa đơn phù hợp với
+                            điều kiện tìm kiếm.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

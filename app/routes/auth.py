@@ -34,23 +34,16 @@ def dieuHuong():
             url_for("quanly.index")
         )
 
-
     elif vaiTro == "Nhân viên kỹ thuật":
-
         return redirect(
-
             url_for("suachua.danhsach")
-
         )
-
 
     elif vaiTro == "Nhân viên thu ngân":
-
         return redirect(
-
-            url_for("auth.chuaHoanThanh")
-
+            url_for("thungan.index")
         )
+
     abort(403)
 
 
