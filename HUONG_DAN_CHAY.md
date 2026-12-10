@@ -1,5 +1,7 @@
 # HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY PROJECT
 
+> Website trực tuyến: https://quan-ly-trung-tam-sua-xe-production.up.railway.app. Hướng dẫn bên dưới dành cho môi trường local.
+
 ## 1. Yêu cầu môi trường
 
 - Python.
@@ -17,10 +19,10 @@ git clone https://github.com/phoebetn31/quan-ly-trung-tam-sua-xe.git
 cd quan-ly-trung-tam-sua-xe
 ```
 
-Trong giai đoạn kiểm thử trước khi hợp nhất vào main, sử dụng nhánh tích hợp:
+Sử dụng nhánh chính đã hợp nhất:
 
 ```cmd
-git switch integration/final
+git switch main
 ```
 
 ## 3. Tạo môi trường ảo
@@ -144,7 +146,7 @@ Mật khẩu được thiết lập trong quá trình chạy seed_db.py.
 
 ## 11. Cập nhật mã nguồn
 
-Sau khi nhóm hợp nhất phiên bản cuối vào main:
+Để cập nhật mã nguồn mới nhất từ main:
 
 ```cmd
 git status
